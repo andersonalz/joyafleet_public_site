@@ -1,9 +1,7 @@
-"use client";
-
 import Image from 'next/image';
-import { motion } from 'motion/react';
 import { ArrowRight, Radio } from 'lucide-react';
 import Link from './RouterLink';
+import { MotionReveal } from './MotionReveal';
 
 const regionalLinks = [
   // One central continent node connects directly to every regional country node.
@@ -131,10 +129,8 @@ export function AviationHero() {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-[1600px] px-5 sm:px-8 lg:min-h-[564px] lg:px-14 xl:px-16">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
+        <MotionReveal
+          variant="homeHero"
           className="relative z-10 my-auto max-w-[610px] lg:max-w-[min(48%,610px)] lg:pb-7"
         >
           <div className="mb-7 hidden items-center gap-2 rounded-lg border border-sky-300/35 bg-sky-500/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-300 shadow-[0_0_24px_rgba(34,174,255,0.12)] xl:inline-flex xl:text-xs">
@@ -168,7 +164,7 @@ export function AviationHero() {
               </span>
             ))}
           </div>
-        </motion.div>
+        </MotionReveal>
       </div>
     </section>
   );

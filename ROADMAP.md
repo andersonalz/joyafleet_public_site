@@ -15,8 +15,8 @@ Status: `DONE` · `READY` · `TODO` · `IN_PROGRESS` · `BLOCKED`
 |---|---|---|---|---|
 | 4 — Product pages batch | DONE | P3 | `tasks/phase-04-product-pages-server-first/task.md` | Crew/Fleet/Integrations server-first |
 | 5 — Flight Scheduling | DONE | P4 | `tasks/phase-05-flight-scheduling/task.md` | static content server-first |
-| 6 — Home | READY | P5 | `tasks/phase-06-home-server-first/task.md` | Home server-first |
-| 7 — Remaining public pages | TODO | P6 | `tasks/phase-07-remaining-public-pages/task.md` | Gate A PASS |
+| 6 — Home | DONE | P5 | `tasks/phase-06-home-server-first/task.md` | Home server-first |
+| 7 — Remaining public pages | READY | P6 | `tasks/phase-07-remaining-public-pages/task.md` | Gate A PASS |
 | 8 — `/products` foundation | TODO | Gate A | `tasks/phase-08-products-namespace/task.md` | canonical route tree exists |
 | 9 — Legacy redirects | TODO | P8 | `tasks/phase-09-legacy-redirects/task.md` | old namespaces redirect |
 | 10 — Navigation migration | TODO | P9 | `tasks/phase-10-navigation-products/task.md` | internal links direct to `/products` |
