@@ -14,12 +14,12 @@
 
 ## Current
 
-- Active task: `tasks/phase-05-flight-scheduling/task.md`
-- Phase: Phase 5 — Flight Scheduling Server-first
+- Active task: `tasks/phase-06-home-server-first/task.md`
+- Phase: Phase 6 — Home Server-first
 - Status: READY
-- Current milestone: M1 — audit and extraction
-- Last completed milestone: M5 — Phase 4 production verification
-- Last completed phase: Phase 4 — Product Pages Server-first Batch
+- Current milestone: M1 — audit
+- Last completed milestone: M5 — Flight Scheduling verification
+- Last completed phase: Phase 5 — Flight Scheduling Server-first
 - Baseline commit: `6a623a8`
 - Next gate: Gate A — Public page server-first migration
 

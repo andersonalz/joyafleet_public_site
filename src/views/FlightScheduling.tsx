@@ -1,26 +1,20 @@
-"use client";
-
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 import Link from '../components/RouterLink';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
-import { useSEO } from '../hooks/useSEO';
 import { HeroBackground } from '../components/HeroBackground';
+import { ProductVisualModal } from '../components/ProductVisualModal';
+import { FlightSchedulingCapabilityTabs } from '../components/FlightSchedulingCapabilityTabs';
+import { FlightSchedulingWorkflowSelector } from '../components/FlightSchedulingWorkflowSelector';
+import { PulseMarker } from '../components/PulseMarker';
 import {
   Calendar,
   Compass,
   Sliders,
   ArrowRight,
-  Check,
-  ChevronLeft,
   ChevronRight,
   RefreshCw,
   Sparkles,
   Plane,
   Clock3,
   Upload,
-  Maximize2,
-  X
 } from 'lucide-react';
 
 // Product screenshot placeholder definition
@@ -51,37 +45,8 @@ export function ProductVisualFrame({
   imageUrl
 }: ProductVisualFrameProps) {
   const aspectClass = aspectRatio === "16:9" ? "aspect-[16/9]" : "aspect-[16/10]";
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  useEffect(() => {
-    if (!isExpanded) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsExpanded(false);
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [isExpanded]);
-
   if (imageUrl) {
-    return (
-      <>
-        <button type="button" onClick={() => setIsExpanded(true)} className="group relative block w-full overflow-hidden rounded-lg border border-[#1267E5]/35 bg-white p-[2px] text-left shadow-[0_5px_18px_rgba(18,103,229,.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2" aria-label={`Enlarge ${title}`}>
-          <img id={id} src={imageUrl} alt={alt} referrerPolicy="no-referrer" className={`block w-full h-auto object-cover rounded-[5px] ${aspectClass}`} />
-          <span className="absolute inset-[2px] grid place-items-center rounded-[5px] bg-[#071E3D]/0 opacity-0 transition-all duration-200 group-hover:bg-[#071E3D]/35 group-hover:opacity-100 group-focus-visible:bg-[#071E3D]/35 group-focus-visible:opacity-100"><span className="inline-flex items-center gap-2 rounded-lg bg-white/95 px-3 py-2 text-xs font-bold text-[#071E3D] shadow-lg"><Maximize2 size={15} aria-hidden="true" /> Enlarge image</span></span>
-        </button>
-        {typeof document !== 'undefined' && createPortal(
-          <AnimatePresence>
-            {isExpanded && <motion.div role="dialog" aria-modal="true" aria-label={`Enlarged ${title}`} className="fixed inset-0 z-[100] flex items-center justify-center bg-[#071B33]/88 p-5 sm:p-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsExpanded(false)}>
-              <motion.div className="relative w-full max-w-[min(92vw,1600px)]" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .96 }} onClick={(event) => event.stopPropagation()}>
-                <button type="button" onClick={() => setIsExpanded(false)} aria-label="Close enlarged image" autoFocus className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#071B33]/90 text-white shadow-lg transition-colors hover:bg-[#1267E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2"><X size={20} aria-hidden="true" /></button>
-                <img src={imageUrl} alt={alt} referrerPolicy="no-referrer" className="max-h-[84vh] w-full rounded-lg border border-white/55 bg-white p-[2px] object-contain shadow-2xl" />
-              </motion.div>
-            </motion.div>}
-          </AnimatePresence>,
-          document.body
-        )}
-      </>
-    );
+    return <ProductVisualModal id={id} title={title} alt={alt} aspectClass={aspectClass} imageUrl={imageUrl} />;
   }
 
   return (
@@ -202,15 +167,6 @@ interface ConfigurationPoint {
 }
 
 export default function FlightScheduling() {
-  // Page SEO Metadata Setup
-  useSEO({
-    title: "Flight Scheduling Software | JoyaFleet Flight Operations Platform",
-    description: "JoyaFleet Flight Scheduling Software helps aviation teams manage recurring schedules, ad-hoc flights, aircraft assignments, schedule changes and connected operational workflows.",
-    canonicalPath: "/platform/flight-scheduling",
-    ogTitle: "JoyaFleet Flight Scheduling Software",
-    ogDescription: "Manage recurring and ad-hoc flight schedules with aircraft context, operational visibility and connected workflows."
-  });
-
   // Capabilities Data
   const capabilities: CapabilityBlock[] = [
     {
@@ -359,19 +315,9 @@ export default function FlightScheduling() {
   ];
 
   // Interactive timeline state for Section 6
-  const [activeConnectedIndex, setActiveConnectedIndex] = useState<number>(0);
-  const [activeCapabilityIndex, setActiveCapabilityIndex] = useState<number>(0);
-  const timelineStart = 100;
-  const timelineWidth = 800;
-  const timelineProgressX = timelineStart + (
-    activeConnectedIndex / Math.max(connectedStages.length - 1, 1)
-  ) * timelineWidth;
-  const mobileTimelineProgressY = 20 + (
-    activeConnectedIndex / Math.max(connectedStages.length - 1, 1)
-  ) * 960;
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full pointer-events-auto min-h-screen font-sans text-gray-900">
+    <div className="w-full pointer-events-auto min-h-screen font-sans text-gray-900">
         
         {/* SECTION 1 — HERO */}
         <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
@@ -439,7 +385,7 @@ export default function FlightScheduling() {
                         <span className="absolute -left-4 top-[18%] rounded-md bg-[#1267E5] px-2 py-1 text-[8px] font-bold text-white shadow-lg sm:text-[10px]">NOW 10:24</span>
                         <span className="absolute -left-1 top-[17%] h-3 w-3 rounded-full bg-[#39BFF8] ring-4 ring-[#39BFF8]/25"><span className="absolute inset-0 animate-ping rounded-full bg-[#39BFF8]" /></span>
                       </div>
-                      <motion.div animate={{ scale: [1, 1.06, 1], opacity: [.84, 1, .84] }} transition={{ duration: 2.2, repeat: Infinity }} className="absolute left-[36%] top-[34%] rounded-md border border-[#39BFF8] bg-[#1267E5] px-3 py-1 text-[9px] font-bold text-white shadow-[0_0_20px_rgba(18,103,229,.9)]">SIH → DXB</motion.div>
+                      <PulseMarker className="absolute left-[36%] top-[34%] rounded-md border border-[#39BFF8] bg-[#1267E5] px-3 py-1 text-[9px] font-bold text-white shadow-[0_0_20px_rgba(18,103,229,.9)]">SIH → DXB</PulseMarker>
                       <div className="absolute left-[45%] top-[46%] hidden rounded-lg bg-white p-3 text-[10px] text-[#10233F] shadow-xl md:block">
                         <strong className="block">EP-SIH</strong><strong>THR → DXB</strong><span className="mt-1 block text-slate-500">13 Aug 2025<br />06:30 – 10:15</span><span className="mt-2 inline-block rounded bg-emerald-100 px-1.5 py-0.5 text-[8px] text-emerald-700">Scheduled</span>
                       </div>
@@ -570,51 +516,7 @@ export default function FlightScheduling() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-[#1267E5]/20 bg-white/65 p-4 shadow-[0_18px_45px_rgba(7,30,61,.08)] backdrop-blur-md sm:p-6 lg:p-8">
-              <div role="tablist" aria-label="Flight scheduling capabilities" className="mb-7 flex gap-2 overflow-x-auto pb-2 scrollbar-none">
-                {capabilities.map((cap, index) => {
-                  const isActive = index === activeCapabilityIndex;
-                  return (
-                    <button key={cap.title} type="button" role="tab" aria-selected={isActive} onClick={() => setActiveCapabilityIndex(index)} className={`min-w-max rounded-lg border px-4 py-2.5 text-left text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] ${isActive ? 'border-[#1267E5] bg-[#1267E5] text-white shadow-lg shadow-[#1267E5]/20' : 'border-[#1267E5]/15 bg-white/70 text-gray-600 hover:border-[#1267E5]/45 hover:text-[#1267E5]'}`}>
-                      <span className="mr-2 font-mono text-[10px] opacity-70">0{index + 1}</span>{cap.title}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <AnimatePresence mode="wait">
-                {(() => {
-                  const cap = capabilities[activeCapabilityIndex];
-                  return (
-                    <motion.div key={cap.title} role="tabpanel" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.28 }} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                      <div className="lg:col-span-5">
-                        <p className="font-mono text-[11px] font-bold uppercase tracking-[.16em] text-[#1267E5]">Scheduling capability · 0{activeCapabilityIndex + 1}</p>
-                        <h3 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{cap.title}</h3>
-                        <p className="mt-4 text-base leading-relaxed text-gray-700 sm:text-lg">{cap.description}</p>
-                        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {cap.points.map((point) => <div key={point} className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#1267E5]/10"><Check size={13} className="text-[#1267E5]" aria-hidden="true" /></span>{point}</div>)}
-                        </div>
-                        <div className="mt-7 inline-flex rounded-r bg-white/80 px-4 py-2 text-xs font-medium text-gray-700 shadow-2xs border-l-2 border-[#1267E5]">Structured flight planning context</div>
-                      </div>
-                      <div className="lg:col-span-7">
-                        <ProductVisualFrame id={cap.visual.id} title={cap.visual.title} description={cap.visual.description} aspectRatio={cap.visual.aspectRatio} alt={cap.visual.alt} imageUrl={cap.visual.imageUrl} />
-                      </div>
-                    </motion.div>
-                  );
-                })()}
-              </AnimatePresence>
-
-              <div className="mt-7 flex items-center justify-between border-t border-[#1267E5]/15 pt-5">
-                <button type="button" onClick={() => setActiveCapabilityIndex((activeCapabilityIndex - 1 + capabilities.length) % capabilities.length)} className="inline-flex items-center gap-2 rounded-lg border border-[#1267E5]/20 bg-white px-3 py-2 text-xs font-bold text-[#1267E5] transition-colors hover:bg-[#1267E5] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"><ChevronLeft size={16} /> Previous</button>
-                <span className="font-mono text-xs font-bold text-gray-500">{activeCapabilityIndex + 1} / {capabilities.length}</span>
-                <button type="button" onClick={() => setActiveCapabilityIndex((activeCapabilityIndex + 1) % capabilities.length)} className="inline-flex items-center gap-2 rounded-lg border border-[#1267E5] bg-[#1267E5] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0E55C5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]">Next <ChevronRight size={16} /></button>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* SECTION 4 — MANAGE CHANGE AT SCALE */}
+            <FlightSchedulingCapabilityTabs capabilities={capabilities} />`n`n          </div>`n        </section>`n`n        {/* SECTION 4 — MANAGE CHANGE AT SCALE */}
         <section className="py-20 sm:py-28">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
@@ -765,206 +667,7 @@ export default function FlightScheduling() {
           </div>
         </section>
 
-        {/* SECTION 6 — CONNECTED TO OPERATIONS */}
-        <section className="relative overflow-hidden py-20 sm:py-28">
-          
-          <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full relative z-10">
-            
-            <div 
-              data-aos="fade-up"
-              data-aos-duration="700"
-              className="max-w-3xl mb-16 text-left"
-            >
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/20 text-[#39BFF8] border border-[#1267E5]/30 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                FROM SCHEDULE TO OPERATION
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black mb-6">
-                The schedule is the beginning of the operational workflow—not the end of it.
-              </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Published schedules provide the foundation for trip preparation, aircraft coordination, crew planning, dispatch activities and operational flight records.
-              </p>
-            </div>
-
-            {/* Desktop horizontal flow sequence */}
-            <div 
-              data-aos="fade-up"
-              data-aos-duration="750"
-              className="hidden md:block relative mb-12"
-            >
-              <svg
-                className="pointer-events-none absolute inset-x-0 top-0 h-10 w-full"
-                viewBox="0 0 1000 40"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <line x1="100" y1="20" x2="900" y2="20" stroke="#1267E5" strokeOpacity="0.28" strokeWidth="2" />
-                <motion.line
-                  x1={timelineStart}
-                  y1="20"
-                  initial={{ x2: timelineStart }}
-                  animate={{ x2: timelineProgressX }}
-                  transition={{ duration: 0.55, ease: 'easeOut' }}
-                  y2="20"
-                  stroke="#39BFF8"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-              <div className="grid grid-cols-5 relative z-10">
-                {connectedStages.map((stage, cIdx) => {
-                  const isActive = cIdx === activeConnectedIndex;
-                  const isComplete = cIdx <= activeConnectedIndex;
-                  return (
-                    <button
-                      key={cIdx}
-                      type="button"
-                      onClick={() => setActiveConnectedIndex(cIdx)}
-                      aria-pressed={isActive}
-                      className="flex flex-col items-center text-center group cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-[#39BFF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none"
-                    >
-                      <svg className="mb-4 h-10 w-10 overflow-visible" viewBox="0 0 40 40" aria-hidden="true">
-                        <motion.circle
-                          cx="20"
-                          cy="20"
-                          r="17"
-                          animate={{
-                            fill: isComplete ? '#1267E5' : '#071B33',
-                            stroke: isActive ? '#39BFF8' : '#1267E5',
-                            strokeOpacity: isActive ? 1 : 0.42,
-                          }}
-                          transition={{ duration: 0.35 }}
-                          strokeWidth={isActive ? 2.5 : 1.5}
-                        />
-                        {isActive && <circle cx="20" cy="20" r="19" fill="none" stroke="#39BFF8" strokeOpacity="0.28" strokeWidth="2" />}
-                        <text x="20" y="24" textAnchor="middle" fill={isComplete ? 'white' : '#94A3B8'} fontSize="10" fontWeight="700">
-                          {`0${cIdx + 1}`}
-                        </text>
-                      </svg>
-                      <h3 className={`text-xs font-bold tracking-tight mb-2 transition-colors ${
-                        isActive ? 'text-[#1267E5]' : isComplete ? 'text-[#1267E5]/75' : 'text-gray-500 group-hover:text-[#1267E5]'
-                      }`}>
-                        {stage.title}
-                      </h3>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Desktop active item description box */}
-            <div 
-              data-aos="zoom-in"
-              data-aos-duration="600"
-              className="hidden md:block bg-[#0A2240] border border-[#1267E5]/40 rounded-xl p-8 max-w-2xl mx-auto mb-12 shadow-xl"
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeConnectedIndex}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-center"
-                >
-                  <h3 className="text-xl font-bold text-white mb-3">
-                    {connectedStages[activeConnectedIndex].title}
-                  </h3>
-                  <p className="text-sm text-gray-300 leading-relaxed">
-                    {connectedStages[activeConnectedIndex].text}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Mobile vertical SVG timeline */}
-            <div className="block md:hidden relative mb-12">
-              <svg
-                className="pointer-events-none absolute left-0 top-0 h-full w-10"
-                viewBox="0 0 40 1000"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <line x1="20" y1="20" x2="20" y2="980" stroke="#1267E5" strokeOpacity="0.28" strokeWidth="2" />
-                <motion.line
-                  x1="20"
-                  y1="20"
-                  x2="20"
-                  initial={{ y2: 20 }}
-                  animate={{ y2: mobileTimelineProgressY }}
-                  transition={{ duration: 0.55, ease: 'easeOut' }}
-                  stroke="#39BFF8"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-              <div className="space-y-5">
-              {connectedStages.map((stage, idx) => {
-                const isActive = idx === activeConnectedIndex;
-                const isComplete = idx <= activeConnectedIndex;
-                return (
-                <button
-                  key={idx} 
-                  type="button"
-                  onClick={() => setActiveConnectedIndex(idx)}
-                  aria-pressed={isActive}
-                  data-aos="fade-up"
-                  data-aos-duration="600"
-                  data-aos-delay={idx * 80}
-                  className="flex w-full gap-4 relative z-10 text-left rounded-xl focus-visible:ring-2 focus-visible:ring-[#39BFF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none"
-                >
-                  <svg className="relative z-10 h-10 w-10 shrink-0 overflow-visible" viewBox="0 0 40 40" aria-hidden="true">
-                    <motion.circle
-                      cx="20"
-                      cy="20"
-                      r="17"
-                      animate={{
-                        fill: isComplete ? '#1267E5' : '#071B33',
-                        stroke: isActive ? '#39BFF8' : '#1267E5',
-                        strokeOpacity: isActive ? 1 : 0.42,
-                      }}
-                      transition={{ duration: 0.35 }}
-                      strokeWidth={isActive ? 2.5 : 1.5}
-                    />
-                    <text x="20" y="24" textAnchor="middle" fill={isComplete ? 'white' : '#94A3B8'} fontSize="10" fontWeight="700">
-                      {`0${idx + 1}`}
-                    </text>
-                  </svg>
-                  <div className={`flex-1 rounded-xl border p-5 transition-colors ${
-                    isActive ? 'border-[#39BFF8]/70 bg-[#0A2240]' : 'border-[#1267E5]/30 bg-[#0A2240]/85'
-                  }`}>
-                    <h3 className="text-sm font-bold text-white mb-1">
-                      {stage.title}
-                    </h3>
-                    <p className="text-xs text-gray-300 leading-relaxed">
-                      {stage.text}
-                    </p>
-                  </div>
-                </button>
-              )})}
-              </div>
-            </div>
-
-            <div 
-              data-aos="fade-up"
-              data-aos-duration="700"
-              className="text-center"
-            >
-              <Link
-                to="/platform/operations-dispatch"
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#39BFF8] hover:text-white group transition-colors focus-visible:ring-2 focus-visible:ring-[#39BFF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none rounded"
-              >
-                Explore Operations & Dispatch
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </Link>
-            </div>
-
-          </div>
-        </section>
-
-        {/* SECTION 7 — PLANNING VISIBILITY */}
+        <FlightSchedulingWorkflowSelector stages={connectedStages} />`n`n        {/* SECTION 7 — PLANNING VISIBILITY */}
         <section className="py-20 sm:py-28">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
@@ -1157,7 +860,6 @@ export default function FlightScheduling() {
           </div>
         </section>
 
-      </div>
-    </MotionConfig>
+    </div>
   );
 }
