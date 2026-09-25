@@ -13,8 +13,8 @@ Status: `DONE` · `READY` · `TODO` · `IN_PROGRESS` · `BLOCKED`
 ## Priority 1 — Frontend Server-first & SEO
 | Phase | Status | Depends on | Task | Exit condition |
 |---|---|---|---|---|
-| 4 — Product pages batch | READY | P3 | `tasks/phase-04-product-pages-server-first/task.md` | Crew/Fleet/Integrations server-first |
-| 5 — Flight Scheduling | TODO | P4 | `tasks/phase-05-flight-scheduling/task.md` | static content server-first |
+| 4 — Product pages batch | DONE | P3 | `tasks/phase-04-product-pages-server-first/task.md` | Crew/Fleet/Integrations server-first |
+| 5 — Flight Scheduling | READY | P4 | `tasks/phase-05-flight-scheduling/task.md` | static content server-first |
 | 6 — Home | TODO | P5 | `tasks/phase-06-home-server-first/task.md` | Home server-first |
 | 7 — Remaining public pages | TODO | P6 | `tasks/phase-07-remaining-public-pages/task.md` | Gate A PASS |
 | 8 — `/products` foundation | TODO | Gate A | `tasks/phase-08-products-namespace/task.md` | canonical route tree exists |

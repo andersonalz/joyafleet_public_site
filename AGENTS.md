@@ -12,9 +12,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Sources of truth
 
-- `AGENTS.md`: stable repository rules.
-- `PROJECT_STATE.md`: durable current state and handoff.
-- `ROADMAP.md`: phase order, status, dependencies, and gates.
+- `AGENTS.md`: stable repository-wide rules.
+- `PROJECT_STATE.md`: durable current state, execution mode, and handoff.
+- `ROADMAP.md`: phase order, dependencies, status, and gates.
 - `tasks/<phase>/task.md`: execution contract, progress state, decisions, validation evidence, and final report for that phase.
 
 Do not create `plan.md`, `report.md`, `audit.md`, `notes.md`, `evidence.md`, or `summary.md` unless the active task explicitly requires a separate product artifact.
@@ -139,9 +139,118 @@ Only after milestones, acceptance criteria, and required validation pass:
 1. Set the task to `DONE`.
 2. Complete the `Final report` in the same `task.md`.
 3. Update the phase to `DONE` in `ROADMAP.md`.
-4. Mark the next eligible phase `READY`.
-5. Update `PROJECT_STATE.md`.
-6. Do not automatically execute the next phase.
+4. Update `PROJECT_STATE.md`.
+5. Mark the next eligible phase `READY`.
+
+If `PROJECT_STATE.md` has `Mode: AUTO_CONTINUE` and no mandatory stop condition applies, immediately start the next eligible task.
+
+Otherwise stop.
+
+## Autonomous roadmap execution
+
+The repository may operate in automatic phase-continuation mode.
+
+Read the execution mode from `PROJECT_STATE.md`.
+
+If:
+
+```text
+Mode: AUTO_CONTINUE
+Auto-advance: true
+```
+
+then after successfully completing a task:
+
+1. Mark the current task `DONE`.
+2. Complete its `Final report`.
+3. Update `ROADMAP.md`.
+4. Update `PROJECT_STATE.md`.
+5. Determine the next task whose dependencies are satisfied.
+6. Mark that task `READY`.
+7. Immediately begin that task.
+8. Change it to `IN_PROGRESS`.
+9. Fill its verified baseline.
+10. Continue executing its milestones.
+
+Do not require another user prompt between successful phases.
+
+Continue this loop:
+
+```text
+read state
+→ execute active task
+→ validate
+→ repair task-caused failures
+→ mark DONE
+→ update task / roadmap / project state
+→ start next eligible task
+```
+
+### Mandatory stop conditions
+
+Automatic execution MUST stop when any of the following occurs:
+
+- the active task becomes `BLOCKED`;
+- required validation fails and cannot be safely repaired within the task scope;
+- an acceptance criterion cannot be verified;
+- continuing requires a user/product decision;
+- continuing requires unavailable credentials, secrets, external access, or approved assets;
+- the next task would require expanding scope beyond the roadmap;
+- the configured `Stop after` task in `PROJECT_STATE.md` has completed.
+
+When stopping:
+
+1. Do not start another task.
+2. Update the current `task.md`.
+3. Update `PROJECT_STATE.md`.
+4. Update `ROADMAP.md` if appropriate.
+5. Report the exact blocker or stop reason and what is required next.
+
+### Gate behavior
+
+A roadmap gate must pass before dependent tasks start.
+
+Do not bypass:
+
+- Gate A
+- Gate C
+- Frontend Architecture V1 release gate
+
+If a gate fails, stop automatic progression until it passes.
+
+### Task isolation
+
+Even in automatic mode, finish and validate one task before starting the next.
+
+Never mix two phase implementations in one unvalidated change set.
+
+Prefer one validated commit per completed phase when Git operations are permitted.
+
+### State persistence
+
+At the completion of every task, persist enough state so a new Codex session can resume without conversation history.
+
+Update:
+
+- `PROJECT_STATE.md`
+- `ROADMAP.md`
+- the completed task's `task.md`
+
+Do not create additional progress or report files.
+
+### Automatic execution boundary
+
+If `PROJECT_STATE.md` contains:
+
+```text
+Stop after: phase-16-release-gate
+```
+
+then completing Phase 16 ends automatic frontend execution.
+
+Do not automatically begin Backend B1.
+
+Backend execution requires a new explicit start condition.
 
 ## Final report format
 
@@ -230,4 +339,4 @@ A phase is complete only when:
 - `ROADMAP.md` is updated;
 - `PROJECT_STATE.md` is updated.
 
-Then stop and leave the next phase as `READY`.
+Then either continue automatically according to `PROJECT_STATE.md` or stop on the configured boundary/condition.

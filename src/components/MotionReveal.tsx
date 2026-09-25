@@ -13,6 +13,12 @@ interface MotionRevealProps {
   aosDuration?: string;
 }
 
+interface InViewRevealProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}
+
 const revealProps = {
   breadcrumb: {
     initial: { opacity: 0, y: -20 },
@@ -47,6 +53,22 @@ export function MotionReveal({ children, className, variant, aos, aosDuration }:
   return (
     <MotionConfig reducedMotion="user">
       <motion.div {...props} data-aos={aos} data-aos-duration={aosDuration} className={className}>
+        {children}
+      </motion.div>
+    </MotionConfig>
+  );
+}
+
+export function InViewReveal({ children, className, delay = 0 }: InViewRevealProps) {
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-50px' }}
+        transition={{ duration: 0.4, ease: 'easeOut', delay }}
+        className={className}
+      >
         {children}
       </motion.div>
     </MotionConfig>

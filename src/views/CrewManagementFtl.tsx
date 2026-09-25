@@ -1,9 +1,7 @@
-"use client";
-
-import React, { useState } from 'react';
+import React from 'react';
 import Link from '../components/RouterLink';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
-import { useSEO } from '../hooks/useSEO';
+import { CrewHeroSelector } from '../components/CrewHeroSelector';
+import { InViewReveal } from '../components/MotionReveal';
 import { HeroBackground } from '../components/HeroBackground';
 import {
   Users,
@@ -149,15 +147,6 @@ interface CustomizationCard {
 }
 
 export default function CrewManagementFtl() {
-  // Page SEO Metadata Setup
-  useSEO({
-    title: "Crew Management & FTL Software for Airlines | Joya Fleet",
-    description: "Coordinate crew schedules, duties, assignments, qualifications, endorsements and flight-time limitations through connected airline workflows with Joya Fleet.",
-    canonicalPath: "/platform/crew-management-ftl",
-    ogTitle: "Connected Crew Management & FTL Planning",
-    ogDescription: "Explore Joya Fleet for crew scheduling, duty planning, qualification visibility, endorsements, FTL information and connected operational assignments."
-  });
-
   // Section 2 Data
   const challengeCards: ValueCard[] = [
     {
@@ -491,19 +480,8 @@ export default function CrewManagementFtl() {
     }
   ];
 
-  // Interactive UI State for Hero visualization
-  const [activeHeroTab, setActiveHeroTab] = useState(0);
-  const heroTabs = [
-    { id: "schedule", label: "Crew Schedule", desc: "Crew schedules and planned activity across relevant operational periods." },
-    { id: "duty", label: "Duty Activity", desc: "Duty, standby, training, simulator and positioning activity in one planning context." },
-    { id: "qualification", label: "Qualification Context", desc: "Aircraft-type ratings, positions, endorsements and relevant validity information." },
-    { id: "ftl", label: "FTL Review", desc: "FDP, duty, flight-time and required-rest information for operational review." },
-    { id: "assignment", label: "Operational Assignment", desc: "Crew assignments connected to relevant schedules and operational trips." }
-  ];
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
         
         {/* SECTION 1 — HERO & BREADCRUMB */}
         <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
@@ -563,78 +541,7 @@ export default function CrewManagementFtl() {
                 </p>
               </div>
 
-              {/* Premium Aviation Crew Planning Workflow Concept */}
-              <div 
-                data-aos="fade-left"
-                data-aos-duration="850"
-                data-aos-delay="150"
-                className="lg:col-span-5 relative w-full min-h-[440px] bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] rounded-3xl border border-[#38BDF8]/30 shadow-2xl overflow-hidden p-8 flex flex-col justify-between"
-              >
-                <div className="absolute inset-0 bg-radial-gradient from-[#1267E5]/20 to-transparent pointer-events-none" />
-                <div className="absolute top-0 right-0 w-64 h-64 bg-[#39BFF8]/10 rounded-full blur-[70px] pointer-events-none" />
-                
-                <div className="flex justify-between items-start border-b border-white/10 pb-4 relative z-10">
-                  <div>
-                    <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] block uppercase font-semibold">CREW PLANNING CONTEXT</span>
-                    <span className="text-xs font-bold text-white font-mono tracking-tight uppercase">Connected Crew Pipeline</span>
-                  </div>
-                  <ShieldCheck size={16} aria-hidden="true" className="text-[#39BFF8]" />
-                </div>
-
-                {/* Abstract visualization showing flow of steps */}
-                <div className="my-6 flex-1 flex flex-col justify-center space-y-3 relative z-10">
-                  {heroTabs.map((tab, idx) => {
-                    const isActive = idx === activeHeroTab;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveHeroTab(idx)}
-                        className={`w-full text-left p-3 rounded-xl border transition-all text-xs flex items-center justify-between group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39BFF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071E3D] ${
-                          isActive 
-                            ? 'bg-[#1267E5] text-white border-[#39BFF8] shadow-lg shadow-[#1267E5]/40 ring-1 ring-[#39BFF8]/50 scale-[1.02]' 
-                            : 'bg-[#0A2E5C]/60 text-gray-300 border-[#38BDF8]/20 hover:border-[#38BDF8]/50 hover:text-white'
-                        }`}
-                        aria-pressed={isActive}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono border ${
-                            isActive ? 'bg-white/20 text-white border-white/40 font-bold' : 'bg-[#1267E5]/20 text-[#39BFF8] border-[#1267E5]/30'
-                          }`}>
-                            0{idx + 1}
-                          </span>
-                          <span className="font-semibold">{tab.label}</span>
-                        </div>
-                        <span className={`text-[10px] font-mono transition-transform duration-200 ${
-                          isActive ? 'text-[#39BFF8] font-bold translate-x-0' : 'text-gray-400 group-hover:translate-x-0.5'
-                        }`}>
-                          {isActive ? 'SELECTED' : 'VIEW'}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Active Info Block */}
-                <div className="bg-[#0A2E5C]/80 text-white p-4 rounded-xl border border-[#38BDF8]/30 text-left relative z-10 shadow-lg">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeHeroTab}
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -5 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <span className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-1 font-semibold">
-                        STAGE 0{activeHeroTab + 1} • {heroTabs[activeHeroTab].label.toUpperCase()}
-                      </span>
-                      <p className="text-[11px] text-gray-200 leading-relaxed font-medium">
-                        {heroTabs[activeHeroTab].desc}
-                      </p>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
+              <CrewHeroSelector />
 
             </div>
           </div>
@@ -922,12 +829,7 @@ export default function CrewManagementFtl() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
               {workflowStages.map((stage, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, ease: "easeOut", delay: idx * 0.05 }}
+                <InViewReveal key={idx} delay={idx * 0.05}
                   className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-gray-200/80 hover:border-[#1267E5]/40 transition-all shadow-md flex flex-col justify-between"
                 >
                   <div>
@@ -944,7 +846,7 @@ export default function CrewManagementFtl() {
                       {stage.text}
                     </p>
                   </div>
-                </motion.div>
+                </InViewReveal>
               ))}
             </div>
 
@@ -975,12 +877,7 @@ export default function CrewManagementFtl() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
               {ftlGroups.map((group, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, ease: "easeOut", delay: idx * 0.05 }}
+                <InViewReveal key={idx} delay={idx * 0.05}
                   className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-gray-200/80 hover:border-[#1267E5]/40 transition-all shadow-md"
                 >
                   <span className="text-xs font-bold text-[#1267E5] font-mono mb-2 block">LIMIT CATEGORY 0{idx + 1}</span>
@@ -1001,7 +898,7 @@ export default function CrewManagementFtl() {
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </InViewReveal>
               ))}
             </div>
 
@@ -1033,12 +930,7 @@ export default function CrewManagementFtl() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {patternCards.map((card, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, ease: "easeOut", delay: idx * 0.05 }}
+                <InViewReveal key={idx} delay={idx * 0.05}
                   className="bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-gray-200/80 hover:border-[#1267E5]/40 transition-all shadow-md"
                 >
                   <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">PATTERN 0{idx + 1}</span>
@@ -1048,7 +940,7 @@ export default function CrewManagementFtl() {
                   <p className="text-sm text-gray-600 leading-relaxed">
                     {card.text}
                   </p>
-                </motion.div>
+                </InViewReveal>
               ))}
             </div>
 
@@ -1180,12 +1072,7 @@ export default function CrewManagementFtl() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
               {reviewCards.map((card, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, ease: "easeOut", delay: idx * 0.05 }}
+                <InViewReveal key={idx} delay={idx * 0.05}
                   className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-gray-200/80 hover:border-[#1267E5]/40 transition-all shadow-md"
                 >
                   <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">AUDIT STEP 0{idx + 1}</span>
@@ -1195,7 +1082,7 @@ export default function CrewManagementFtl() {
                   <p className="text-sm text-gray-600 leading-relaxed">
                     {card.text}
                   </p>
-                </motion.div>
+                </InViewReveal>
               ))}
             </div>
 
@@ -1227,12 +1114,7 @@ export default function CrewManagementFtl() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {communicationCards.map((card, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, ease: "easeOut", delay: idx * 0.05 }}
+                <InViewReveal key={idx} delay={idx * 0.05}
                   className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-gray-200/80 hover:border-[#1267E5]/40 transition-all shadow-md"
                 >
                   <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">CHANNEL 0{idx + 1}</span>
@@ -1242,7 +1124,7 @@ export default function CrewManagementFtl() {
                   <p className="text-sm text-gray-600 leading-relaxed">
                     {card.text}
                   </p>
-                </motion.div>
+                </InViewReveal>
               ))}
             </div>
 
@@ -1310,12 +1192,7 @@ export default function CrewManagementFtl() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-16">
               {customizationCards.map((card, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, ease: "easeOut", delay: idx * 0.05 }}
+                <InViewReveal key={idx} delay={idx * 0.05}
                   className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-gray-200/80 hover:border-[#1267E5]/40 transition-all shadow-md"
                 >
                   <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">CONFIGURATION 0{idx + 1}</span>
@@ -1325,7 +1202,7 @@ export default function CrewManagementFtl() {
                   <p className="text-sm text-gray-600 leading-relaxed">
                     {card.text}
                   </p>
-                </motion.div>
+                </InViewReveal>
               ))}
             </div>
 
@@ -1450,7 +1327,6 @@ export default function CrewManagementFtl() {
           </div>
         </section>
 
-      </div>
-    </MotionConfig>
+    </div>
   );
 }

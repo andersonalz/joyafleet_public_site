@@ -3,12 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-"use client";
-
-import { useState, ReactNode } from 'react';
+import { ReactNode } from 'react';
 import Link from '../components/RouterLink';
-import { MotionConfig } from 'motion/react';
-import { useSEO } from '../hooks/useSEO';
+import { IntegrationHeroSelector } from '../components/IntegrationHeroSelector';
 import { HeroBackground } from '../components/HeroBackground';
 import {
   ChevronRight,
@@ -192,17 +189,6 @@ interface ConnectedModule {
 }
 
 export default function Integrations() {
-  // Page SEO and metadata lifecycle pattern
-  useSEO({
-    title: "Airline Operations Integrations | Joya Fleet",
-    description: "Configure Joya Fleet add-ons, communication channels and tailored integrations for selected aviation, operational and business workflows.",
-    canonicalPath: "/platform/integrations",
-    ogTitle: "Configurable Integrations for Connected Airline Operations",
-    ogDescription: "Explore configurable Skyputer and CAO IRI add-ons, SMS and Email channels, and separately assessed Weather and Accounting integrations."
-  });
-
-  const [activeHeroNode, setActiveHeroNode] = useState<number>(0);
-
   // Section 2: Challenge Cards
   const challengeCards: ChallengeCard[] = [
     {
@@ -500,41 +486,8 @@ export default function Integrations() {
     }
   ];
 
-  // Hero system interactive categories
-  const heroCategories = [
-    { 
-      name: "Aviation Systems", 
-      desc: "Skyputer, CAO IRI Data Bridge", 
-      protocol: "XML/JSON Sync", 
-      latency: "Real-time / Batch",
-      icon: <Database size={14} className="text-[#1267E5]" />
-    },
-    { 
-      name: "Operational Weather", 
-      desc: "METAR, TAF, SIGMET feeds", 
-      protocol: "WMO Standard API", 
-      latency: "15 min cycle",
-      icon: <Cloud size={14} className="text-[#1267E5]" />
-    },
-    { 
-      name: "Crew Communications", 
-      desc: "SMS Gateways, Operational Email", 
-      protocol: "SMPP / REST / SMTP", 
-      latency: "< 3 sec delivery",
-      icon: <Radio size={14} className="text-[#1267E5]" />
-    },
-    { 
-      name: "Business & Finance", 
-      desc: "ERP & Accounting Interfaces", 
-      protocol: "Secure REST / Webhook", 
-      latency: "Scheduled Sync",
-      icon: <Layers size={14} className="text-[#1267E5]" />
-    }
-  ];
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
         
         {/* SECTION 1 — HERO */}
         <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
@@ -618,127 +571,7 @@ export default function Integrations() {
                 </div>
               </div>
 
-              {/* Premium Connected System Architecture Visual */}
-              <div 
-                data-aos="fade-left"
-                data-aos-duration="850"
-                data-aos-delay="150"
-                className="lg:col-span-5 relative w-full h-[420px] sm:h-[460px] bg-white/80 backdrop-blur-md rounded-2xl border border-[#1267E5]/20 shadow-xl overflow-hidden p-6 sm:p-8 flex flex-col justify-between"
-              >
-                <div className="absolute inset-0 bg-radial-gradient from-[#1267E5]/5 to-transparent pointer-events-none" />
-                
-                <div className="flex justify-between items-start border-b border-[#1267E5]/15 pb-4">
-                  <div>
-                    <span className="text-[10px] font-mono tracking-widest text-[#1267E5] block uppercase font-bold">SYSTEM ARCHITECTURE</span>
-                    <span className="text-xs font-bold text-gray-950 font-mono tracking-tight uppercase">Joya Connected Workspace</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>BRIDGES READY</span>
-                  </div>
-                </div>
-
-                {/* Architecture Visual Grid */}
-                <div className="flex-1 relative flex items-center justify-center py-6">
-                  {/* Central Node */}
-                  <div className="absolute z-20 w-24 h-24 bg-[#071B33] rounded-2xl border-2 border-[#1267E5] shadow-2xl flex flex-col items-center justify-center text-white text-center">
-                    <div className="w-2 h-2 rounded-full bg-[#39BFF8] animate-ping absolute -top-1 -right-1" />
-                    <span className="text-[9px] uppercase font-mono tracking-wider text-[#39BFF8]">CORE</span>
-                    <span className="text-xs font-black tracking-tight font-mono text-white">JOYA</span>
-                    <span className="text-[8px] uppercase font-mono tracking-widest text-gray-400">FLEET</span>
-                  </div>
-
-                  {/* Radiating lines & Outer Nodes */}
-                  <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-                    {/* Top Left: Aviation */}
-                    <line x1="50%" y1="50%" x2="22%" y2="22%" stroke={activeHeroNode === 0 ? "#1267E5" : "#cbd5e1"} strokeWidth={activeHeroNode === 0 ? "3" : "1.5"} strokeDasharray={activeHeroNode === 0 ? "0" : "4"} />
-                    {/* Top Right: Operational Data */}
-                    <line x1="50%" y1="50%" x2="78%" y2="22%" stroke={activeHeroNode === 1 ? "#1267E5" : "#cbd5e1"} strokeWidth={activeHeroNode === 1 ? "3" : "1.5"} strokeDasharray={activeHeroNode === 1 ? "0" : "4"} />
-                    {/* Bottom Left: Communications */}
-                    <line x1="50%" y1="50%" x2="22%" y2="78%" stroke={activeHeroNode === 2 ? "#1267E5" : "#cbd5e1"} strokeWidth={activeHeroNode === 2 ? "3" : "1.5"} strokeDasharray={activeHeroNode === 2 ? "0" : "4"} />
-                    {/* Bottom Right: Business Systems */}
-                    <line x1="50%" y1="50%" x2="78%" y2="78%" stroke={activeHeroNode === 3 ? "#1267E5" : "#cbd5e1"} strokeWidth={activeHeroNode === 3 ? "3" : "1.5"} strokeDasharray={activeHeroNode === 3 ? "0" : "4"} />
-                  </svg>
-
-                  {/* Category Nodes */}
-                  <div className="absolute top-2 left-2 z-10">
-                    <button
-                      type="button"
-                      aria-pressed={activeHeroNode === 0}
-                      onClick={() => setActiveHeroNode(0)}
-                      className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:outline-none cursor-pointer ${activeHeroNode === 0 ? 'bg-white border-[#1267E5] shadow-lg shadow-[#1267E5]/15 scale-105 ring-1 ring-[#1267E5]' : 'bg-white/80 border-gray-200 hover:bg-white'} max-w-[130px]`}
-                    >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <Database size={12} className={activeHeroNode === 0 ? "text-[#1267E5]" : "text-gray-400"} />
-                        <span className="text-[9px] font-mono tracking-widest uppercase text-gray-500 font-bold">AVIATION</span>
-                      </div>
-                      <span className="text-[10px] font-bold text-gray-950 block truncate">Skyputer & CAO</span>
-                    </button>
-                  </div>
-
-                  <div className="absolute top-2 right-2 z-10">
-                    <button
-                      type="button"
-                      aria-pressed={activeHeroNode === 1}
-                      onClick={() => setActiveHeroNode(1)}
-                      className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:outline-none cursor-pointer ${activeHeroNode === 1 ? 'bg-white border-[#1267E5] shadow-lg shadow-[#1267E5]/15 scale-105 ring-1 ring-[#1267E5]' : 'bg-white/80 border-gray-200 hover:bg-white'} max-w-[130px]`}
-                    >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <Cloud size={12} className={activeHeroNode === 1 ? "text-[#1267E5]" : "text-gray-400"} />
-                        <span className="text-[9px] font-mono tracking-widest uppercase text-gray-500 font-bold">WEATHER</span>
-                      </div>
-                      <span className="text-[10px] font-bold text-gray-950 block truncate">Meteorology</span>
-                    </button>
-                  </div>
-
-                  <div className="absolute bottom-2 left-2 z-10">
-                    <button
-                      type="button"
-                      aria-pressed={activeHeroNode === 2}
-                      onClick={() => setActiveHeroNode(2)}
-                      className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:outline-none cursor-pointer ${activeHeroNode === 2 ? 'bg-white border-[#1267E5] shadow-lg shadow-[#1267E5]/15 scale-105 ring-1 ring-[#1267E5]' : 'bg-white/80 border-gray-200 hover:bg-white'} max-w-[130px]`}
-                    >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <Radio size={12} className={activeHeroNode === 2 ? "text-[#1267E5]" : "text-gray-400"} />
-                        <span className="text-[9px] font-mono tracking-widest uppercase text-gray-500 font-bold">COMMS</span>
-                      </div>
-                      <span className="text-[10px] font-bold text-gray-950 block truncate">SMS & Email</span>
-                    </button>
-                  </div>
-
-                  <div className="absolute bottom-2 right-2 z-10">
-                    <button
-                      type="button"
-                      aria-pressed={activeHeroNode === 3}
-                      onClick={() => setActiveHeroNode(3)}
-                      className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:outline-none cursor-pointer ${activeHeroNode === 3 ? 'bg-white border-[#1267E5] shadow-lg shadow-[#1267E5]/15 scale-105 ring-1 ring-[#1267E5]' : 'bg-white/80 border-gray-200 hover:bg-white'} max-w-[130px]`}
-                    >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <Layers size={12} className={activeHeroNode === 3 ? "text-[#1267E5]" : "text-gray-400"} />
-                        <span className="text-[9px] font-mono tracking-widest uppercase text-gray-500 font-bold">FINANCE</span>
-                      </div>
-                      <span className="text-[10px] font-bold text-gray-950 block truncate">Accounting</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Info summary of the selected category */}
-                <div className="border-t border-[#1267E5]/15 bg-[#1267E5]/5 rounded-xl p-3">
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-[10px] text-[#1267E5] font-bold uppercase tracking-wider flex items-center gap-1">
-                      {heroCategories[activeHeroNode].icon}
-                      {heroCategories[activeHeroNode].name}
-                    </span>
-                    <span className="text-[9px] font-mono text-gray-600 bg-white/80 px-2 py-0.5 rounded border border-[#1267E5]/20">
-                      {heroCategories[activeHeroNode].protocol}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center text-[10px] text-gray-600 font-medium">
-                    <span>{heroCategories[activeHeroNode].desc}</span>
-                    <span className="font-mono text-[#1267E5] text-[9px]">Cycle: {heroCategories[activeHeroNode].latency}</span>
-                  </div>
-                </div>
-              </div>
+              <IntegrationHeroSelector />
 
             </div>
           </div>
@@ -1514,7 +1347,6 @@ export default function Integrations() {
           </div>
         </section>
 
-      </div>
-    </MotionConfig>
+    </div>
   );
 }
