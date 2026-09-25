@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import Image from 'next/image';
 import Link from '../components/RouterLink';
 import { HeroBackground } from '../components/HeroBackground';
 import {
@@ -33,6 +34,8 @@ interface ProductVisual {
   aspectRatio: "16:9" | "16:10";
   alt: string;
   imageUrl?: string;
+  width?: number;
+  height?: number;
 }
 
 interface ProductVisualFrameProps {
@@ -42,6 +45,8 @@ interface ProductVisualFrameProps {
   aspectRatio: "16:9" | "16:10";
   alt: string;
   imageUrl?: string;
+  width?: number;
+  height?: number;
   children?: React.ReactNode;
 }
 
@@ -52,9 +57,25 @@ export function ProductVisualFrame({
   aspectRatio,
   alt,
   imageUrl,
+  width,
+  height,
   children
 }: ProductVisualFrameProps) {
   const aspectClass = aspectRatio === "16:9" ? "aspect-[16/9]" : "aspect-[16/10]";
+
+  if (imageUrl?.startsWith('/')) {
+    return (
+      <Image
+        id={id}
+        src={imageUrl}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(max-width: 1024px) calc(100vw - 4rem), 58vw"
+        className={`w-full h-auto object-cover rounded-xl border border-[#1267E5]/20 shadow-md ${aspectClass}`}
+      />
+    );
+  }
 
   if (imageUrl) {
     return (
@@ -187,7 +208,9 @@ const REPORTING_VISUALS: Record<string, ProductVisual> = {
     description: "One configurable workspace for report structure, filters, templates and outputs.",
     aspectRatio: "16:9",
     alt: "Product visual reserved for the Joya Fleet reporting and analytics workspace interface",
-    imageUrl: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80"
+    imageUrl: "/images/reports-interface.png",
+    width: 1920,
+    height: 910
   }
 };
 
@@ -452,27 +475,27 @@ const CONNECTED_MODULES: ConnectedModule[] = [
   {
     title: "Flight Scheduling",
     text: "Use relevant planned and published schedule information in operational reports.",
-    destination: "/platform/flight-scheduling"
+    destination: "/products/flight-scheduling"
   },
   {
     title: "Operations & Dispatch",
     text: "Report on relevant trip, dispatch, flight-execution and journey information.",
-    destination: "/platform/operations-dispatch"
+    destination: "/products/operations-dispatch"
   },
   {
     title: "Crew Management & FTL",
     text: "Use relevant crew, duty, qualification and FTL information in report outputs.",
-    destination: "/platform/crew-management-ftl"
+    destination: "/products/crew-management-ftl"
   },
   {
     title: "Fleet & Maintenance Planning",
     text: "Prepare reports around relevant aircraft, fleet and maintenance information.",
-    destination: "/platform/fleet-maintenance"
+    destination: "/products/fleet-maintenance"
   },
   {
     title: "Integrations",
     text: "Extend selected reporting workflows through configured add-ons and separately assessed connections.",
-    destination: "/platform/integrations"
+    destination: "/products/integrations"
   }
 ];
 
@@ -510,7 +533,7 @@ export default function ReportingAnalytics() {
             
             {/* Elegant Breadcrumb */}
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/platform" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Reporting & Analytics</span>
             </nav>
@@ -559,7 +582,7 @@ export default function ReportingAnalytics() {
                       Request a Demo
                     </Link>
                     <Link
-                      to="/platform"
+                      to="/products"
                       className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                     >
                       Explore the Platform
@@ -596,6 +619,8 @@ export default function ReportingAnalytics() {
                     aspectRatio={REPORTING_VISUALS.reportingWorkspace.aspectRatio}
                     alt={REPORTING_VISUALS.reportingWorkspace.alt}
                     imageUrl={REPORTING_VISUALS.reportingWorkspace.imageUrl}
+                    width={REPORTING_VISUALS.reportingWorkspace.width}
+                    height={REPORTING_VISUALS.reportingWorkspace.height}
                   />
                 </div>
               </div>
@@ -685,6 +710,8 @@ export default function ReportingAnalytics() {
                           aspectRatio={cap.visual.aspectRatio}
                           alt={cap.visual.alt}
                           imageUrl={cap.visual.imageUrl}
+                          width={cap.visual.width}
+                          height={cap.visual.height}
                         />
                       </div>
                     </div>
@@ -855,6 +882,8 @@ export default function ReportingAnalytics() {
                     aspectRatio={REPORTING_VISUALS.reportTemplate.aspectRatio}
                     alt={REPORTING_VISUALS.reportTemplate.alt}
                     imageUrl={REPORTING_VISUALS.reportTemplate.imageUrl}
+                    width={REPORTING_VISUALS.reportTemplate.width}
+                    height={REPORTING_VISUALS.reportTemplate.height}
                   >
                     {/* Subtle decorative operational template hierarchy graphic without fictional elements */}
                     <div className="grid grid-cols-3 gap-2 pt-2">
@@ -1280,6 +1309,8 @@ export default function ReportingAnalytics() {
                 aspectRatio={REPORTING_VISUALS.reportingWorkspace.aspectRatio}
                 alt={REPORTING_VISUALS.reportingWorkspace.alt}
                 imageUrl={REPORTING_VISUALS.reportingWorkspace.imageUrl}
+                width={REPORTING_VISUALS.reportingWorkspace.width}
+                height={REPORTING_VISUALS.reportingWorkspace.height}
               >
                 {/* Subtle decorative operational graphics without fictional elements */}
                 <div className="space-y-2 pt-2">

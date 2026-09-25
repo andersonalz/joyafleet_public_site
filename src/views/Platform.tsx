@@ -1,9 +1,4 @@
-"use client";
-
-import React, { useEffect, useState } from 'react';
 import Link from '../components/RouterLink';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
-import { useSEO } from '../hooks/useSEO';
 import {
   Calendar,
   Radio,
@@ -17,10 +12,10 @@ import {
   Compass,
   Sliders,
   ChevronRight,
-  Maximize2,
-  X
 } from 'lucide-react';
 import { HeroBackground } from '../components/HeroBackground';
+import { PlatformWorkflowSelector } from '../components/PlatformWorkflowSelector';
+import { PlatformProductVisual } from '../components/PlatformProductVisual';
 
 // Product screenshot placeholder definition
 interface ProductVisual {
@@ -30,6 +25,8 @@ interface ProductVisual {
   aspectRatio: "16:9" | "16:10";
   alt: string;
   imageUrl?: string;
+  width?: number;
+  height?: number;
 }
 
 
@@ -40,7 +37,9 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "Visual schedule planning with recurring and ad-hoc flights, aircraft context, time zones and draft or published states.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet flight scheduling interface",
-    imageUrl: "/images/flight-scheduling-interface.png"
+    imageUrl: "/images/flight-scheduling-interface.png",
+    width: 1920,
+    height: 909,
   },
   operations: {
     id: "operations",
@@ -48,7 +47,9 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "Operational trips, assignments, dispatch release workflows, actual times and journey records.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet operations and dispatch interface",
-    imageUrl: "/images/flight-watch-interface.png"
+    imageUrl: "/images/flight-watch-interface.png",
+    width: 1920,
+    height: 908,
   },
   crew: {
     id: "crew",
@@ -56,7 +57,9 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "Crew schedules, duties, qualifications, endorsements and FTL visibility.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet crew management and FTL interface",
-    imageUrl: "/images/crew-planning-interface.png"
+    imageUrl: "/images/crew-planning-interface.png",
+    width: 1920,
+    height: 900,
   },
   fleet: {
     id: "fleet",
@@ -64,7 +67,9 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "Aircraft operational profiles, availability, scheduled maintenance, AOG periods and work orders.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet fleet and maintenance planning interface",
-    imageUrl: "/images/fleet-maintenance-interface.png"
+    imageUrl: "/images/fleet-maintenance-interface.png",
+    width: 1920,
+    height: 902,
   },
   reporting: {
     id: "reporting",
@@ -72,7 +77,9 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "Configurable report filters, reusable templates and PDF, Excel or CSV outputs.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet reporting and analytics interface",
-    imageUrl: "/images/reports-interface.png"
+    imageUrl: "/images/reports-interface.png",
+    width: 1920,
+    height: 910,
   },
   integrations: {
     id: "integrations",
@@ -80,7 +87,9 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "A visual connection map for Skyputer, CAO IRI, SMS and email channels, with space for separately assessed custom integrations.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet integration architecture",
-    imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+    imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    width: 1200,
+    height: 750,
   }
 };
 
@@ -121,28 +130,6 @@ interface SupportConfig {
 }
 
 export default function Platform() {
-  const [activeVisual, setActiveVisual] = useState<ProductVisual | null>(null);
-
-  useEffect(() => {
-    if (!activeVisual) return;
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setActiveVisual(null);
-    };
-
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [activeVisual]);
-
-  // Page SEO Metadata setup
-  useSEO({
-    title: "JoyaFleet Platform | Flight Management Software for Aviation Operations",
-    description: "Explore JoyaFleet, a cloud-based Flight Management Software platform connecting flight scheduling, flight operations, dispatch workflows, crew management, fleet visibility, reporting and aviation integrations.",
-    canonicalPath: "/platform",
-    ogTitle: "JoyaFleet Platform | Flight Management Software",
-    ogDescription: "Connect scheduling, operations, crew, dispatch, fleet visibility and reporting through one configurable aviation operations platform."
-  });
-
   // Platform Modules Content
   const platformModules: ModuleConfig[] = [
     {
@@ -158,7 +145,7 @@ export default function Platform() {
       ],
       outcome: "Move approved schedules into operational trips without rebuilding information across disconnected systems.",
       visual: PRODUCT_PLACEHOLDERS.scheduling,
-      ctaLink: "/platform/flight-scheduling",
+      ctaLink: "/products/flight-scheduling",
       ctaText: "Explore Flight Scheduling"
     },
     {
@@ -174,7 +161,7 @@ export default function Platform() {
       ],
       outcome: "Maintain a consistent operational record from trip preparation through completed flight records.",
       visual: PRODUCT_PLACEHOLDERS.operations,
-      ctaLink: "/platform/operations-dispatch",
+      ctaLink: "/products/operations-dispatch",
       ctaText: "Explore Operations & Dispatch",
       constraintsWarning: "Operational checks and dispatch release workflows"
     },
@@ -191,7 +178,7 @@ export default function Platform() {
       ],
       outcome: "Support informed crew planning by keeping availability, qualifications and duty information visible.",
       visual: PRODUCT_PLACEHOLDERS.crew,
-      ctaLink: "/platform/crew-management-ftl",
+      ctaLink: "/products/crew-management-ftl",
       ctaText: "Explore Crew Management & FTL",
       constraintsWarning: "FTL, duty and rest visibility for crew planning"
     },
@@ -208,7 +195,7 @@ export default function Platform() {
       ],
       outcome: "Help planning teams understand how aircraft status and maintenance activity affect the operational schedule.",
       visual: PRODUCT_PLACEHOLDERS.fleet,
-      ctaLink: "/platform/fleet-maintenance",
+      ctaLink: "/products/fleet-maintenance",
       ctaText: "Explore Fleet & Maintenance"
     },
     {
@@ -224,7 +211,7 @@ export default function Platform() {
       ],
       outcome: "Create repeatable operational reports without rebuilding information across disconnected spreadsheets.",
       visual: PRODUCT_PLACEHOLDERS.reporting,
-      ctaLink: "/platform/reporting-analytics",
+      ctaLink: "/products/reporting-analytics",
       ctaText: "Explore Reporting & Analytics"
     },
     {
@@ -240,7 +227,7 @@ export default function Platform() {
       ],
       outcome: "Extend operational workflows through configured add-ons and separately assessed integration projects.",
       visual: PRODUCT_PLACEHOLDERS.integrations,
-      ctaLink: "/platform/integrations",
+      ctaLink: "/products/integrations",
       ctaText: "Explore Integrations",
       constraintsWarning: "Additional integrations require documented requirements, available APIs and an agreed implementation scope."
     }
@@ -325,12 +312,8 @@ export default function Platform() {
     }
   ];
 
-  // Interactive states for sections
-  const [activeWorkflowIndex, setActiveWorkflowIndex] = useState<number>(0);
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full pointer-events-auto min-h-screen font-sans text-gray-900">
+    <div className="w-full pointer-events-auto min-h-screen font-sans text-gray-900">
         
         {/* SECTION 1 — PLATFORM HERO */}
         <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
@@ -749,25 +732,14 @@ export default function Platform() {
 
                         {/* Mockup Body Container */}
                         {module.visual.imageUrl ? (
-                          <button
-                            type="button"
-                            onClick={() => setActiveVisual(module.visual)}
-                            className="group relative block w-full overflow-hidden rounded-xl border border-gray-200 shadow-xs cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2"
-                            aria-label={`Enlarge ${module.visual.title}`}
-                          >
-                            <img
-                              id={module.visual.id}
-                              src={module.visual.imageUrl}
-                              alt={module.visual.alt}
-                              className="w-full h-auto object-cover aspect-[16/10] transition-transform duration-300 group-hover:scale-[1.02]"
-                              referrerPolicy="no-referrer"
-                            />
-                            <span className="absolute inset-0 flex items-center justify-center bg-[#071E3D]/0 transition-colors duration-300 group-hover:bg-[#071E3D]/30">
-                              <span className="flex items-center gap-2 rounded-lg bg-white/95 px-3 py-2 text-xs font-bold text-[#10233F] opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                                <Maximize2 size={15} aria-hidden="true" /> Enlarge image
-                              </span>
-                            </span>
-                          </button>
+                          <PlatformProductVisual
+                            id={module.visual.id}
+                            title={module.visual.title}
+                            alt={module.visual.alt}
+                            imageUrl={module.visual.imageUrl}
+                            width={module.visual.width}
+                            height={module.visual.height}
+                          />
                         ) : (
                           <div className="bg-gradient-to-b from-[#071B33] to-[#0D2E55] text-white rounded-xl aspect-[16/10] p-6 flex flex-col justify-between relative overflow-hidden border border-[#1267E5]/30">
                             <div className="absolute inset-0 bg-radial-gradient from-[#1267E5]/20 to-transparent pointer-events-none" />
@@ -811,104 +783,7 @@ export default function Platform() {
           </div>
         </section>
 
-        {/* SECTION 4 — CONNECTED OPERATIONAL FLOW */}
-        <section className="py-20 sm:py-28 relative isolate">
-          <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
-            <div className="bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] rounded-3xl p-8 sm:p-14 lg:p-16 border border-[#1267E5]/30 shadow-2xl text-white relative overflow-hidden">
-              <div className="max-w-3xl mb-14 text-left relative z-10">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/20 text-[#38BDF8] border border-[#38BDF8]/30 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                  CONNECTED FROM PLAN TO RECORD
-                </span>
-                <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6">
-                  Manage the complete flight lifecycle from planning to reporting.
-                </h2>
-                <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed">
-                  Operational information created during scheduling continues through aircraft coordination, crew planning, dispatch activities, flight execution and reporting.
-                </p>
-              </div>
-
-              {/* Desktop horizontal track */}
-              <div className="hidden md:block relative mb-12 z-10">
-                <div className="absolute top-1/2 left-0 w-full h-[1px] bg-white/20 -translate-y-1/2 z-0" />
-                
-                <div className="grid grid-cols-6 gap-4 relative z-10">
-                  {workflowStages.map((stage, sIdx) => {
-                    const isActive = sIdx === activeWorkflowIndex;
-                    return (
-                      <button
-                        key={stage.number}
-                        type="button"
-                        onClick={() => setActiveWorkflowIndex(sIdx)}
-                        aria-pressed={isActive}
-                        aria-label={`Select stage ${stage.number}: ${stage.title}`}
-                        className="flex flex-col items-center text-center group cursor-pointer focus-visible:ring-2 focus-visible:ring-[#39BFF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none rounded-xl p-1"
-                      >
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border transition-all mb-4 ${
-                          isActive 
-                            ? 'bg-[#39BFF8] text-[#071B33] border-[#39BFF8] shadow-lg shadow-[#39BFF8]/40 scale-110' 
-                            : 'bg-white/10 text-gray-300 border-white/20 group-hover:border-white/50'
-                        }`}>
-                          {stage.number}
-                        </div>
-                        <h3 className={`text-sm font-bold tracking-tight mb-2 transition-colors ${
-                          isActive ? 'text-[#39BFF8]' : 'text-gray-300 group-hover:text-white'
-                        }`}>
-                          {stage.title}
-                        </h3>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Desktop active display frame */}
-              <div className="hidden md:block bg-[#071B33]/90 border border-[#1267E5]/40 backdrop-blur-xl rounded-2xl p-8 max-w-3xl mx-auto shadow-2xl relative z-10">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeWorkflowIndex}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3 }}
-                    className="text-center"
-                  >
-                    <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] uppercase block mb-2 font-bold">
-                      WORKFLOW STAGE 0{workflowStages[activeWorkflowIndex].number} OF 06
-                    </span>
-                    <h3 className="text-2xl font-bold text-white mb-4">
-                      {workflowStages[activeWorkflowIndex].title}
-                    </h3>
-                    <p className="text-base text-blue-100 leading-relaxed max-w-lg mx-auto">
-                      {workflowStages[activeWorkflowIndex].text}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Mobile vertical flow timeline */}
-              <div className="block md:hidden space-y-6 relative z-10">
-                <div className="absolute top-0 left-5 w-[1px] h-full bg-white/20 z-0" />
-                
-                {workflowStages.map((stage) => (
-                  <div key={stage.number} className="flex gap-4 relative z-10">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-[#1267E5] text-white border border-[#39BFF8]/40 shrink-0">
-                      {stage.number}
-                    </div>
-                    <div className="flex-1 bg-[#071B33]/90 border border-[#1267E5]/40 rounded-2xl p-5 text-left">
-                      <h3 className="text-base font-bold text-white mb-1">
-                        {stage.title}
-                      </h3>
-                      <p className="text-xs text-blue-100 leading-relaxed">
-                        {stage.text}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
+        <PlatformWorkflowSelector workflowStages={workflowStages} />
         {/* SECTION 5 — ROLE-BASED PLATFORM EXPERIENCE */}
         <section className="py-20 sm:py-28 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
@@ -1092,44 +967,5 @@ export default function Platform() {
         </section>
 
       </div>
-      <AnimatePresence>
-        {activeVisual?.imageUrl && (
-          <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#071B33]/85 p-4 sm:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Enlarged ${activeVisual.title}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveVisual(null)}
-          >
-            <motion.div
-              className="relative flex max-h-full w-full max-w-6xl flex-col rounded-2xl bg-white p-3 shadow-2xl"
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveVisual(null)}
-                className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#071B33]/90 text-white shadow-lg transition-colors hover:bg-[#1267E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2"
-                aria-label="Close enlarged image"
-                autoFocus
-              >
-                <X size={20} aria-hidden="true" />
-              </button>
-              <img
-                src={activeVisual.imageUrl}
-                alt={activeVisual.alt}
-                className="max-h-[82vh] w-full rounded-xl object-contain"
-                referrerPolicy="no-referrer"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </MotionConfig>
   );
 }

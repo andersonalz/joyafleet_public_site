@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ArrowRight, BarChart3, Calendar, Check, FileText, Radio, Users } from 'lucide-react';
 import Link from './RouterLink';
@@ -88,9 +89,12 @@ export function HomeWorkflowSelector() {
                         Schedule planner interface displaying aircraft schedules, turnaround windows and ground stops.
                       </p>
                       <div className="relative rounded-2xl overflow-hidden border border-[#002D70] bg-[#002D70]/40 shadow-sm">
-                        <img
+                        <Image
                           src="/images/flight-scheduling-interface.png"
                           alt="Joya flight scheduling interface"
+                          width={1920}
+                          height={909}
+                          sizes="(max-width: 1024px) calc(100vw - 4rem), 56vw"
                           className="w-full h-auto object-cover max-h-[400px]"
                         />
                       </div>
@@ -113,9 +117,12 @@ export function HomeWorkflowSelector() {
                         Allocate crew to operational trips and review FTL duty limit guidelines and rest requirements.
                       </p>
                       <div className="relative rounded-2xl overflow-hidden border border-[#002D70] bg-[#002D70]/40 shadow-sm">
-                        <img
+                        <Image
                           src="/images/operations-interface.png"
                           alt="Joya operations interface"
+                          width={1920}
+                          height={908}
+                          sizes="(max-width: 1024px) calc(100vw - 4rem), 56vw"
                           className="w-full h-auto object-cover max-h-[400px]"
                         />
                       </div>
@@ -138,9 +145,12 @@ export function HomeWorkflowSelector() {
                         Review flight dispatcher checklists and record dispatch release details.
                       </p>
                       <div className="relative rounded-2xl overflow-hidden border border-[#002D70] bg-[#002D70]/40 shadow-sm">
-                        <img
+                        <Image
                           src="/images/crew-planning-interface.png"
                           alt="Joya crew planning interface"
+                          width={1920}
+                          height={900}
+                          sizes="(max-width: 1024px) calc(100vw - 4rem), 56vw"
                           className="w-full h-auto object-cover max-h-[400px]"
                         />
                       </div>
@@ -163,9 +173,12 @@ export function HomeWorkflowSelector() {
                         Record actual out-off-on-in (OOOI) times, actual departure/arrival records and delays.
                       </p>
                       <div className="relative rounded-2xl overflow-hidden border border-[#002D70] bg-[#002D70]/40 shadow-sm">
-                        <img
+                        <Image
                           src="/images/flight-watch-interface.png"
                           alt="Joya Flight Watch interface"
+                          width={1920}
+                          height={908}
+                          sizes="(max-width: 1024px) calc(100vw - 4rem), 56vw"
                           className="w-full h-auto object-cover max-h-[400px]"
                         />
                       </div>
@@ -188,9 +201,12 @@ export function HomeWorkflowSelector() {
                         Generate comprehensive operational flight reports, journey logs, fuel audit logs, delay analytics, and performance reports.
                       </p>
                       <div className="relative rounded-2xl overflow-hidden border border-[#002D70] bg-[#002D70]/40 shadow-sm">
-                        <img
+                        <Image
                           src="/images/reports-interface.png"
                           alt="Joya reports interface"
+                          width={1920}
+                          height={910}
+                          sizes="(max-width: 1024px) calc(100vw - 4rem), 56vw"
                           className="w-full h-auto object-cover max-h-[400px]"
                         />
                       </div>
@@ -313,7 +329,7 @@ export function HomeWorkflowSelector() {
               </div>
 
               <div className="border-t border-[#DCE8F5] pt-8 mt-8">
-                <Link to="/platform" className="text-base font-bold text-[#1267E5] hover:text-[#1F8BFF] inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]">
+                <Link to="/products" className="text-base font-bold text-[#1267E5] hover:text-[#1F8BFF] inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]">
                   Explore full platform features <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>

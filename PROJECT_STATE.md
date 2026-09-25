@@ -14,35 +14,22 @@
 
 ## Current
 
-- Active task: `tasks/phase-15-images/task.md`
-- Phase: Phase 15 — Image optimization
-- Status: READY
-- Current milestone: Not started
-- Last completed milestone: M5 — Verify reduced-motion, initial visibility and representative animations
-- Last completed phase: Phase 14 — Animation architecture cleanup
-- Baseline commit: `6a623a8`
-- Next gate: Phase 15 completion
+- Active task: none — frontend boundary complete
+- Phase: Phase 16 — Frontend Architecture V1 Release Gate
+- Status: DONE
+- Current milestone: M5 — complete
+- Last completed phase: Phase 16 — Frontend Architecture V1 Release Gate
+- Baseline commit: `a12dcac437c6deab3eb5436a68bbc5ceb679c443`
+- Next gate: frontend implementation boundary complete
+- Backend B1: TODO; explicit user start remains required
 
-## Current task state
+## Frontend Architecture V1 result
 
-- Phase 14 removed the duplicate global ScrollRevealManager and its CSS; AOS now owns authored entrance reveals, with Motion and GSAP retained for stateful UI and video behavior.
-- Production browser verification passed for AOS initialization, Motion tab interaction, reduced-motion visibility, and absence of task-caused runtime errors.
-
-## M1 findings
-
-### Crew Management FTL
-- One hero selector requires client state/events.
-- Six in-view Motion card animations require client runtime or a small reusable Motion wrapper.
-- Large static marketing sections are candidates for Server Components.
-
-### Fleet Maintenance
-- One stateful hero selector with Motion transition.
-- Static marketing sections are candidates for Server Components.
-
-### Integrations
-- One stateful hero-node selector.
-- No actual `motion.*` usage was found in the M1 audit.
-- Large static sections are candidates for Server Components.
+- Status: PASS
+- Canonical SEO host: `https://joyafleet.ir` across production defaults, metadata, schema, sitemap, and robots.
+- Canonical product namespace: `/products/*`; `/platform/*` and `/product/*` are permanent legacy redirects.
+- AOS reveals, reduced-motion visibility, Motion interactions, GSAP video/pointer behavior, desktop/mobile navigation, and hydration were verified in the standalone production browser run without task-caused console errors.
+- Gate C, final deterministic validation, standalone HTML checks, and independent review passed.
 
 ## Architecture snapshot
 
@@ -50,49 +37,27 @@
 - Node.js target: 22.
 - Deployment: Next.js standalone server.
 - CMS runtime dependency: removed.
-- Contact: Server page + ContactForm/Newsletter client islands; no full-page CSR bailout.
-- Reporting Analytics: Server-first.
-- Security: Server + small Motion islands.
-- Operations Dispatch: Server + DispatchExecutionSelector client island.
-- Remaining large client-heavy areas include:
-- Global runtime is isolated in focused client islands; image optimization remains the next frontend concern.
+- Public architecture is predominantly Server-first with focused Client islands.
+- Canonical product namespace is `/products/*`.
+- Legacy `/platform/*` and `/product/*` behavior is implemented as permanent redirects.
+- SiteShell has been reduced to a Server shell with focused browser runtime islands.
+- Contact/Newsletter production submission remains intentionally deferred to Backend B1–B3.
 
 ## Locked product and SEO decisions
 
-- Canonical product namespace will be `/products/*`.
-- Navbar label will become `Products`.
-- Legacy `/platform/*` and `/product/*` will permanently redirect to `/products/*` in their scheduled phases.
-- Images are optimized page-by-page after architecture and global runtime work.
-- Contact/Newsletter backend starts only after Frontend Architecture V1 passes.
-- Static/SSG remains valid for static pages when initial HTML is complete; per-request SSR is not required for SEO.
+- Primary SEO host: `https://joyafleet.ir`.
+- Secondary `.com` host must not become an indexable canonical copy.
+- Canonical product namespace: `/products/*`.
+- Legacy `/platform/*` and `/product/*` are not canonical namespaces.
+- Navbar taxonomy: `Products`.
+- Static/SSG is valid when initial HTML is complete.
+- Backend B1 must not start until Phase 16 passes again.
 
-## Known deferred functional gap
+## Remaining frontend risks
 
-- ContactForm and NewsletterSignup currently do not have real production backend submission.
-- This is intentionally deferred to Backend phases B1–B3.
+- Intentional external visual providers remain runtime dependencies where no approved local replacement exists.
+- Contact and newsletter production submission remain deferred to Backend B1–B3.
 
-## Automatic continuation rule
+## Stop condition
 
-While `Mode: AUTO_CONTINUE`:
-
-1. Resume the active task from its persisted milestone.
-2. Complete and validate that task.
-3. Update its `task.md`, `ROADMAP.md`, and this file.
-4. Start the next eligible task automatically when dependencies/gates pass.
-5. Do not pause merely to report a successful milestone or phase.
-6. Stop only on a mandatory stop condition from `AGENTS.md`.
-7. Stop after Phase 16 completes.
-8. Do not automatically start Backend B1.
-
-## Handoff rule
-
-This file is a snapshot, not a history log.
-
-When a phase completes:
-- replace `Active task`, `Phase`, `Status`, and milestone fields with the next task;
-- update `Last completed phase`;
-- update the next gate if it changes;
-- retain only architecture/risk bullets that remain materially relevant;
-- remove stale milestone-specific details from prior phases.
-
-Do not append chronological progress entries.
+The configured automatic frontend execution boundary is complete. Do not start Backend B1 without an explicit user request.

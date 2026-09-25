@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from '../components/RouterLink';
 import { FleetHeroSelector } from '../components/FleetHeroSelector';
 import { HeroBackground } from '../components/HeroBackground';
@@ -26,6 +27,8 @@ interface ProductVisual {
   aspectRatio: "16:9" | "16:10";
   alt: string;
   imageUrl?: string;
+  width?: number;
+  height?: number;
 }
 
 interface ProductVisualFrameProps {
@@ -35,6 +38,8 @@ interface ProductVisualFrameProps {
   aspectRatio: "16:9" | "16:10";
   alt: string;
   imageUrl?: string;
+  width?: number;
+  height?: number;
   children?: React.ReactNode;
 }
 
@@ -45,9 +50,15 @@ export function ProductVisualFrame({
   aspectRatio,
   alt,
   imageUrl,
+  width,
+  height,
   children
 }: ProductVisualFrameProps) {
   const aspectClass = aspectRatio === "16:9" ? "aspect-[16/9]" : "aspect-[16/10]";
+
+  if (imageUrl?.startsWith('/')) {
+    return <Image id={id} src={imageUrl} alt={alt} width={width ?? 1200} height={height ?? 750} sizes="(max-width: 1024px) calc(100vw - 4rem), 58vw" className={`h-auto w-full object-cover rounded-xl border border-gray-200/80 shadow-md ${aspectClass}`} />;
+  }
 
   if (imageUrl) {
     return (
@@ -140,7 +151,9 @@ const FLEET_MAINTENANCE_VISUALS: Record<string, ProductVisual> = {
     description: "Aircraft profiles, status, planned flights, scheduled maintenance, AOG periods and work-order information in one connected workspace.",
     aspectRatio: "16:9",
     alt: "Product visual reserved for the Joya Fleet fleet and maintenance planning workspace interface",
-    imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+    imageUrl: "/images/fleet-maintenance-interface.png",
+    width: 1920,
+    height: 902,
   }
 };
 
@@ -386,27 +399,27 @@ export default function FleetMaintenance() {
     {
       title: "Flight Scheduling",
       text: "Use relevant aircraft availability and operational information during schedule planning.",
-      destination: "/platform/flight-scheduling"
+      destination: "/products/flight-scheduling"
     },
     {
       title: "Operations & Dispatch",
       text: "Keep aircraft information connected to trip preparation and flight execution records.",
-      destination: "/platform/operations-dispatch"
+      destination: "/products/operations-dispatch"
     },
     {
       title: "Crew Management & FTL",
       text: "Coordinate relevant aircraft-type and crew-requirement context during planning.",
-      destination: "/platform/crew-management-ftl"
+      destination: "/products/crew-management-ftl"
     },
     {
       title: "Reporting & Analytics",
       text: "Use relevant aircraft, flight and maintenance information in configurable reports.",
-      destination: "/platform/reporting-analytics"
+      destination: "/products/reporting-analytics"
     },
     {
       title: "Integrations",
       text: "Extend selected workflows through configured add-ons and separately assessed connections.",
-      destination: "/platform/integrations"
+      destination: "/products/integrations"
     }
   ];
 
@@ -440,7 +453,7 @@ export default function FleetMaintenance() {
             
             {/* Elegant Breadcrumb */}
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/platform" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Fleet & Maintenance Planning</span>
             </nav>
@@ -489,7 +502,7 @@ export default function FleetMaintenance() {
                       Request a Demo
                     </Link>
                     <Link
-                      to="/platform"
+                      to="/products"
                       className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                     >
                       Explore the Platform
@@ -620,6 +633,8 @@ export default function FleetMaintenance() {
                           aspectRatio={cap.visual.aspectRatio}
                           alt={cap.visual.alt}
                           imageUrl={cap.visual.imageUrl}
+                          width={cap.visual.width}
+                          height={cap.visual.height}
                         />
                       </div>
                     </div>
@@ -737,6 +752,8 @@ export default function FleetMaintenance() {
                     aspectRatio={FLEET_MAINTENANCE_VISUALS.workspace.aspectRatio}
                     alt={FLEET_MAINTENANCE_VISUALS.workspace.alt}
                     imageUrl={FLEET_MAINTENANCE_VISUALS.workspace.imageUrl}
+                    width={FLEET_MAINTENANCE_VISUALS.workspace.width}
+                    height={FLEET_MAINTENANCE_VISUALS.workspace.height}
                   >
                     <div className="grid grid-cols-4 gap-2 pt-2">
                       {Array.from({ length: 4 }).map((_, colIdx) => (
@@ -891,7 +908,7 @@ export default function FleetMaintenance() {
 
             <div className="flex flex-col sm:flex-row items-center gap-4">
               <Link
-                to="/platform/flight-scheduling"
+                to="/products/flight-scheduling"
                 className="bg-[#1267E5] hover:bg-[#0E54BD] text-white font-bold px-6 py-3 rounded-lg text-sm transition-all shadow-md shadow-[#1267E5]/20 flex items-center gap-2 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <span>Explore Flight Scheduling</span>
@@ -1073,6 +1090,8 @@ export default function FleetMaintenance() {
                 aspectRatio={FLEET_MAINTENANCE_VISUALS.workspace.aspectRatio}
                 alt={FLEET_MAINTENANCE_VISUALS.workspace.alt}
                 imageUrl={FLEET_MAINTENANCE_VISUALS.workspace.imageUrl}
+                width={FLEET_MAINTENANCE_VISUALS.workspace.width}
+                height={FLEET_MAINTENANCE_VISUALS.workspace.height}
               >
                 {/* Subtle decorative operational graphics without fictional elements */}
                 <div className="space-y-2 pt-2">

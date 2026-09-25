@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
-import Blog from '../../../views/Blog';
+import { BlogArticleView } from '../../../views/BlogArticleView';
 import { BLOG_POSTS } from '../../../content/blog';
 import { createPageMetadata } from '../../metadata';
 
@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps) {
   const { slug } = await params;
   const article = BLOG_POSTS.find((post) => post.slug === slug);
 
-  if (article) return <Blog />;
+  if (article) return <BlogArticleView slug={slug} />;
 
   const legacyArticle = BLOG_POSTS.find((post) => post.id === slug);
   if (legacyArticle) redirect(`/blog/${legacyArticle.slug}`);

@@ -1,13 +1,9 @@
-"use client";
-
 /*
  * Copyright 2026 Joya Fleet
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
 import Link from '../components/RouterLink';
-import { motion, MotionConfig } from 'motion/react';
 import { HeroBackground } from '../components/HeroBackground';
 import {
   User,
@@ -21,9 +17,9 @@ import {
   ShieldCheck,
   Cpu,
   Workflow,
-  ChevronDown
 } from 'lucide-react';
-import { useSEO } from '../hooks/useSEO';
+import { AboutFaq } from '../components/AboutFaq';
+import { MotionReveal } from '../components/MotionReveal';
 
 interface TeamMember {
   name: string;
@@ -97,23 +93,8 @@ const FAQS: FAQItem[] = [
 ];
 
 export default function AboutUs() {
-  useSEO({
-    title: "About Joya Fleet | Airline Operations Platform",
-    description: "Learn why Joya Fleet was developed in Shiraz, Iran, how the platform supports connected flight-operations workflows and who is building it.",
-    canonicalPath: "/about",
-    ogTitle: "About Joya Fleet | Airline Operations Platform",
-    ogDescription: "Learn about the Joya Fleet project, its product direction, development team and focus on connected airline operations."
-  });
-
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const toggleFaq = (idx: number) => {
-    setOpenFaq(openFaq === idx ? null : idx);
-  };
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
         
         {/* HERO SECTION */}
         <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
@@ -121,10 +102,8 @@ export default function AboutUs() {
           <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
             
             {/* Breadcrumb */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+            <MotionReveal
+              variant="aboutBreadcrumb"
               data-aos="fade-down"
             >
               <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
@@ -132,14 +111,12 @@ export default function AboutUs() {
                 <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
                 <span className="text-[#38BDF8] font-bold" aria-current="page">About Joya Fleet</span>
               </nav>
-            </motion.div>
+            </MotionReveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               
-              <motion.div
-                initial={{ opacity: 0, x: -40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              <MotionReveal
+                variant="hero"
                 data-aos="fade-right"
                 className="lg:col-span-8 flex flex-col items-start text-left bg-white/95 backdrop-blur-2xl p-8 sm:p-12 rounded-3xl border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900"
               >
@@ -167,7 +144,7 @@ export default function AboutUs() {
                     Meet Our Engineering Team
                   </Link>
                   <Link
-                    to="/platform"
+                    to="/products"
                     className="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-gray-800 font-bold px-8 py-3.5 rounded-lg text-sm transition-all"
                   >
                     Explore Platform Capabilities
@@ -185,13 +162,11 @@ export default function AboutUs() {
                     <ShieldCheck size={14} className="text-[#1267E5]" /> Dedicated Aviation Focus
                   </span>
                 </div>
-              </motion.div>
+              </MotionReveal>
 
               {/* Quick Aviation Facts Card */}
-              <motion.div
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              <MotionReveal
+                variant="aboutRight"
                 data-aos="fade-left"
                 className="lg:col-span-4 relative overflow-hidden rounded-3xl bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] p-8 text-white border border-[#38BDF8]/30 shadow-2xl flex flex-col justify-between h-full min-h-[380px]"
               >
@@ -223,7 +198,7 @@ export default function AboutUs() {
                     <span className="text-white font-bold">Regional & Charter</span>
                   </div>
                 </div>
-              </motion.div>
+              </MotionReveal>
 
             </div>
           </div>
@@ -473,60 +448,7 @@ export default function AboutUs() {
           </div>
         </section>
 
-        {/* SECTION 6 — FREQUENTLY ASKED QUESTIONS (ACCORDION) */}
-        <section className="py-20 sm:py-28 relative isolate">
-          <div className="px-5 sm:px-8 max-w-4xl mx-auto w-full">
-            
-            <div className="mb-14 text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Sparkles size={12} className="text-[#1267E5]" /> QUESTIONS & ANSWERS
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-base sm:text-lg text-gray-700">
-                Clear answers about Joya Fleet origin, capabilities, deployment models and support.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              {FAQS.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={faq.question}
-                    className={`bg-white/90 backdrop-blur-md border transition-all rounded-2xl overflow-hidden ${
-                      isOpen ? 'border-[#1267E5] shadow-lg shadow-[#1267E5]/10' : 'border-gray-200/80 hover:border-[#1267E5]/40 shadow-xs'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(idx)}
-                      aria-expanded={isOpen}
-                      className="w-full text-left p-6 flex justify-between items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
-                    >
-                      <h3 className="text-base sm:text-lg font-bold text-gray-950 pr-4">
-                        {faq.question}
-                      </h3>
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform ${
-                        isOpen ? 'bg-[#1267E5] text-white rotate-180' : 'bg-gray-100 text-gray-600'
-                      }`}>
-                        <ChevronDown size={16} />
-                      </div>
-                    </button>
-
-                    {isOpen && (
-                      <div className="px-6 pb-6 pt-2 text-sm sm:text-base text-gray-700 leading-relaxed border-t border-gray-100">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-        </section>
+        <AboutFaq faqs={FAQS} />
 
         {/* SECTION 7 — CLOSING AVIATION CTA */}
         <section id="about-cta-section" className="py-20 sm:py-28 relative isolate overflow-hidden">
@@ -555,7 +477,7 @@ export default function AboutUs() {
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link
-                  to="/platform"
+                  to="/products"
                   className="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-center font-bold px-6 py-4 rounded-xl text-sm flex items-center justify-center"
                 >
                   <span>Explore Platform</span>
@@ -566,6 +488,5 @@ export default function AboutUs() {
         </section>
 
       </div>
-    </MotionConfig>
   );
 }

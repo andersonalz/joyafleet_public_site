@@ -35,44 +35,44 @@ export function Navbar() {
 
   const productModules = [
     {
-      name: 'Product Overview',
-      path: '/product',
+      name: 'Products Overview',
+      path: '/products',
       desc: 'Complete high-level view of Joya Fleet capabilities',
       icon: Layers,
     },
     {
       name: 'Flight Scheduling',
-      path: '/product/flight-scheduling',
+      path: '/products/flight-scheduling',
       desc: 'Interactive gantt timeline, slots, and schedule drafting',
       icon: Calendar,
     },
     {
       name: 'Operations & Dispatch',
-      path: '/product/operations-dispatch',
+      path: '/products/operations-dispatch',
       desc: 'Live movement logs, dispatch releases, and flight tracking',
       icon: Radio,
     },
     {
       name: 'Crew Management & FTL',
-      path: '/product/crew-management-ftl',
+      path: '/products/crew-management-ftl',
       desc: 'Duty rosters, FTL compliance, and qualification tracking',
       icon: Users,
     },
     {
       name: 'Fleet & Maintenance',
-      path: '/product/fleet-maintenance',
+      path: '/products/fleet-maintenance',
       desc: 'Aircraft status, AOG visibility, and work order planning',
       icon: Wrench,
     },
     {
       name: 'Reporting & Analytics',
-      path: '/product/reporting-analytics',
+      path: '/products/reporting-analytics',
       desc: 'Operational metrics, custom reports, and performance insights',
       icon: BarChart3,
     },
     {
       name: 'Integrations',
-      path: '/product/integrations',
+      path: '/products/integrations',
       desc: 'Connected Skyputer, CAO IRI, weather, and accounting interfaces',
       icon: Plug,
     },
@@ -209,10 +209,8 @@ export function Navbar() {
   };
 
   const isProductActive = 
-    pathname === '/product' ||
-    pathname === '/platform' ||
-    pathname.startsWith('/product/') ||
-    pathname.startsWith('/platform/');
+    pathname === '/products' ||
+    pathname.startsWith('/products/');
 
   return (
     <>
@@ -278,7 +276,7 @@ export function Navbar() {
                   : 'text-sky-100/85 hover:bg-white/10 hover:text-white'
               }`}
             >
-              <span>Product</span>
+              <span>Products</span>
               <ChevronDown 
                 size={14} 
                 className={`transition-transform duration-200 ${productDropdownOpen ? 'rotate-180' : ''}`} 
@@ -291,7 +289,7 @@ export function Navbar() {
                 className="absolute top-full left-1/2 z-50 mt-3 w-[380px] -translate-x-1/2 rounded-xl border border-sky-200/20 bg-[#071f45]/98 p-2.5 shadow-2xl backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 sm:w-[420px]"
               >
                 <div className="mb-1 flex items-center justify-between border-b border-sky-100/15 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-sky-100/70">
-                  <span>Product Modules</span>
+                  <span>Products</span>
                   <span className="font-mono text-[10px] font-normal text-sky-100/55">7 Sections</span>
                 </div>
 
@@ -300,7 +298,7 @@ export function Navbar() {
                     const Icon = item.icon;
                     const isActive = 
                       pathname === item.path ||
-                      (item.path === '/product' && (pathname === '/platform' || pathname === '/product'));
+                      item.path === '/products' && pathname === '/products';
 
                     return (
                       <Link
@@ -323,7 +321,7 @@ export function Navbar() {
                         <div className="flex flex-col text-left">
                           <span className="text-xs font-bold tracking-tight leading-snug flex items-center gap-1.5">
                             {item.name}
-                            {item.path === '/product' && (
+                            {item.path === '/products' && (
                               <span className={`text-[9px] font-mono uppercase px-1.5 py-0.2 rounded ${
                                 isActive ? 'bg-white/20 text-white' : 'bg-sky-300/15 text-sky-200'
                               }`}>
@@ -431,7 +429,7 @@ export function Navbar() {
               className="flex w-full items-center justify-between py-2.5 text-base font-bold text-white focus-visible:outline-none"
             >
               <span className="flex items-center gap-2">
-                <span>Product</span>
+                <span>Products</span>
                 <span className="rounded-md bg-sky-300/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-200">
                   7 Modules
                 </span>
@@ -448,7 +446,7 @@ export function Navbar() {
                   const Icon = item.icon;
                   const isActive = 
                     pathname === item.path ||
-                    (item.path === '/product' && (pathname === '/platform' || pathname === '/product'));
+                    item.path === '/products' && pathname === '/products';
                   return (
                     <Link
                       key={item.name}

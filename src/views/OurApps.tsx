@@ -1523,7 +1523,7 @@ export default function OurApps() {
                 Request Demo
               </Link>
               <Link 
-                to="/platform" 
+                to="/products"
                 className="w-full sm:w-auto text-white font-semibold text-sm sm:text-base hover:underline border border-white/30 hover:bg-white/10 px-8 py-3.5 rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Explore Web Platform

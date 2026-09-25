@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joyafleet.com';
+import { siteMetadataBase } from './metadata';
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: '*', allow: '/' }, sitemap: new URL('/sitemap.xml', siteUrl).toString() };
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: new URL('/sitemap.xml', siteMetadataBase).toString() };
 }

@@ -14,8 +14,9 @@ The primary host is the only host emitted by canonical tags, Open Graph URLs, ro
 | --- | --- | --- | --- | --- | --- |
 | `/` | yes | index, follow | self on `.ir` | include | allow |
 | `/about`, `/contact`, `/solutions`, `/security`, `/our-apps` | yes | index, follow | self on `.ir` | include | allow |
-| `/platform` and known `/platform/*` modules | yes | index, follow | self on `.ir` | include | allow |
-| `/product` and known `/product/*` modules | transitional public endpoint | redirect permanently to matching `/platform` URL | destination only | exclude | allow until redirect is observed |
+| `/products` and known `/products/*` modules | yes | index, follow | self on `.ir` | include | allow |
+| `/platform` and known `/platform/*` modules | transitional public endpoint | redirect permanently to matching `/products` URL | destination only | exclude | allow until redirect is observed |
+| `/product` and known `/product/*` modules | transitional public endpoint | redirect permanently to matching `/products` URL | destination only | exclude | allow until redirect is observed |
 | Unknown `/platform/*` and `/product/*` values | no | noindex through a real 404 | none | exclude | allow so the 404 can be crawled |
 | `/blog` while no published CMS post exists | yes | noindex, follow | self on `.ir` | exclude | allow |
 | `/blog/[slug]` until CMS is connected | no | noindex through a real 404 | none | exclude | allow |
@@ -31,5 +32,5 @@ The primary host is the only host emitted by canonical tags, Open Graph URLs, ro
 * Tracking query parameters never create canonicals; the route's primary path is canonical.
 * A `noindex` page must remain crawlable unless access itself must be restricted. Google cannot see a robots directive on a URL blocked by `robots.txt`.
 * Sitemap entries must be absolute primary-host URLs, return 200, be canonical and indexable, and use meaningful `lastModified` values only.
-* A permanent redirect is the chosen method for the deprecated `/product/*` family and the secondary `.com` host. Do not make duplicate routes indexable.
+* A permanent redirect is the chosen method for the deprecated `/platform/*` and `/product/*` families and the secondary `.com` host. Do not make duplicate routes indexable.
 * No hreflang will be emitted until genuinely equivalent localized pages exist.

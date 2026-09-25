@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 
-type RevealVariant = 'breadcrumb' | 'hero' | 'homeHero' | 'badge';
+type RevealVariant = 'breadcrumb' | 'aboutBreadcrumb' | 'hero' | 'homeHero' | 'aboutRight' | 'badge';
 
 interface MotionRevealProps {
   children: ReactNode;
@@ -25,6 +25,11 @@ const revealProps = {
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.5, ease: 'easeOut' },
   },
+  aboutBreadcrumb: {
+    initial: { opacity: 0, y: -20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5 },
+  },
   hero: {
     initial: { opacity: 0, x: -40 },
     animate: { opacity: 1, x: 0 },
@@ -34,6 +39,11 @@ const revealProps = {
     initial: { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.55, ease: 'easeOut' },
+  },
+  aboutRight: {
+    initial: { opacity: 0, x: 40 },
+    animate: { opacity: 1, x: 0 },
+    transition: { duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] },
   },
   badge: {
     initial: { opacity: 0, scale: 0.9 },

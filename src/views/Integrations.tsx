@@ -462,27 +462,27 @@ export default function Integrations() {
     {
       title: "Flight Scheduling",
       text: "Use relevant connected information within applicable planning workflows.",
-      destination: "/platform/flight-scheduling"
+      destination: "/products/flight-scheduling"
     },
     {
       title: "Operations & Dispatch",
       text: "Support selected operational information exchange, communication and connected records.",
-      destination: "/platform/operations-dispatch"
+      destination: "/products/operations-dispatch"
     },
     {
       title: "Crew Management & FTL",
       text: "Extend selected crew communication through configured SMS and Email channels.",
-      destination: "/platform/crew-management-ftl"
+      destination: "/products/crew-management-ftl"
     },
     {
       title: "Fleet & Maintenance Planning",
       text: "Keep applicable connected operational information available within fleet workflows.",
-      destination: "/platform/fleet-maintenance"
+      destination: "/products/fleet-maintenance"
     },
     {
       title: "Reporting & Analytics",
       text: "Use relevant connected platform information within configurable reporting workflows.",
-      destination: "/platform/reporting-analytics"
+      destination: "/products/reporting-analytics"
     }
   ];
 
@@ -503,7 +503,7 @@ export default function Integrations() {
               aria-label="Breadcrumb" 
               className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs"
             >
-              <Link to="/platform" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Integrations</span>
             </nav>
@@ -554,7 +554,7 @@ export default function Integrations() {
                       Discuss Your Integration Requirements
                     </Link>
                     <Link
-                      to="/platform"
+                      to="/products"
                       className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                     >
                       Explore the Platform

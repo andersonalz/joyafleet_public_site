@@ -9,3 +9,6 @@ coverage/
 .next
 node_modules
 *.tsbuildinfo
+
+joyafleet-frontend.zip
+START-P16-REMEDIATION.txt

@@ -1,4 +1,5 @@
 import Link from '../components/RouterLink';
+import Image from 'next/image';
 import { HeroBackground } from '../components/HeroBackground';
 import { ProductVisualModal } from '../components/ProductVisualModal';
 import { FlightSchedulingCapabilityTabs } from '../components/FlightSchedulingCapabilityTabs';
@@ -25,6 +26,8 @@ interface ProductVisual {
   aspectRatio: "16:9" | "16:10";
   alt: string;
   imageUrl?: string;
+  width?: number;
+  height?: number;
 }
 
 interface ProductVisualFrameProps {
@@ -34,6 +37,8 @@ interface ProductVisualFrameProps {
   aspectRatio?: "16:9" | "16:10";
   alt: string;
   imageUrl?: string;
+  width?: number;
+  height?: number;
 }
 
 export function ProductVisualFrame({
@@ -42,11 +47,13 @@ export function ProductVisualFrame({
   description,
   aspectRatio = "16:10",
   alt,
-  imageUrl
+  imageUrl,
+  width,
+  height,
 }: ProductVisualFrameProps) {
   const aspectClass = aspectRatio === "16:9" ? "aspect-[16/9]" : "aspect-[16/10]";
   if (imageUrl) {
-    return <ProductVisualModal id={id} title={title} alt={alt} aspectClass={aspectClass} imageUrl={imageUrl} />;
+    return <ProductVisualModal id={id} title={title} alt={alt} aspectClass={aspectClass} imageUrl={imageUrl} width={width} height={height} />;
   }
 
   return (
@@ -97,7 +104,7 @@ const FLIGHT_SCHEDULING_VISUALS: Record<string, ProductVisual> = {
     description: "Recurring schedules across selected dates, operating days, rotations, aircraft assignments and route information.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet recurring flight schedule planner interface",
-    imageUrl: "/images/recurring-schedule-interface.png"
+    imageUrl: "/images/recurring-schedule-interface.png", width: 1920, height: 909
   },
   adhoc: {
     id: "adhoc-schedule",
@@ -105,7 +112,7 @@ const FLIGHT_SCHEDULING_VISUALS: Record<string, ProductVisual> = {
     description: "Select flights through date, day, state, aircraft, route and tag filters.",
     aspectRatio: "16:10",
     alt: "Joya Fleet select flights dialog",
-    imageUrl: "/images/schedule-selection-interface.png"
+    imageUrl: "/images/schedule-selection-interface.png", width: 1919, height: 906
   },
   timezone: {
     id: "timezone-planning",
@@ -113,7 +120,7 @@ const FLIGHT_SCHEDULING_VISUALS: Record<string, ProductVisual> = {
     description: "Export schedule options with source selection, date-range filtering and XLSX download controls.",
     aspectRatio: "16:10",
     alt: "Joya Fleet schedule export dialog",
-    imageUrl: "/images/schedule-import-export-interface.png"
+    imageUrl: "/images/schedule-import-export-interface.png", width: 1920, height: 906
   },
   classification: {
     id: "schedule-classification",
@@ -121,7 +128,7 @@ const FLIGHT_SCHEDULING_VISUALS: Record<string, ProductVisual> = {
     description: "Select draft flights, set trip type and publish approved flights into the operational schedule.",
     aspectRatio: "16:10",
     alt: "Joya Fleet publish schedule flights dialog",
-    imageUrl: "/images/schedule-publishing-interface.png"
+    imageUrl: "/images/schedule-publishing-interface.png", width: 1919, height: 909
   },
   workspace: {
     id: "scheduling-workspace",
@@ -129,7 +136,7 @@ const FLIGHT_SCHEDULING_VISUALS: Record<string, ProductVisual> = {
     description: "A scheduling workspace for recurring and ad-hoc flights, aircraft context, route information and draft or published schedules.",
     aspectRatio: "16:9",
     alt: "Joya Fleet flight scheduling workspace",
-    imageUrl: "/images/scheduling-workspace-interface.png"
+    imageUrl: "/images/scheduling-workspace-interface.png", width: 1917, height: 908
   }
 };
 
@@ -327,7 +334,7 @@ export default function FlightScheduling() {
             <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
               <div data-aos="fade-right" data-aos-duration="800" className="lg:col-span-5 xl:col-span-5">
                 <nav aria-label="Breadcrumb" className="mb-5 inline-flex items-center gap-2 rounded-lg border border-[#38BDF8]/30 bg-[#1267E5]/20 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-200 shadow-2xs backdrop-blur-md">
-                  <Link to="/platform" className="rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">Platform</Link>
+                  <Link to="/products" className="rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">Platform</Link>
                   <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
                   <span className="font-bold text-[#38BDF8]">Flight Scheduling</span>
                 </nav>
@@ -347,7 +354,7 @@ export default function FlightScheduling() {
                   <Link to="/contact?intent=demo&module=flight-scheduling" className="rounded-lg bg-[#EE1C25] px-7 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-[#EE1C25]/30 transition-colors hover:bg-[#D4151D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                     Request a Scheduling Demo
                   </Link>
-                  <Link to="/platform" className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/80 bg-white px-7 py-3.5 text-sm font-bold text-[#071E3D] shadow-lg transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  <Link to="/products" className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/80 bg-white px-7 py-3.5 text-sm font-bold text-[#071E3D] shadow-lg transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                     Explore the Platform <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
@@ -380,7 +387,7 @@ export default function FlightScheduling() {
                       <span className="rounded-md bg-white/15 px-2 py-1">DD</span>
                     </div>
                     <div className="relative">
-                      <img src="/images/flight-scheduling-interface.png" alt="Joya Fleet flight scheduling dashboard" className="block w-full" />
+                      <Image src="/images/flight-scheduling-interface.png" alt="Joya Fleet flight scheduling dashboard" width={1920} height={909} sizes="(max-width: 1024px) calc(100vw - 2rem), 58vw" className="block h-auto w-full" />
                       <div className="absolute inset-y-0 left-[56%] w-[2px] bg-[#159AF5] shadow-[0_0_14px_4px_rgba(21,154,245,.55)]">
                         <span className="absolute -left-4 top-[18%] rounded-md bg-[#1267E5] px-2 py-1 text-[8px] font-bold text-white shadow-lg sm:text-[10px]">NOW 10:24</span>
                         <span className="absolute -left-1 top-[17%] h-3 w-3 rounded-full bg-[#39BFF8] ring-4 ring-[#39BFF8]/25"><span className="absolute inset-0 animate-ping rounded-full bg-[#39BFF8]" /></span>
@@ -814,6 +821,8 @@ export default function FlightScheduling() {
                   aspectRatio={FLIGHT_SCHEDULING_VISUALS.workspace.aspectRatio}
                   alt={FLIGHT_SCHEDULING_VISUALS.workspace.alt}
                   imageUrl={FLIGHT_SCHEDULING_VISUALS.workspace.imageUrl}
+                  width={FLIGHT_SCHEDULING_VISUALS.workspace.width}
+                  height={FLIGHT_SCHEDULING_VISUALS.workspace.height}
                 />
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 ## Task contract
 - ID: `P4`
-- Status: `IN_PROGRESS`
+- Status: `DONE`
 - Depends on: Phase 3 DONE
 
 ### Outcome

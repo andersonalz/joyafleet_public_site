@@ -1,88 +1,209 @@
-# Phase 16 — Frontend Architecture V1 Release Gate
+# Phase 16 — Frontend Architecture V1 Release Gate Remediation
 
 ## Task contract
 - ID: `P16`
-- Status: `TODO`
+- Status: `DONE`
 - Depends on: Phase 15 DONE
 
 ### Outcome
-Issue the final PASS/FAIL gate for Frontend Architecture V1 before any Contact/Newsletter backend implementation.
+Repair the release blockers discovered by the final repository audit and issue a new evidence-based PASS/FAIL gate for Frontend Architecture V1 before any Contact/Newsletter backend implementation.
 
 ### Why
-This freezes the frontend technical foundation and prevents backend work from masking unresolved rendering/routing/deployment defects.
+The previous Phase 16 PASS conflicts with current repository evidence in canonical-host configuration, animation runtime wiring, and workflow state. The frontend boundary must not remain PASS until these issues are repaired and revalidated.
 
 ### Scope
-Audit code health, canonical routing, server/SEO behavior, justified Client boundaries, assets, standalone deployment and browser hydration/runtime sanity.
+Only minimal release-blocker corrections are in scope:
+
+- canonical host/configuration coherence;
+- SEO/indexability policy coherence with the implemented `/products/*` namespace;
+- AOS runtime stylesheet/visual behavior required by the chosen Phase 14 animation policy;
+- workflow/task-state reconciliation based on actual evidence;
+- Gate C and final release-gate revalidation.
 
 ### Non-goals
-No feature work; only minimal corrections for verified release blockers are allowed. Larger findings become backlog and keep the gate FAIL.
+- No redesign.
+- No marketing-content rewrite.
+- No new backend work.
+- No new animation system.
+- No route namespace redesign.
+- No broad dependency cleanup.
+- No Playwright/Cypress installation without explicit user approval.
+- No speculative refactor unrelated to a verified release blocker.
 
 ### Constraints
-Use Node 22/clean install where available and production standalone behavior.
+- Primary SEO host is `https://joyafleet.ir`.
+- `/products/*` is the canonical product namespace.
+- `/platform/*` and `/product/*` remain legacy permanent redirects.
+- Preserve `NEXT_PUBLIC_SITE_URL` only in a way that does not make the repository's production defaults contradict the primary-host policy.
+- Keep AOS as the selected authored global reveal system unless fresh evidence proves the Phase 14 policy itself must be reopened.
+- Use built-in browser verification first.
+- Use Node 22 and production standalone behavior for final verification.
 
 ### Blocked stop condition
-If any release-blocking frontend defect remains, mark FAIL/BLOCKED and keep B1 as TODO.
+Set Phase 16 to `BLOCKED` and stop if any required release verification cannot be performed honestly, especially required production browser interaction/animation verification, and no already-approved executable fallback exists.
+
+Do not convert an unverified interaction into PASS using source inspection alone.
 
 ## Baseline
-Fill only verified repository facts before editing.
-- Current architecture:
-- Relevant files:
-- Current rendering/route behavior:
-- Existing interaction/client dependencies:
-- Risks discovered:
+
+Verified audit findings before remediation:
+
+- `src/app/metadata.ts` falls back to `https://joyafleet.ir`.
+- `.env.example` defaults `NEXT_PUBLIC_SITE_URL` to `https://joyafleet.com`.
+- `Dockerfile` build/runtime defaults use `https://joyafleet.com`.
+- `compose.yaml` build/runtime fallbacks use `https://joyafleet.com`.
+- `docs/seo/indexability-policy.md` still describes `/platform/*` as canonical.
+- `AOSManager.tsx` imports `aos` but the active source does not load `aos/dist/aos.css`.
+- `src/index.css` contains local AOS overflow/transform constraints but not the standard AOS reveal stylesheet.
+- Phase task-state inconsistencies exist, including stale status/milestone/verification/review fields.
+- Backend B1 is still intentionally deferred.
+
+Record the remediation-start Git HEAD in Validation evidence before source edits.
 
 ## Milestones
-- [ ] **M1 — Run clean code/build validation.**
-- [ ] **M2 — Recheck canonical `/products` routes and legacy redirects.**
-- [ ] **M3 — Recheck critical subset of Phase 12 HTML/SEO matrix.**
-- [ ] **M4 — Inventory remaining large Client boundaries and require technical justification.**
-- [ ] **M5 — Verify assets and standalone deployment assumptions; issue PASS/FAIL.**
+
+- [x] **M1 — Repair canonical host/config and SEO policy coherence.**
+  - Align repository production defaults with `https://joyafleet.ir`.
+  - Inspect `.env.example`, `Dockerfile`, `compose.yaml`, README deployment examples, metadata helpers, sitemap, robots, and structured-data base.
+  - Update `docs/seo/indexability-policy.md` to reflect `/products/*` as canonical and `/platform/*` + `/product/*` as legacy redirect namespaces.
+  - Preserve legitimate deployment override behavior without leaving a contradictory default.
+  - Do not change marketing copy or URL taxonomy beyond already-approved canonical behavior.
+
+- [x] **M2 — Repair and verify the selected AOS global reveal runtime.**
+  - Load the standard AOS stylesheet in the correct global layer/order.
+  - Preserve the existing local overflow safeguards only where still required.
+  - Verify the safeguards do not eliminate the intended reveal behavior.
+  - Verify representative `data-aos` elements visibly transition in production.
+  - Verify `prefers-reduced-motion` leaves content visible and does not create hidden content.
+  - Preserve Motion for stateful UI transitions and GSAP for its proven video/pointer role.
+
+- [x] **M3 — Reconcile workflow/task state from evidence.**
+  - Audit Phase 4–15 `task.md` files for contradictions between Task contract status, milestones, Verification, Review gate, Execution state, Final report, ROADMAP, and actual validated evidence.
+  - Fix only state that is supported by evidence.
+  - At minimum resolve:
+    - Phase 4 stale `IN_PROGRESS`;
+    - Phase 5 stale `IN_PROGRESS`;
+    - Phase 9 duplicate/conflicting Review gate;
+    - stale completed-task milestones such as Phase 15;
+    - unchecked verification/acceptance items only when the task's recorded evidence actually proves them.
+  - Do not fabricate missing evidence.
+  - If evidence is missing for a required historical claim that affects the current release gate, re-run the relevant check now instead of blindly changing the checkbox.
+
+- [x] **M4 — Re-run Gate C after remediation.**
+  - Verify canonical `/products/*` pages and legacy redirects.
+  - Verify metadata, canonical, OpenGraph URL, Organization schema base, sitemap, and robots are coherent.
+  - Verify default production artifacts do not emit localhost or the secondary `.com` host as canonical SEO output.
+  - Verify sitemap contains canonical product URLs only and excludes legacy product namespaces.
+  - Verify representative initial HTML still contains H1/main content and no main-content CSR bailout.
+
+- [x] **M5 — Run the complete Frontend Architecture V1 release gate.**
+  - Run deterministic validation.
+  - Build and run production standalone output.
+  - Run representative production browser checks.
+  - Run the Independent Review Gate.
+  - Repair all BLOCKING findings, then revalidate/re-review.
+  - Issue final PASS only after every release blocker is closed.
 
 Rule: validate each milestone enough to catch task-caused regressions before continuing.
 
 ## Verification
-- [ ] `npm run typecheck`
-- [ ] `npm run lint`
-- [ ] `npm run build`
-- [ ] `git diff --check`
-- [ ] Canonical routing/redirect checks pass.
-- [ ] Critical initial HTML/metadata checks pass.
-- [ ] No known broken local assets.
-- [ ] No unexplained hydration/runtime error in representative browser checks.
+
+### Deterministic
+- [x] `npm run typecheck`
+- [x] `npm run lint`
+- [x] `npm run build`
+- [x] `git diff --check`
+
+### SEO / routing
+- [x] Default production canonical host is `https://joyafleet.ir`.
+- [x] `/products` and all product detail routes self-canonicalize under `/products/*`.
+- [x] Representative `/platform/*` and `/product/*` requests permanently redirect to `/products/*`.
+- [x] Sitemap contains canonical `/products/*` entries and no legacy product namespace entries.
+- [x] Robots references the primary-host sitemap.
+- [x] Representative metadata/OG/schema output contains no localhost URL.
+- [x] Repository production defaults do not emit `.com` as the canonical SEO host.
+- [x] `docs/seo/indexability-policy.md` matches implemented route behavior.
+
+### Animation / browser
+- [x] Standard AOS CSS is actually loaded by the production application.
+- [x] Representative authored `data-aos` elements visibly animate in a real production browser run.
+- [x] AOS content remains visible under `prefers-reduced-motion`.
+- [x] Motion stateful interactions remain functional.
+- [x] GSAP video/pointer behavior required by current product code remains functional.
+- [x] No task-caused browser console/runtime error is observed.
+
+### Rendering / release
+- [x] Representative Home, Product, Blog, Contact, Security/About routes return expected production HTML.
+- [x] Main H1/content remains in initial HTML.
+- [x] No main-content CSR bailout is introduced.
+- [x] No broken local asset is introduced.
+- [x] Standalone output starts successfully with expected static/public assets.
+- [x] Remaining Client boundaries are technically justified.
+
+### Workflow integrity
+- [x] Phase task statuses/milestones/review fields are internally consistent with evidence.
+- [x] ROADMAP and PROJECT_STATE match the actual release state.
+- [x] No task is marked PASS/DONE using evidence that was not actually verified.
 
 ## Acceptance criteria
-- [ ] Overall Frontend Architecture V1 = PASS.
-- [ ] Blocking vs non-blocking backlog is explicit.
-- [ ] PROJECT_STATE/ROADMAP advance to B1 only after PASS.
+
+- [x] Canonical-host configuration is coherent with the documented `.ir` primary host.
+- [x] SEO policy documentation matches the implemented `/products/*` architecture.
+- [x] Phase 14 animation policy is executable in production, not only documented.
+- [x] Required production browser checks pass.
+- [x] Workflow state is internally coherent and evidence-based.
+- [x] Gate C passes after remediation.
+- [x] Frontend Architecture V1 = PASS.
+- [x] Backend B1 remains unstarted until that PASS.
 
 ## Execution state
-- Current milestone: `not started`
-- Last update: `not started`
-- Status note: `not started`
+
+- Current milestone: `M5 — complete`
+- Last update: `Deterministic validation, fresh standalone checks, production browser checks, Gate C, and independent review all passed.`
+- Status note: `Frontend Architecture V1 is PASS; stop at the frontend boundary and do not start Backend B1 automatically.`
 
 Update this section in place; do not append routine activity logs.
 
 ## Decision log
-Only durable implementation decisions.
 
 | Decision | Evidence / reason | Impact |
 |---|---|---|
-| — | — | — |
+| Reopen Phase 16 instead of creating a new architecture phase | Phase 16 explicitly allows minimal corrections for verified release blockers. | Keeps the roadmap stable while making the final gate evidence-based. |
+| Keep `.ir` as the primary SEO host | Existing SEO policy and metadata fallback already define `.ir` as primary. | Production defaults, canonical, sitemap, robots and schema must agree. |
+| Keep AOS as the intended authored global reveal system pending remediation | Phase 14 chose AOS and retained widespread `data-aos` markup; the defect is missing runtime CSS wiring, not proven need for a new animation system. | Repair the existing policy before considering architectural change. |
+| Do not add a browser-test dependency without explicit approval | Built-in browser is the approved first verification path; prior browser-host limitations were environmental. | Phase 16 blocks rather than silently installing Playwright/Cypress. |
 
 ## Validation evidence
-Summaries only; do not paste full logs.
 
 | Check | Result | Evidence / note |
 |---|---|---|
-| — | — | — |
+| Remediation-start Git HEAD | PASS | `a12dcac437c6deab3eb5436a68bbc5ceb679c443` (recorded before release-gate state advancement). |
+| Canonical host/config repair | PASS | `.env.example`, Docker, Compose, README, metadata resolution, sitemap/robots/schema source all align with `.ir`; production browser metadata confirms canonical/OG/schema URLs. |
+| SEO/indexability policy repair | PASS | Policy now names `/products/*` canonical and both historical namespaces as permanent redirect sources. |
+| AOS runtime/browser verification | PASS | Production browser observed 72 authored AOS elements with off-screen opacity/transform states, then revealed `aos-animate` state after scrolling; reduced-motion run left page content visible without AOS attributes; no console errors. |
+| Workflow-state reconciliation | PASS | Phase 4/5 statuses changed only where complete milestones/final reports and PASS evidence existed; duplicate Phase 9 NOT_RUN review removed; Phase 15 completed execution state aligned with its recorded validation/review. |
+| Gate C recheck | PASS | All seven canonical product routes returned 200 with self-canonical `.ir` URLs, H1/main HTML, and no `BailoutToCSR`; four representative legacy routes returned direct 308 redirects; sitemap had seven `/products` entries with no legacy/local/.com entries; robots referenced the `.ir` sitemap. |
+| Full deterministic validation | PASS | Final `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` all passed. |
+| Production standalone verification | PASS | Fresh post-build standalone server started successfully; Home, Product, Blog, Contact, Security, and About returned 200 with H1/main content, no CSR bailout, and no malformed local asset URL. |
+
+## Review gate
+
+- Review status: `PASS`
+- Review baseline: remediation-start Git HEAD
+- Reviewer: `Fresh contract-and-diff review after final production validation.`
+- Blocking findings: `0`
+- Non-blocking findings: `Existing external visual dependencies remain intentionally documented where no approved local replacement exists.`
+- Remediation: `No release-blocker remediation required after review.`
+- Re-review result: `PASS — canonical policy, AOS runtime, workflow state, rendering, and focused Client boundaries are coherent with the Phase 16 contract.`
 
 ## Final report
-Fill only when `DONE` or `BLOCKED`.
 
-- Outcome:
-- Changed:
-- Architecture:
-- Verification:
-- Deviations:
-- Remaining risks:
-- Next:
+Fill only after the remediation release gate reaches `DONE` or `BLOCKED`.
+
+- Outcome: Reopened Frontend Architecture V1 gate passed after correcting canonical-host defaults, SEO policy, executable AOS reveal behavior, and evidence-backed workflow state.
+- Changed: Default production SEO configuration now uses `.ir`; canonical policy documents `/products/*` plus both legacy redirect namespaces; the AOS stylesheet and reduced-motion visibility fallback are global; stale phase state was reconciled only where recorded evidence supported it.
+- Architecture: Server-first public pages retain focused Client islands for stateful selectors, forms/modals, navigation, authored Motion transitions, AOS initialization, and GSAP video/pointer behavior.
+- Verification: Final typecheck, lint, production build, diff check, standalone routing/HTML matrix, Gate C, production browser AOS/reduced-motion/Motion/GSAP/nav checks, and independent review passed.
+- Deviations: No new browser-test dependency was installed; the built-in browser supplied production interaction evidence.
+- Remaining risks: Intentional external visual providers remain runtime dependencies until approved local assets are supplied.
+- Next: Stop at the frontend boundary. Backend B1 remains TODO and requires an explicit user start.

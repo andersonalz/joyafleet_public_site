@@ -1,9 +1,23 @@
 import type { Metadata } from 'next';
 import { DEFAULT_LOCALE, localeAlternates, localizePath, type Locale } from '../lib/locales';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joyafleet.com';
+const primarySiteUrl = 'https://joyafleet.ir';
 
-export const siteMetadataBase = new URL(siteUrl);
+function resolveSiteUrl(): string {
+  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!configuredSiteUrl) return primarySiteUrl;
+
+  try {
+    const configuredUrl = new URL(configuredSiteUrl);
+    return configuredUrl.hostname === new URL(primarySiteUrl).hostname
+      ? configuredUrl.toString()
+      : primarySiteUrl;
+  } catch {
+    return primarySiteUrl;
+  }
+}
+
+export const siteMetadataBase = new URL(resolveSiteUrl());
 
 export function createPageMetadata({
   title,

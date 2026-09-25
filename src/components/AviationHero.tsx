@@ -152,7 +152,7 @@ export function AviationHero() {
             <Link to="/contact?intent=demo" className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#f21f2b] px-7 text-base font-bold text-white shadow-[0_12px_26px_rgba(222,20,32,0.32)] transition hover:-translate-y-0.5 hover:bg-[#d91622] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
               Request a Demo
             </Link>
-            <Link to="/platform" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-7 text-base font-bold text-[#10233f] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
+            <Link to="/products" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-7 text-base font-bold text-[#10233f] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
               Explore the Platform <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>

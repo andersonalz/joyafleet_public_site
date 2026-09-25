@@ -100,7 +100,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Module 1 */}
             <Link 
-              to="/platform/flight-scheduling"
+              to="/products/flight-scheduling"
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="40"
@@ -117,7 +117,7 @@ export default function Home() {
 
             {/* Module 2 */}
             <Link 
-              to="/platform/operations-dispatch"
+              to="/products/operations-dispatch"
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="80"
@@ -134,7 +134,7 @@ export default function Home() {
 
             {/* Module 3 */}
             <Link 
-              to="/platform/crew-management-ftl"
+              to="/products/crew-management-ftl"
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="120"
@@ -151,7 +151,7 @@ export default function Home() {
 
             {/* Module 4 */}
             <Link 
-              to="/platform/fleet-maintenance"
+              to="/products/fleet-maintenance"
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="160"
@@ -168,7 +168,7 @@ export default function Home() {
 
             {/* Module 5 */}
             <Link 
-              to="/platform/reporting-analytics"
+              to="/products/reporting-analytics"
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="200"
@@ -185,7 +185,7 @@ export default function Home() {
 
             {/* Module 6 */}
             <Link 
-              to="/platform/integrations"
+              to="/products/integrations"
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="240"

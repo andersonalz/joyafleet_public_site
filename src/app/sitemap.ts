@@ -1,18 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '../content/blog';
 import { RELEASE_UPDATES } from '../content/updates';
+import { siteMetadataBase } from './metadata';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joyafleet.com';
 const canonicalStaticPaths = [
   '/',
   '/about',
-  '/platform',
-  '/platform/flight-scheduling',
-  '/platform/operations-dispatch',
-  '/platform/crew-management-ftl',
-  '/platform/fleet-maintenance',
-  '/platform/reporting-analytics',
-  '/platform/integrations',
+  '/products',
+  '/products/flight-scheduling',
+  '/products/operations-dispatch',
+  '/products/crew-management-ftl',
+  '/products/fleet-maintenance',
+  '/products/reporting-analytics',
+  '/products/integrations',
   '/solutions',
   '/security',
   '/blog',
@@ -22,7 +22,7 @@ const canonicalStaticPaths = [
 ] as const;
 
 function toUrl(path: string): string {
-  return new URL(path, siteUrl).toString();
+  return new URL(path, siteMetadataBase).toString();
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

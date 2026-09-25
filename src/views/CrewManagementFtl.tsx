@@ -436,27 +436,27 @@ export default function CrewManagementFtl() {
     {
       title: "Flight Scheduling",
       text: "Coordinate crew requirements around planned and published flying activity.",
-      destination: "/platform/flight-scheduling"
+      destination: "/products/flight-scheduling"
     },
     {
       title: "Operations & Dispatch",
       text: "Keep assigned crew and relevant operational flight information connected through execution.",
-      destination: "/platform/operations-dispatch"
+      destination: "/products/operations-dispatch"
     },
     {
       title: "Fleet & Maintenance Planning",
       text: "Coordinate crew requirements with relevant aircraft availability and operational planning.",
-      destination: "/platform/fleet-maintenance"
+      destination: "/products/fleet-maintenance"
     },
     {
       title: "Reporting & Analytics",
       text: "Use crew, duty and FTL information in configurable reports and exports.",
-      destination: "/platform/reporting-analytics"
+      destination: "/products/reporting-analytics"
     },
     {
       title: "Integrations",
       text: "Extend selected workflows through configurable communication channels and separately assessed connections.",
-      destination: "/platform/integrations"
+      destination: "/products/integrations"
     }
   ];
 
@@ -494,7 +494,7 @@ export default function CrewManagementFtl() {
             className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
           >
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/platform" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
               <ChevronRight size={10} className="text-blue-300 shrink-0" aria-hidden="true" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Crew Management & FTL</span>
             </nav>
@@ -529,7 +529,7 @@ export default function CrewManagementFtl() {
                 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
                   <Link
-                    to="/platform"
+                    to="/products"
                     className="bg-[#1267E5] hover:bg-[#0E54BD] text-white text-center font-bold px-7 py-3.5 rounded-lg text-sm transition-all shadow-lg shadow-[#1267E5]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     Explore the Platform
@@ -1317,7 +1317,7 @@ export default function CrewManagementFtl() {
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link
-                  to="/platform"
+                  to="/products"
                   className="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-center font-bold px-6 py-4 rounded-xl text-sm flex items-center justify-center"
                 >
                   <span>Explore Platform</span>

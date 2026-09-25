@@ -2,7 +2,7 @@
 
 ## Task contract
 - ID: `P12`
-- Status: `TODO`
+- Status: `DONE`
 - Depends on: Phase 11 DONE
 
 ### Outcome
@@ -25,18 +25,18 @@ If any blocking rendering/SEO defect remains, mark BLOCKED and do not begin Phas
 
 ## Baseline
 Fill only verified repository facts before editing.
-- Current architecture:
-- Relevant files:
-- Current rendering/route behavior:
-- Existing interaction/client dependencies:
-- Risks discovered:
+- Current architecture: Public routes are Server-first or static/SSG, with focused Client islands; products are canonical `/products/*` routes and legacy namespaces are redirect-only.
+- Relevant files: `src/app/{layout,metadata,sitemap,robots}.ts`, `next.config.ts`, and generated route content under `src/content`.
+- Current rendering/route behavior: Phase 11 production checks verified product HTML, primary-host metadata, sitemap/robots and sample redirects; this gate expands verification to every public canonical route and known legacy mapping.
+- Existing interaction/client dependencies: Client islands remain on interactive pages, but their main marketing content is expected in initial HTML.
+- Risks discovered: Browser replay is unavailable in this environment, so this gate can verify production initial HTML and redirect responses but cannot claim live interaction behavior.
 
 ## Milestones
-- [ ] **M1 — Run clean production validation and start standalone server.**
-- [ ] **M2 — Build complete canonical route matrix.**
-- [ ] **M3 — Verify H1/main content/title/description/canonical/OG/schema and CSR bailout behavior.**
-- [ ] **M4 — Verify every known legacy URL is a one-hop permanent redirect.**
-- [ ] **M5 — Issue Gate C PASS/FAIL with blocking defects separated from non-blocking optimization.**
+- [x] **M1 — Run clean production validation and start standalone server.**
+- [x] **M2 — Build complete canonical route matrix.**
+- [x] **M3 — Verify H1/main content/title/description/canonical/OG/schema and CSR bailout behavior.**
+- [x] **M4 — Verify every known legacy URL is a one-hop permanent redirect.**
+- [x] **M5 — Issue Gate C PASS/FAIL with blocking defects separated from non-blocking optimization.**
 
 Rule: validate each milestone enough to catch task-caused regressions before continuing.
 
@@ -57,9 +57,9 @@ Rule: validate each milestone enough to catch task-caused regressions before con
 - [ ] No ranking guarantees are claimed; this gate covers technical rendering/indexability signals.
 
 ## Execution state
-- Current milestone: `not started`
-- Last update: `not started`
-- Status note: `not started`
+- Current milestone: `Complete — Gate C PASS`
+- Last update: `Complete production route and redirect matrices passed with no blocking rendering or SEO defect.`
+- Status note: `Gate scope remained verification-only; no repair was required.`
 
 Update this section in place; do not append routine activity logs.
 
@@ -68,22 +68,35 @@ Only durable implementation decisions.
 
 | Decision | Evidence / reason | Impact |
 |---|---|---|
-| — | — | — |
+| Gate C uses production initial HTML, not Client-boundary heuristics | Static/SSG is valid when main content and metadata are present in the standalone response. | Client islands remain justified without being reported as a CSR bailout. |
 
 ## Validation evidence
 Summaries only; do not paste full logs.
 
 | Check | Result | Evidence / note |
 |---|---|---|
-| — | — | — |
+| typecheck, lint, build and diff check | PASS | Clean Phase 12 production validation completed on Node 22 tooling. |
+| canonical public-route matrix | PASS | 24 public canonical routes, including all known Blog, Updates and product slugs, return 200 with H1, title, description, self-canonical, OpenGraph URL, Organization JSON-LD, initial main content and no client-render bailout marker. |
+| legacy redirect matrix | PASS | All 14 `/platform` and `/product` root/known-module URLs return a single 308 hop to `/products/*`. |
+| sitemap and robots | PASS | Sitemap and robots use the primary host, canonical products and no legacy namespace or localhost URL. |
+
+## Review gate
+
+- Review status: `PASS`
+- Review baseline: `P12 standalone production route, metadata and redirect matrices after Phase 11.`
+- Reviewer: `Fresh post-validation review context.`
+- Blocking findings: `0`
+- Non-blocking findings: `Browser interaction replay remains unavailable; this gate verifies technical rendering/indexability signals rather than interaction usability or rankings.`
+- Remediation: `No repair was required.`
+- Re-review result: `PASS — Gate C is satisfied without per-request SSR or main-content CSR bailouts.`
 
 ## Final report
 Fill only when `DONE` or `BLOCKED`.
 
-- Outcome:
-- Changed:
-- Architecture:
-- Verification:
-- Deviations:
-- Remaining risks:
-- Next:
+- Outcome: Gate C PASS — public rendering, metadata and legacy routing are technically coherent.
+- Changed: Added only durable Gate C evidence and state; no application code changed.
+- Architecture: Public content remains static/SSG/server-rendered as appropriate, with focused Client islands that do not remove main initial HTML.
+- Verification: typecheck, lint, build, diff check, 24 canonical route responses, 14 legacy redirects, sitemap and robots PASS.
+- Deviations: None.
+- Remaining risks: This gate makes no ranking guarantee and cannot replay browser interactions in the current environment.
+- Next: Phase 13 — SiteShell runtime optimization.

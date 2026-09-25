@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
-import Updates from '../../../views/Updates';
+import { UpdatesArticleView } from '../../../views/UpdatesArticleView';
 import { RELEASE_UPDATES } from '../../../content/updates';
 import { createPageMetadata } from '../../metadata';
 
@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps) {
   const { slug } = await params;
   const update = RELEASE_UPDATES.find((release) => release.slug === slug);
 
-  if (update) return <Updates />;
+  if (update) return <UpdatesArticleView slug={slug} />;
 
   const legacyUpdate = RELEASE_UPDATES.find((release) => release.id === slug);
   if (legacyUpdate) redirect(`/updates/${legacyUpdate.slug}`);

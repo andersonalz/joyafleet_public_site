@@ -31,7 +31,7 @@ export default function PlatformDetailPlaceholder() {
 
         <div>
           <Link
-            to="/platform"
+            to="/products"
             className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-full transition-colors text-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />

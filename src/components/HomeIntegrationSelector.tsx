@@ -77,7 +77,7 @@ export function HomeIntegrationSelector() {
                 Review available add-ons, configurable communication channels and connections that require separate technical assessment.
               </p>
               <div className="pt-4">
-                <Link to="/platform/integrations" className="text-xs font-bold text-[#1267E5] hover:underline flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]">
+                <Link to="/products/integrations" className="text-xs font-bold text-[#1267E5] hover:underline flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]">
                   Explore Integrations <ArrowRight size={12} aria-hidden="true" />
                 </Link>
               </div>

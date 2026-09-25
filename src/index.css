@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "aos/dist/aos.css";
 
 @font-face {
   font-family: 'Helvetica Neue';
@@ -179,13 +180,12 @@ html, body {
   max-width: 100% !important;
 }
 
-/* Constrain AOS horizontal translations to safe values that never cause horizontal scrolling */
-[data-aos="fade-left"],
-[data-aos="fade-right"] {
-  transform: none !important;
-}
-[data-aos].aos-animate {
-  transform: none !important;
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* Ensure every section and container has overflow-x: clip and 100% max width */

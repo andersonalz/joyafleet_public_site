@@ -441,27 +441,27 @@ export default function OperationsDispatch() {
     {
       title: "Flight Scheduling",
       text: "Move approved schedules into connected operational trips.",
-      path: "/platform/flight-scheduling"
+      path: "/products/flight-scheduling"
     },
     {
       title: "Crew Management & FTL",
       text: "Coordinate crew assignments, duties, qualifications and flight-time limitations.",
-      path: "/platform/crew-management-ftl"
+      path: "/products/crew-management-ftl"
     },
     {
       title: "Fleet & Maintenance Planning",
       text: "Keep aircraft availability and maintenance activity visible alongside operations.",
-      path: "/platform/fleet-maintenance"
+      path: "/products/fleet-maintenance"
     },
     {
       title: "Reporting & Analytics",
       text: "Use completed operational records in configurable reports and exports.",
-      path: "/platform/reporting-analytics"
+      path: "/products/reporting-analytics"
     },
     {
       title: "Integrations",
       text: "Extend selected operational workflows through configured add-ons and separately assessed connections.",
-      path: "/platform/integrations"
+      path: "/products/integrations"
     }
   ];
 
@@ -499,7 +499,7 @@ export default function OperationsDispatch() {
           className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
         >
           <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-            <Link to="/platform" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">
+            <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">
               Platform
             </Link>
             <ChevronRight size={10} className="text-blue-300 shrink-0" aria-hidden="true" />
@@ -544,7 +544,7 @@ export default function OperationsDispatch() {
                 Request an Operations Demo
               </Link>
               <Link
-                to="/platform"
+                to="/products"
                 className="bg-white hover:bg-gray-50 border border-gray-300 text-center text-gray-900 font-semibold px-7 py-3.5 rounded-lg transition-all shadow-xs text-sm focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Explore the Platform

@@ -38,8 +38,8 @@ docker compose up --build -d
 ## Run with Docker directly
 
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://joyafleet.com -t joyafleet-frontend .
-docker run --rm -p 3000:3000 -e NEXT_PUBLIC_SITE_URL=https://joyafleet.com joyafleet-frontend
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://joyafleet.ir -t joyafleet-frontend .
+docker run --rm -p 3000:3000 -e NEXT_PUBLIC_SITE_URL=https://joyafleet.ir joyafleet-frontend
 ```
 
 The production container runs the Next.js standalone server as an unprivileged user and exposes port `3000`.

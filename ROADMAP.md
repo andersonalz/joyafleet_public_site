@@ -24,8 +24,8 @@ Status: `DONE` · `READY` · `TODO` · `IN_PROGRESS` · `BLOCKED`
 | 12 — Rendering & SEO gate | DONE | P11 | `tasks/phase-12-rendering-seo-gate/task.md` | Gate C PASS |
 | 13 — SiteShell | DONE | Gate C | `tasks/phase-13-siteshell/task.md` | global client boundary reduced |
 | 14 — Animation | DONE | P13 | `tasks/phase-14-animation/task.md` | non-duplicative animation policy |
-| 15 — Images | READY | P14 | `tasks/phase-15-images/task.md` | page-by-page checks complete |
-| 16 — Frontend V1 gate | TODO | P15 | `tasks/phase-16-release-gate/task.md` | Frontend Architecture V1 PASS |
+| 15 — Images | DONE | P14 | `tasks/phase-15-images/task.md` | page-by-page checks complete |
+| 16 — Frontend V1 gate | DONE | P15 | `tasks/phase-16-release-gate/task.md` | Audit blockers remediated; Frontend Architecture V1 PASS |
 
 ## Priority 2 — Backend
 | Phase | Status | Depends on | Task | Exit condition |
@@ -42,4 +42,6 @@ Main public marketing content is in initial HTML; unnecessary whole-page Client 
 Canonical routes return correct server/prerender HTML; metadata/canonical/sitemap/schema are coherent; no main-content CSR bailout; legacy URL behavior is correct.
 
 ### Frontend Architecture V1
-Gate C stays green after SiteShell, animation and image phases; build/deployment checks pass; remaining Client boundaries are justified.
+Status: `PASS`
+
+Phase 16 remediated the canonical-host defaults, executable AOS reveal runtime, and evidence-backed workflow state. Gate C, deterministic validation, standalone production checks, browser interaction checks, and independent review passed. The frontend boundary is complete; Backend B1 remains TODO pending an explicit user start.
