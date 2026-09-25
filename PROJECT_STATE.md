@@ -14,14 +14,14 @@
 
 ## Current
 
-- Active task: `tasks/phase-07-remaining-public-pages/task.md`
-- Phase: Phase 7 — Remaining Public Pages Server-first
+- Active task: `tasks/phase-14-animation/task.md`
+- Phase: Phase 14 — Animation architecture
 - Status: READY
 - Current milestone: Not started
-- Last completed milestone: M5 — Home SEO/HTML/runtime verification
-- Last completed phase: Phase 6 — Home Server-first
+- Last completed milestone: M4 — Verify representative Gate C routes remain HTML-complete and hydration-safe
+- Last completed phase: Phase 13 — SiteShell runtime optimization
 - Baseline commit: `6a623a8`
-- Next gate: Gate A — Public page server-first migration
+- Next gate: Phase 14 completion
 
 ## Current task state
 
@@ -30,6 +30,9 @@
 - Crew production validation: typecheck, lint, build, diff check, and standalone HTML checks PASS; route remains Static with metadata and main content in initial HTML.
 - Browser automation was unavailable in this environment; selector source/event behavior and production initial markup were verified instead.
 - Fleet is Server-first: its static content is rendered by `FleetMaintenance` and its animated hero selector is the only Client island; production checks PASS and the route remains Static.
+- Platform, Solutions and About are Server-first; their workflow/tab, FAQ, image-modal and entrance-animation runtime is isolated in focused Client components.
+- Blog and Updates roots and details are Server-first; filtering/search and browser-only sharing/bookmark actions are isolated in Client components.
+- Our Apps remains a justified Client view because its simulated mobile UI uses shared feature, screen, calendar, filter and drag state.
 
 ## M1 findings
 
@@ -58,17 +61,6 @@
 - Security: Server + small Motion islands.
 - Operations Dispatch: Server + DispatchExecutionSelector client island.
 - Remaining large client-heavy areas include:
-  - Crew Management FTL
-  - Fleet Maintenance
-  - Integrations
-  - Flight Scheduling
-  - Home
-  - Platform root
-  - Solutions
-  - About
-  - Blog
-  - Updates
-- Our Apps requires evidence-based treatment because interaction may dominate.
 - Global runtime debt remains in SiteShell / AOS / ScrollRevealManager / Motion / GSAP / video background.
 
 ## Locked product and SEO decisions
