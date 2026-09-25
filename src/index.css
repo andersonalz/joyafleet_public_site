@@ -165,49 +165,6 @@ main, #main-content, main section {
   .joya-logo-fragments .joya-fragment { animation-duration: .01ms; }
 }
 
-/* Scroll-Driven Slide & Reveal Animations with strictly contained translation distances */
-.scroll-reveal,
-.scroll-slide-up {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.scroll-slide-left {
-  opacity: 0;
-  transform: translateX(-24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.scroll-slide-right {
-  opacity: 0;
-  transform: translateX(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.scroll-slide-scale {
-  opacity: 0;
-  transform: scale(0.97) translateY(16px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.scroll-reveal.is-visible,
-.scroll-slide-up.is-visible,
-.scroll-slide-left.is-visible,
-.scroll-slide-right.is-visible,
-.scroll-slide-scale.is-visible {
-  opacity: 1;
-  transform: translateY(0) translateX(0) scale(1);
-}
-
 /* Contain AOS transforms and avoid 100vw viewport scrollbar gutter overflow */
 html, body {
   overflow-x: hidden !important;
@@ -238,23 +195,7 @@ section, main, #main-content, #root, div#root > div, article, footer, header {
   box-sizing: border-box !important;
 }
 
-/* Stagger support for inner grids */
-.scroll-reveal.is-visible .stagger-1 { transition-delay: 0.1s; }
-.scroll-reveal.is-visible .stagger-2 { transition-delay: 0.2s; }
-.scroll-reveal.is-visible .stagger-3 { transition-delay: 0.3s; }
-.scroll-reveal.is-visible .stagger-4 { transition-delay: 0.4s; }
-
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal,
-  .scroll-slide-up,
-  .scroll-slide-left,
-  .scroll-slide-right,
-  .scroll-slide-scale {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
   .hero-route,
   .hero-map-node,
   .hero-regional-link {

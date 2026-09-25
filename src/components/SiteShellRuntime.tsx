@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { VideoBackground } from './VideoBackground';
 import { AOSManager } from './AOSManager';
-import { ScrollRevealManager } from './ScrollRevealManager';
 
 function ScrollToTop() {
   useEffect(() => {
@@ -71,5 +70,5 @@ function DynamicBackground() {
 }
 
 export function SiteShellRuntime() {
-  return <><ScrollToTop /><AOSManager /><ScrollRevealManager /><DynamicBackground /></>;
+  return <><ScrollToTop /><AOSManager /><DynamicBackground /></>;
 }

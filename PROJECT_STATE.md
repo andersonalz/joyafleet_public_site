@@ -14,25 +14,19 @@
 
 ## Current
 
-- Active task: `tasks/phase-14-animation/task.md`
-- Phase: Phase 14 — Animation architecture
+- Active task: `tasks/phase-15-images/task.md`
+- Phase: Phase 15 — Image optimization
 - Status: READY
 - Current milestone: Not started
-- Last completed milestone: M4 — Verify representative Gate C routes remain HTML-complete and hydration-safe
-- Last completed phase: Phase 13 — SiteShell runtime optimization
+- Last completed milestone: M5 — Verify reduced-motion, initial visibility and representative animations
+- Last completed phase: Phase 14 — Animation architecture cleanup
 - Baseline commit: `6a623a8`
-- Next gate: Phase 14 completion
+- Next gate: Phase 15 completion
 
 ## Current task state
 
-- M1 audit is complete and recorded.
-- Crew is Server-first: static marketing content is rendered by `CrewManagementFtl`, the hero selector is a Client island, and one shared Client Motion wrapper preserves six in-view card entrances.
-- Crew production validation: typecheck, lint, build, diff check, and standalone HTML checks PASS; route remains Static with metadata and main content in initial HTML.
-- Browser automation was unavailable in this environment; selector source/event behavior and production initial markup were verified instead.
-- Fleet is Server-first: its static content is rendered by `FleetMaintenance` and its animated hero selector is the only Client island; production checks PASS and the route remains Static.
-- Platform, Solutions and About are Server-first; their workflow/tab, FAQ, image-modal and entrance-animation runtime is isolated in focused Client components.
-- Blog and Updates roots and details are Server-first; filtering/search and browser-only sharing/bookmark actions are isolated in Client components.
-- Our Apps remains a justified Client view because its simulated mobile UI uses shared feature, screen, calendar, filter and drag state.
+- Phase 14 removed the duplicate global ScrollRevealManager and its CSS; AOS now owns authored entrance reveals, with Motion and GSAP retained for stateful UI and video behavior.
+- Production browser verification passed for AOS initialization, Motion tab interaction, reduced-motion visibility, and absence of task-caused runtime errors.
 
 ## M1 findings
 
@@ -61,7 +55,7 @@
 - Security: Server + small Motion islands.
 - Operations Dispatch: Server + DispatchExecutionSelector client island.
 - Remaining large client-heavy areas include:
-- Global runtime debt remains in SiteShell / AOS / ScrollRevealManager / Motion / GSAP / video background.
+- Global runtime is isolated in focused client islands; image optimization remains the next frontend concern.
 
 ## Locked product and SEO decisions
 

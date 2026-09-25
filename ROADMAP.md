@@ -23,8 +23,8 @@ Status: `DONE` · `READY` · `TODO` · `IN_PROGRESS` · `BLOCKED`
 | 11 — SEO surfaces migration | DONE | P10 | `tasks/phase-11-seo-products/task.md` | canonical/sitemap/schema use `/products` |
 | 12 — Rendering & SEO gate | DONE | P11 | `tasks/phase-12-rendering-seo-gate/task.md` | Gate C PASS |
 | 13 — SiteShell | DONE | Gate C | `tasks/phase-13-siteshell/task.md` | global client boundary reduced |
-| 14 — Animation | READY | P13 | `tasks/phase-14-animation/task.md` | non-duplicative animation policy |
-| 15 — Images | TODO | P14 | `tasks/phase-15-images/task.md` | page-by-page checks complete |
+| 14 — Animation | DONE | P13 | `tasks/phase-14-animation/task.md` | non-duplicative animation policy |
+| 15 — Images | READY | P14 | `tasks/phase-15-images/task.md` | page-by-page checks complete |
 | 16 — Frontend V1 gate | TODO | P15 | `tasks/phase-16-release-gate/task.md` | Frontend Architecture V1 PASS |
 
 ## Priority 2 — Backend
