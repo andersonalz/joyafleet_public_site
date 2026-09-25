@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { DEFAULT_LOCALE, localeAlternates, localizePath, type Locale } from '../lib/locales';
 
-const primarySiteUrl = 'https://joyafleet.ir';
+const primarySiteUrl = 'https://joyafleet.com';
 
 function resolveSiteUrl(): string {
   const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;

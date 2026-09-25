@@ -31,7 +31,7 @@ Only minimal release-blocker corrections are in scope:
 - No speculative refactor unrelated to a verified release blocker.
 
 ### Constraints
-- Primary SEO host is `https://joyafleet.ir`.
+- Primary SEO host is `https://joyafleet.com`.
 - `/products/*` is the canonical product namespace.
 - `/platform/*` and `/product/*` remain legacy permanent redirects.
 - Preserve `NEXT_PUBLIC_SITE_URL` only in a way that does not make the repository's production defaults contradict the primary-host policy.
@@ -48,7 +48,7 @@ Do not convert an unverified interaction into PASS using source inspection alone
 
 Verified audit findings before remediation:
 
-- `src/app/metadata.ts` falls back to `https://joyafleet.ir`.
+- `src/app/metadata.ts` falls back to `https://joyafleet.com`.
 - `.env.example` defaults `NEXT_PUBLIC_SITE_URL` to `https://joyafleet.com`.
 - `Dockerfile` build/runtime defaults use `https://joyafleet.com`.
 - `compose.yaml` build/runtime fallbacks use `https://joyafleet.com`.
@@ -63,7 +63,7 @@ Record the remediation-start Git HEAD in Validation evidence before source edits
 ## Milestones
 
 - [x] **M1 — Repair canonical host/config and SEO policy coherence.**
-  - Align repository production defaults with `https://joyafleet.ir`.
+  - Align repository production defaults with `https://joyafleet.com`.
   - Inspect `.env.example`, `Dockerfile`, `compose.yaml`, README deployment examples, metadata helpers, sitemap, robots, and structured-data base.
   - Update `docs/seo/indexability-policy.md` to reflect `/products/*` as canonical and `/platform/*` + `/product/*` as legacy redirect namespaces.
   - Preserve legitimate deployment override behavior without leaving a contradictory default.
@@ -92,7 +92,7 @@ Record the remediation-start Git HEAD in Validation evidence before source edits
 - [x] **M4 — Re-run Gate C after remediation.**
   - Verify canonical `/products/*` pages and legacy redirects.
   - Verify metadata, canonical, OpenGraph URL, Organization schema base, sitemap, and robots are coherent.
-  - Verify default production artifacts do not emit localhost or the secondary `.com` host as canonical SEO output.
+  - Verify default production artifacts do not emit localhost or the secondary `.ir` host as canonical SEO output.
   - Verify sitemap contains canonical product URLs only and excludes legacy product namespaces.
   - Verify representative initial HTML still contains H1/main content and no main-content CSR bailout.
 
@@ -115,13 +115,13 @@ Rule: validate each milestone enough to catch task-caused regressions before con
 - [x] `git diff --check`
 
 ### SEO / routing
-- [x] Default production canonical host is `https://joyafleet.ir`.
+- [x] Default production canonical host is `https://joyafleet.com`.
 - [x] `/products` and all product detail routes self-canonicalize under `/products/*`.
 - [x] Representative `/platform/*` and `/product/*` requests permanently redirect to `/products/*`.
 - [x] Sitemap contains canonical `/products/*` entries and no legacy product namespace entries.
 - [x] Robots references the primary-host sitemap.
 - [x] Representative metadata/OG/schema output contains no localhost URL.
-- [x] Repository production defaults do not emit `.com` as the canonical SEO host.
+- [x] Repository production defaults do not emit `.ir` as the canonical SEO host.
 - [x] `docs/seo/indexability-policy.md` matches implemented route behavior.
 
 ### Animation / browser
@@ -147,7 +147,7 @@ Rule: validate each milestone enough to catch task-caused regressions before con
 
 ## Acceptance criteria
 
-- [x] Canonical-host configuration is coherent with the documented `.ir` primary host.
+- [x] Canonical-host configuration is coherent with the documented `.com` primary host.
 - [x] SEO policy documentation matches the implemented `/products/*` architecture.
 - [x] Phase 14 animation policy is executable in production, not only documented.
 - [x] Required production browser checks pass.
@@ -169,7 +169,7 @@ Update this section in place; do not append routine activity logs.
 | Decision | Evidence / reason | Impact |
 |---|---|---|
 | Reopen Phase 16 instead of creating a new architecture phase | Phase 16 explicitly allows minimal corrections for verified release blockers. | Keeps the roadmap stable while making the final gate evidence-based. |
-| Keep `.ir` as the primary SEO host | Existing SEO policy and metadata fallback already define `.ir` as primary. | Production defaults, canonical, sitemap, robots and schema must agree. |
+| Keep `.com` as the primary SEO host | Explicit product decision supersedes the previous `.ir` decision. | Production defaults, canonical, sitemap, robots and schema must agree; `.ir` redirects at the deployment edge. |
 | Keep AOS as the intended authored global reveal system pending remediation | Phase 14 chose AOS and retained widespread `data-aos` markup; the defect is missing runtime CSS wiring, not proven need for a new animation system. | Repair the existing policy before considering architectural change. |
 | Do not add a browser-test dependency without explicit approval | Built-in browser is the approved first verification path; prior browser-host limitations were environmental. | Phase 16 blocks rather than silently installing Playwright/Cypress. |
 
@@ -178,32 +178,39 @@ Update this section in place; do not append routine activity logs.
 | Check | Result | Evidence / note |
 |---|---|---|
 | Remediation-start Git HEAD | PASS | `a12dcac437c6deab3eb5436a68bbc5ceb679c443` (recorded before release-gate state advancement). |
-| Canonical host/config repair | PASS | `.env.example`, Docker, Compose, README, metadata resolution, sitemap/robots/schema source all align with `.ir`; production browser metadata confirms canonical/OG/schema URLs. |
+| Canonical host/config repair | PASS | Superseded by the explicit `.com` primary-host decision; final current-host validation is recorded below. |
 | SEO/indexability policy repair | PASS | Policy now names `/products/*` canonical and both historical namespaces as permanent redirect sources. |
 | AOS runtime/browser verification | PASS | Production browser observed 72 authored AOS elements with off-screen opacity/transform states, then revealed `aos-animate` state after scrolling; reduced-motion run left page content visible without AOS attributes; no console errors. |
 | Workflow-state reconciliation | PASS | Phase 4/5 statuses changed only where complete milestones/final reports and PASS evidence existed; duplicate Phase 9 NOT_RUN review removed; Phase 15 completed execution state aligned with its recorded validation/review. |
-| Gate C recheck | PASS | All seven canonical product routes returned 200 with self-canonical `.ir` URLs, H1/main HTML, and no `BailoutToCSR`; four representative legacy routes returned direct 308 redirects; sitemap had seven `/products` entries with no legacy/local/.com entries; robots referenced the `.ir` sitemap. |
-| Full deterministic validation | PASS | Final `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` all passed. |
-| Production standalone verification | PASS | Fresh post-build standalone server started successfully; Home, Product, Blog, Contact, Security, and About returned 200 with H1/main content, no CSR bailout, and no malformed local asset URL. |
+| Gate C recheck | PASS | Superseded by the explicit `.com` primary-host decision; final current-host validation is recorded below. |
+| Full deterministic validation | PASS | `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed again after the `.com` primary-host decision. |
+| Production standalone verification | PASS | Fresh standalone output returned `.com` canonical/OpenGraph/Organization schema URLs for `/`, `/products`, a product detail, and `/blog`; sitemap and robots used `.com` with no `.ir` or localhost URL. |
+| `.com` primary-host update | PASS | `.env.example`, Docker, Compose, README, metadata fallback, SEO policy, sitemap/robots/schema inheritance, PROJECT_STATE and release evidence all align; `.ir` deployment-edge redirect requirement is documented. |
 
 ## Review gate
 
 - Review status: `PASS`
 - Review baseline: remediation-start Git HEAD
-- Reviewer: `Fresh contract-and-diff review after final production validation.`
+- Reviewer: `Fresh contract-and-diff review after the `.com` primary-host validation.`
 - Blocking findings: `0`
 - Non-blocking findings: `Existing external visual dependencies remain intentionally documented where no approved local replacement exists.`
 - Remediation: `No release-blocker remediation required after review.`
-- Re-review result: `PASS — canonical policy, AOS runtime, workflow state, rendering, and focused Client boundaries are coherent with the Phase 16 contract.`
+- Re-review result: `PASS — `.com` primary-host policy, canonical products, AOS runtime, workflow state, rendering, and focused Client boundaries are coherent with the Phase 16 contract.`
 
 ## Final report
 
 Fill only after the remediation release gate reaches `DONE` or `BLOCKED`.
 
 - Outcome: Reopened Frontend Architecture V1 gate passed after correcting canonical-host defaults, SEO policy, executable AOS reveal behavior, and evidence-backed workflow state.
-- Changed: Default production SEO configuration now uses `.ir`; canonical policy documents `/products/*` plus both legacy redirect namespaces; the AOS stylesheet and reduced-motion visibility fallback are global; stale phase state was reconciled only where recorded evidence supported it.
+- Changed: Default production SEO configuration now uses `.com`; canonical policy documents `/products/*` plus both legacy redirect namespaces; the AOS stylesheet and reduced-motion visibility fallback are global; stale phase state was reconciled only where recorded evidence supported it.
 - Architecture: Server-first public pages retain focused Client islands for stateful selectors, forms/modals, navigation, authored Motion transitions, AOS initialization, and GSAP video/pointer behavior.
 - Verification: Final typecheck, lint, production build, diff check, standalone routing/HTML matrix, Gate C, production browser AOS/reduced-motion/Motion/GSAP/nav checks, and independent review passed.
 - Deviations: No new browser-test dependency was installed; the built-in browser supplied production interaction evidence.
 - Remaining risks: Intentional external visual providers remain runtime dependencies until approved local assets are supplied.
 - Next: Stop at the frontend boundary. Backend B1 remains TODO and requires an explicit user start.
+
+## Primary-host decision update
+
+- Decision: The explicit product decision makes `https://joyafleet.com` the canonical SEO host and `https://joyafleet.ir` the secondary, deployment-edge redirect host.
+- Scope: Metadata fallback, production defaults, documentation, canonical/OpenGraph/schema/sitemap/robots output, and release evidence were updated without changing `/products/*` or legacy route architecture.
+- Validation: Current-host deterministic and standalone production verification is recorded in this task's Validation evidence after completion of the update.

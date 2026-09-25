@@ -44,4 +44,4 @@ Canonical routes return correct server/prerender HTML; metadata/canonical/sitema
 ### Frontend Architecture V1
 Status: `PASS`
 
-Phase 16 remediated the canonical-host defaults, executable AOS reveal runtime, and evidence-backed workflow state. Gate C, deterministic validation, standalone production checks, browser interaction checks, and independent review passed. The frontend boundary is complete; Backend B1 remains TODO pending an explicit user start.
+Phase 16 remediated the canonical-host defaults, executable AOS reveal runtime, and evidence-backed workflow state. The primary SEO host is `https://joyafleet.com`; Gate C, deterministic validation, standalone production checks, browser interaction checks, and independent review passed. The frontend boundary is complete; Backend B1 remains TODO pending an explicit user start.

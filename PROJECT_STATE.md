@@ -26,10 +26,10 @@
 ## Frontend Architecture V1 result
 
 - Status: PASS
-- Canonical SEO host: `https://joyafleet.ir` across production defaults, metadata, schema, sitemap, and robots.
+- Canonical SEO host: `https://joyafleet.com` across production defaults, metadata, schema, sitemap, and robots.
 - Canonical product namespace: `/products/*`; `/platform/*` and `/product/*` are permanent legacy redirects.
 - AOS reveals, reduced-motion visibility, Motion interactions, GSAP video/pointer behavior, desktop/mobile navigation, and hydration were verified in the standalone production browser run without task-caused console errors.
-- Gate C, final deterministic validation, standalone HTML checks, and independent review passed.
+- Gate C, final deterministic validation, standalone HTML checks, and independent review passed; the `.com` primary-host decision was revalidated against current standalone output.
 
 ## Architecture snapshot
 
@@ -45,8 +45,8 @@
 
 ## Locked product and SEO decisions
 
-- Primary SEO host: `https://joyafleet.ir`.
-- Secondary `.com` host must not become an indexable canonical copy.
+- Primary SEO host: `https://joyafleet.com`.
+- Secondary `.ir` host must not become an indexable canonical copy and must redirect at the deployment edge.
 - Canonical product namespace: `/products/*`.
 - Legacy `/platform/*` and `/product/*` are not canonical namespaces.
 - Navbar taxonomy: `Products`.

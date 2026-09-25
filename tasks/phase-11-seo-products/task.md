@@ -27,7 +27,7 @@ If metadata helpers cannot express consistent canonicals, fix the helper within 
 Fill only verified repository facts before editing.
 - Current architecture: Canonical `/products` routes use the server metadata helper; legacy `/platform` and `/product` routes redirect before their page metadata is served.
 - Relevant files: `src/app/{metadata,sitemap,robots}.ts`, `src/app/products/{page,[slug]/page}.tsx`, and `src/components/StructuredData.tsx`.
-- Current rendering/route behavior: Product routes self-canonicalize to `/products/*`, but the sitemap still enumerates `/platform/*`; metadata, sitemap and robots default to the old `.com` host despite the SEO host policy naming `.ir` as primary.
+- Current rendering/route behavior: Historical baseline; the explicit product decision now makes `.com` the primary host while product routes self-canonicalize to `/products/*`.
 - Existing interaction/client dependencies: None; all affected metadata routes and product metadata are server-generated.
 - Risks discovered: Preserve `NEXT_PUBLIC_SITE_URL` as the deployment override and do not add product schemas where none currently exist.
 
@@ -67,7 +67,7 @@ Only durable implementation decisions.
 
 | Decision | Evidence / reason | Impact |
 |---|---|---|
-| Use `https://joyafleet.ir` as the fallback SEO host | The repository indexability policy names `.ir` as the primary host; `NEXT_PUBLIC_SITE_URL` remains the deployment override. | Canonical, OpenGraph, organization URL, sitemap and robots agree without emitting localhost fallback URLs. |
+| Use `https://joyafleet.com` as the fallback SEO host | The explicit product decision names `.com` as the primary host; `NEXT_PUBLIC_SITE_URL` remains the deployment override only for that host. | Canonical, OpenGraph, organization URL, sitemap and robots agree without emitting localhost fallback URLs. |
 | Do not add schemas solely for this migration | The only current structured data is the global Organization schema, which inherits the metadata base; no product BreadcrumbList or JSON-LD existed. | Schema scope stays unchanged while its URL follows the primary host. |
 
 ## Validation evidence
@@ -77,7 +77,7 @@ Summaries only; do not paste full logs.
 |---|---|---|
 | typecheck, lint and diff check | PASS | The shared metadata-base resolver and sitemap migration pass deterministic validation. |
 | production build | PASS | All canonical product routes remain Static/SSG in the optimized build. |
-| product metadata HTML | PASS | `/products` plus all six details return 200 with self-canonical and matching `og:url` values on `https://joyafleet.ir`; no response emits localhost. |
+| product metadata HTML | PASS | Superseded by the primary-host decision: Phase 16 now verifies `/products` plus all six details with self-canonical and matching `og:url` values on `https://joyafleet.com`; no response emits localhost. |
 | sitemap and robots | PASS | Sitemap contains canonical `/products/*` paths only, no legacy product namespaces or localhost URLs; robots points to the primary sitemap URL. |
 | legacy redirects | PASS | Sample `/platform/*` and `/product/*` requests remain permanent 308 redirects to canonical product routes, with query preserved. |
 
@@ -99,5 +99,5 @@ Fill only when `DONE` or `BLOCKED`.
 - Architecture: Server metadata and metadata routes share one validated primary-host URL; product metadata remains route-level and static/SSG.
 - Verification: typecheck, lint, build, diff check, all seven product HTML responses, sitemap, robots and legacy redirect checks PASS.
 - Deviations: Localhost environment overrides are rejected for SEO output so production artifacts cannot advertise a local host; real non-local `NEXT_PUBLIC_SITE_URL` overrides remain supported.
-- Remaining risks: The deployment edge must still enforce the documented `.com` to `.ir` host redirect; no product-specific schema exists yet.
+- Remaining risks: The deployment edge must enforce the documented `.ir` to `.com` host redirect; no product-specific schema exists yet.
 - Next: Phase 12 — Rendering & SEO gate.

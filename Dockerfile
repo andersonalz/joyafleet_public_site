@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci
 FROM node:22-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-ARG NEXT_PUBLIC_SITE_URL=https://joyafleet.ir
+ARG NEXT_PUBLIC_SITE_URL=https://joyafleet.com
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -21,7 +21,7 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
     PORT=3000 \
-    NEXT_PUBLIC_SITE_URL=https://joyafleet.ir
+    NEXT_PUBLIC_SITE_URL=https://joyafleet.com
 
 RUN addgroup --system --gid 1001 nodejs \
     && adduser --system --uid 1001 nextjs

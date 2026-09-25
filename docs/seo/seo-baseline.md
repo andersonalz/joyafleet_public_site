@@ -23,7 +23,7 @@ The production build, TypeScript check, and ESLint check passed on the audit dat
 
 | Route or route class | Type | Public | Intended indexability | Current status | Current canonical | Sitemap | H1 / server HTML | Structured data | Baseline issue / severity |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | static | yes | index | 200 | self, `.com` | yes | yes | none | primary host is not the documented `.ir`; High |
+| `/` | static | yes | index | 200 | self, `.com` | yes | yes | none | historical host-policy mismatch; superseded by the explicit `.com` primary-host decision. |
 | `/about` | static | yes | index | 200 | self, `.com` | yes | yes | none | duplicate brand suffix in title; Medium |
 | `/contact` | static | yes | index | 200 | self, `.com` | yes | yes | none | duplicate brand suffix in title; Medium |
 | `/platform` | static | yes | index | 200 | self, `.com` | yes | yes | none | duplicate `/product`; High |
