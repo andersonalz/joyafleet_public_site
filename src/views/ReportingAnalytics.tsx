@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -7,8 +5,6 @@
 
 import React from 'react';
 import Link from '../components/RouterLink';
-import { MotionConfig } from 'motion/react';
-import { useSEO } from '../hooks/useSEO';
 import { HeroBackground } from '../components/HeroBackground';
 import {
   BarChart3,
@@ -504,18 +500,8 @@ const CUSTOMIZATION_CARDS: ValueCard[] = [
 ];
 
 export default function ReportingAnalytics() {
-  // SEO implementation with restoration on unmount
-  useSEO({
-    title: "Airline Reporting & Analytics Software | Joya Fleet",
-    description: "Build configurable airline reports with configurable columns, filters, reusable templates and PDF, Excel and CSV outputs using Joya Fleet.",
-    canonicalPath: "/platform/reporting-analytics",
-    ogTitle: "Configurable Reporting for Connected Airline Operations",
-    ogDescription: "Explore Joya Fleet reporting for custom report structures, reusable templates, operational filters and flexible export formats."
-  });
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
         
         {/* SECTION 1 — HERO */}
         <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
@@ -1338,7 +1324,6 @@ export default function ReportingAnalytics() {
           </div>
         </section>
 
-      </div>
-    </MotionConfig>
+    </div>
   );
 }

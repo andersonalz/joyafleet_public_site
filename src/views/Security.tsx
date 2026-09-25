@@ -1,15 +1,12 @@
-"use client";
-
 /*
  * Copyright 2026 Joya Fleet
  * SPDX-License-Identifier: Apache-2.0
  */
 
 import Link from '../components/RouterLink';
-import { motion, MotionConfig } from 'motion/react';
 import { Shield, Lock, Users, ClipboardList, History, Sliders, CheckCircle2, ChevronRight } from 'lucide-react';
-import { useSEO } from '../hooks/useSEO';
 import { HeroBackground } from '../components/HeroBackground';
+import { MotionReveal } from '../components/MotionReveal';
 
 interface SecurityPillar {
   icon: typeof Lock;
@@ -75,28 +72,17 @@ const ACCESS_CONTROLS: AccessControlItem[] = [
 ];
 
 export default function Security() {
-  useSEO({
-    title: "Security and Access Controls | Joya Fleet",
-    description: "Learn how Joya Fleet supports structured authentication, configurable permissions, activity records and implementation-defined access controls for connected airline operations.",
-    canonicalPath: "/security",
-    ogTitle: "Security and Access Controls | Joya Fleet",
-    ogDescription: "Review Joya Fleet authentication, permission, activity-record and configuration controls for connected airline operations."
-  });
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full pointer-events-auto bg-transparent min-h-screen font-sans text-gray-900">
+    <div className="w-full pointer-events-auto bg-transparent min-h-screen font-sans text-gray-900">
         {/* HERO SECTION */}
         <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0 mb-12">
           <HeroBackground />
           
           {/* BREADCRUMB */}
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            data-aos="fade-down"
-            data-aos-duration="600"
+          <MotionReveal
+            variant="breadcrumb"
+            aos="fade-down"
+            aosDuration="600"
             className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
           >
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
@@ -104,26 +90,22 @@ export default function Security() {
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Security & Access</span>
             </nav>
-          </motion.div>
+          </MotionReveal>
 
           <div className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative isolate z-10">
-            <motion.div 
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              data-aos="fade-right"
-              data-aos-duration="800"
+            <MotionReveal
+              variant="hero"
+              aos="fade-right"
+              aosDuration="800"
               className="bg-white/95 backdrop-blur-2xl rounded-3xl p-8 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 max-w-4xl text-gray-900"
             >
-              <motion.span 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.15 }}
+              <MotionReveal
+                variant="badge"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 font-mono shadow-xs"
               >
                 <Shield size={12} className="text-[#1267E5]" aria-hidden="true" />
                 APPLICATION SECURITY & ACCESS CONTROL
-              </motion.span>
+              </MotionReveal>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-gray-950 tracking-tight leading-tight mb-6">
                 Controlled access for connected airline operations.
               </h1>
@@ -133,7 +115,7 @@ export default function Security() {
               <p className="text-sm font-semibold text-gray-600">
                 Security capabilities depend on the configured deployment and agreed implementation scope.
               </p>
-            </motion.div>
+            </MotionReveal>
           </div>
         </section>
 
@@ -217,7 +199,6 @@ export default function Security() {
           </Link>
         </div>
       </div>
-      </div>
-    </MotionConfig>
+    </div>
   );
 }

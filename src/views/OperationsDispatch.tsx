@@ -1,10 +1,6 @@
-"use client";
-
-import { useState } from 'react';
 import Link from '../components/RouterLink';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
-import { useSEO } from '../hooks/useSEO';
 import { HeroBackground } from '../components/HeroBackground';
+import { DispatchExecutionSelector, type ExecutionStage } from '../components/DispatchExecutionSelector';
 import {
   ArrowRight,
   Check,
@@ -116,12 +112,6 @@ interface DispatchCapability {
   text: string;
 }
 
-interface ExecutionStage {
-  number: string;
-  title: string;
-  text: string;
-}
-
 interface LargeRecordCard {
   title: string;
   description: string;
@@ -151,17 +141,6 @@ interface ConfigCard {
 }
 
 export default function OperationsDispatch() {
-  // Page SEO Metadata Setup
-  useSEO({
-    title: "Flight Operations & Dispatch Software | JoyaFleet Flight Management Platform",
-    description: "JoyaFleet Flight Operations & Dispatch Software connects operational trips, dispatch workflows, flight records, journey history and reporting within a cloud-based Flight Management Software platform.",
-    canonicalPath: "/platform/operations-dispatch",
-    ogTitle: "JoyaFleet Flight Operations & Dispatch Software",
-    ogDescription: "Manage operational trips, dispatch workflows, flight records and journey information through one connected aviation operations platform."
-  });
-
-  const [activeExecutionIndex, setActiveExecutionIndex] = useState(0);
-
   // Challenge Cards (Section 2)
   const valueCards: ValueCard[] = [
     {
@@ -507,8 +486,7 @@ export default function OperationsDispatch() {
   ];
 
   return (
-  <MotionConfig reducedMotion="user">
-    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+  <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
       
       {/* SECTION 1 — HERO & BREADCRUMB */}
       <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
@@ -1057,64 +1035,8 @@ export default function OperationsDispatch() {
             </p>
           </div>
 
-          {/* Desktop horizontal flow sequence */}
-          <div 
-            data-aos="fade-up"
-            data-aos-duration="750"
-            className="hidden md:block relative mb-12"
-          >
-            <div className="absolute top-1/2 left-0 w-full h-[1px] bg-[#1267E5]/30 -translate-y-1/2 z-0" />
-            
-            <div className="grid grid-cols-5 gap-4 relative z-10">
-              {executionStages.map((stage, idx) => {
-                const isActive = idx === activeExecutionIndex;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActiveExecutionIndex(idx)}
-                    className="flex flex-col items-center text-center group cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-[#39BFF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none p-1"
-                    aria-label={`View stage: ${stage.title}`}
-                    aria-pressed={isActive}
-                  >
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs border transition-all mb-4 ${
-                      isActive 
-                        ? 'bg-[#1267E5] text-white border-[#39BFF8] shadow-lg shadow-[#1267E5]/40 ring-2 ring-[#39BFF8]/40' 
-                        : 'bg-[#071B33] text-gray-400 border-[#1267E5]/30 group-hover:border-[#39BFF8]/60'
-                    }`}>
-                      0{idx + 1}
-                    </div>
-                    <h3 className={`text-xs font-bold tracking-tight mb-2 transition-colors ${
-                      isActive ? 'text-[#39BFF8]' : 'text-gray-400 group-hover:text-gray-200'
-                    }`}>
-                      {stage.title}
-                    </h3>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Desktop active item description box */}
-          <div className="hidden md:block bg-[#0A2240] border border-[#1267E5]/40 rounded-xl p-8 max-w-2xl mx-auto mb-12 shadow-xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeExecutionIndex}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="text-center"
-              >
-                <h3 className="text-xl font-bold text-white mb-3">
-                  {executionStages[activeExecutionIndex].title}
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  {executionStages[activeExecutionIndex].text}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          {/* Desktop horizontal flow sequence and active item description */}
+          <DispatchExecutionSelector stages={executionStages} />
 
           {/* Mobile vertical representation */}
           <div className="block md:hidden space-y-6 relative mb-12 text-left">
@@ -1586,6 +1508,5 @@ export default function OperationsDispatch() {
       </section>
 
     </div>
-  </MotionConfig>
   );
 }
