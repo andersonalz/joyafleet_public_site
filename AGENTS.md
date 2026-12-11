@@ -374,3 +374,5 @@ A phase is complete only when:
 - ROADMAP.md is updated;
 - PROJECT_STATE.md is updated.
 Then either continue automatically according to PROJECT_STATE.md or stop on the configured boundary/condition.
+Deployment maintenance
+- Keep deploy.md current whenever deployment configuration, prerequisites, verification, or rollback changes. Update deploy.sh in the same change when the workflow changes.
