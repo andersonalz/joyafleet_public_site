@@ -43,7 +43,7 @@ Read docs/seo/* only for work involving:
 - rendering/indexability
 - SEO verification
 Project architecture constraints
-- Next.js 16.3.3
+- Next.js 16.4.5
 - React 19
 - App Router
 - Node.js 22

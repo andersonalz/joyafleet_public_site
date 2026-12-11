@@ -33,7 +33,7 @@
 
 ## Architecture snapshot
 
-- Next.js 16.3.3 / React 19 / App Router.
+- Next.js 16.4.5 / React 19 / App Router.
 - Node.js target: 22.
 - Deployment: Next.js standalone server.
 - CMS runtime dependency: removed.
