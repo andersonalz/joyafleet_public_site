@@ -36,7 +36,6 @@ const CREW_MANAGEMENT_VISUALS: Record<string, ProductVisual> = {
     description: "Crew profiles with relevant employment, home-base and operational information.",
     aspectRatio: "16:10",
     alt: "Operational workflow visual reserved for the Joya Fleet crew profiles and operational information workspace representation",
-    imageUrl: "https://images.unsplash.com/photo-1519074069444-1ba4eae16748?auto=format&fit=crop&w=1200&q=80"
   },
   roles: {
     id: "crew-roles-view",
@@ -44,7 +43,6 @@ const CREW_MANAGEMENT_VISUALS: Record<string, ProductVisual> = {
     description: "Configurable operational positions and crew responsibilities associated with relevant aircraft types.",
     aspectRatio: "16:10",
     alt: "Operational workflow visual reserved for the Joya Fleet crew positions and operational roles representation",
-    imageUrl: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80"
   },
   ratings: {
     id: "crew-ratings-view",
@@ -52,7 +50,6 @@ const CREW_MANAGEMENT_VISUALS: Record<string, ProductVisual> = {
     description: "Aircraft-type ratings, operational positions and qualification relationships used during crew planning.",
     aspectRatio: "16:10",
     alt: "Operational workflow visual reserved for the Joya Fleet crew aircraft qualifications and position relationships representation",
-    imageUrl: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80"
   },
   documents: {
     id: "crew-documents-view",
@@ -60,7 +57,6 @@ const CREW_MANAGEMENT_VISUALS: Record<string, ProductVisual> = {
     description: "Crew documents, passport information and supporting attachments organized alongside crew profiles.",
     aspectRatio: "16:10",
     alt: "Operational workflow visual reserved for the Joya Fleet crew documents and passport records representation",
-    imageUrl: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80"
   },
   calendar: {
     id: "crew-calendar-view",
@@ -68,7 +64,6 @@ const CREW_MANAGEMENT_VISUALS: Record<string, ProductVisual> = {
     description: "Crew schedules containing flights, duties, standby, training, simulator events, leave and positioning activity.",
     aspectRatio: "16:9",
     alt: "Operational workflow visual reserved for the Joya Fleet crew calendar and activity schedule representation",
-    imageUrl: "https://images.unsplash.com/photo-1517649763962-0c623266010b?auto=format&fit=crop&w=1200&q=80"
   },
   qualifications: {
     id: "crew-qualifications-view",
@@ -76,15 +71,14 @@ const CREW_MANAGEMENT_VISUALS: Record<string, ProductVisual> = {
     description: "Endorsements, issue and expiry information, aircraft-type relationships and configurable reminder rules.",
     aspectRatio: "16:10",
     alt: "Operational workflow visual reserved for the Joya Fleet crew qualifications and endorsements representation",
-    imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80"
   },
   workspace: {
     id: "crew-workspace-view",
     title: "Joya Fleet Crew Management & FTL Workspace",
     description: "Crew schedules, duties, assignments, qualification information and FTL context within one connected workspace.",
     aspectRatio: "16:9",
-    alt: "Operational workflow visual reserved for the Joya Fleet crew management and FTL workspace representation",
-    imageUrl: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=1200&q=80"
+    alt: "JoyaFleet crew planning interface",
+    imageUrl: "/images/crew-planning-interface.png"
   }
 };
 
@@ -494,7 +488,7 @@ export default function CrewManagementFtl() {
             className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
           >
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Products</Link>
               <ChevronRight size={10} className="text-blue-300 shrink-0" aria-hidden="true" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Crew Management & FTL</span>
             </nav>
@@ -520,7 +514,7 @@ export default function CrewManagementFtl() {
                 </h1>
                 
                 <p className="text-base sm:text-lg text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
-                  Coordinate crew schedules, assignments, duties, qualifications, endorsements and flight-time limitations through one connected operational platform.
+                  Coordinate crew schedules, assignments, duties, qualifications, endorsements and flight-time limitations through connected operational products.
                 </p>
                 
                 <p className="text-sm text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
@@ -532,7 +526,7 @@ export default function CrewManagementFtl() {
                     to="/products"
                     className="bg-[#1267E5] hover:bg-[#0E54BD] text-white text-center font-bold px-7 py-3.5 rounded-lg text-sm transition-all shadow-lg shadow-[#1267E5]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
-                    Explore the Platform
+                    Explore Products
                   </Link>
                 </div>
                 
@@ -1320,7 +1314,7 @@ export default function CrewManagementFtl() {
                   to="/products"
                   className="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-center font-bold px-6 py-4 rounded-xl text-sm flex items-center justify-center"
                 >
-                  <span>Explore Platform</span>
+                  <span>Explore Products</span>
                 </Link>
               </div>
             </div>

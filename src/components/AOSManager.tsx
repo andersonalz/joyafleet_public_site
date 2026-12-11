@@ -2,40 +2,39 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import AOS from 'aos';
 
-/**
- * AOSManager
- * Initializes and manages AOS (Animate On Scroll library) across React Router page transitions.
- * Automatically ensures elements, cards, titles, and slides animate smoothly.
- */
 export function AOSManager() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Initialize AOS with smooth, fast and snappy aviation timing parameters
-    AOS.init({
-      duration: 450,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 40,
-      delay: 0,
-      disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
+
+        const duration = Number(target.dataset.aosDuration);
+        const delay = Number(target.dataset.aosDelay);
+        if (Number.isFinite(duration) && duration > 0) {
+          target.style.setProperty('--reveal-duration', `${duration}ms`);
+        }
+        if (Number.isFinite(delay) && delay > 0) {
+          target.style.setProperty('--reveal-delay', `${delay}ms`);
+        }
+
+        target.dataset.revealed = '';
+        observer.unobserve(target);
+      }
     });
 
-    // Refresh AOS on route changes & dynamic DOM rendering
-    const timer = setTimeout(() => {
-      AOS.refreshHard();
-    }, 100);
+    for (const element of document.querySelectorAll('[data-aos]:not([data-revealed])')) {
+      // Keep initially visible content stable while the page hydrates.
+      if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+    }
 
-    const timer2 = setTimeout(() => {
-      AOS.refresh();
-    }, 400);
-
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(timer2);
-    };
+    return () => observer.disconnect();
   }, [pathname]);
 
   return null;

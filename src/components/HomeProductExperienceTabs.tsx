@@ -43,7 +43,7 @@ export function HomeProductExperienceTabs() {
               ref={(el) => { tabsRef.current['management'] = el; }}
               onClick={() => setActiveExperienceTab('management')}
               onKeyDown={(e) => handleTabKeyDown(e, 'management')}
-              className={`flex-1 pb-4 text-center font-semibold text-sm transition-all border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
+              className={`flex-1 pb-4 text-center font-semibold text-sm border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
                 activeExperienceTab === 'management'
                   ? 'border-[#1267E5] text-[#1267E5] font-bold'
                   : 'border-transparent text-[#52667F] hover:text-[#10233F]'
@@ -61,7 +61,7 @@ export function HomeProductExperienceTabs() {
               ref={(el) => { tabsRef.current['dispatch'] = el; }}
               onClick={() => setActiveExperienceTab('dispatch')}
               onKeyDown={(e) => handleTabKeyDown(e, 'dispatch')}
-              className={`flex-1 pb-4 text-center font-semibold text-sm transition-all border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
+              className={`flex-1 pb-4 text-center font-semibold text-sm border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
                 activeExperienceTab === 'dispatch'
                   ? 'border-[#1267E5] text-[#1267E5] font-bold'
                   : 'border-transparent text-[#52667F] hover:text-[#10233F]'
@@ -79,7 +79,7 @@ export function HomeProductExperienceTabs() {
               ref={(el) => { tabsRef.current['crew'] = el; }}
               onClick={() => setActiveExperienceTab('crew')}
               onKeyDown={(e) => handleTabKeyDown(e, 'crew')}
-              className={`flex-1 pb-4 text-center font-semibold text-sm transition-all border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
+              className={`flex-1 pb-4 text-center font-semibold text-sm border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
                 activeExperienceTab === 'crew'
                   ? 'border-[#1267E5] text-[#1267E5] font-bold'
                   : 'border-transparent text-[#52667F] hover:text-[#10233F]'

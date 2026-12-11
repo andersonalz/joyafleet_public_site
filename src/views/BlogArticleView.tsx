@@ -1,3 +1,4 @@
+import { AuthorInitials } from '../components/AuthorInitials';
 /*
  * Copyright 2026 Joya Fleet
  * SPDX-License-Identifier: Apache-2.0
@@ -82,11 +83,7 @@ export function BlogArticleView({ slug }: { slug: string }) {
                   {/* AUTHOR BAR */}
                   <div className="mt-8 pt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-6">
                     <div className="flex items-center gap-4">
-                      <img
-                        src={article.author.avatar}
-                        alt={article.author.name}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-[#1267E5] shadow-md"
-                      />
+                      <AuthorInitials name={article.author.name} className="w-12 h-12 border-2 border-[#1267E5] shadow-md" />
                       <div>
                         <div className="text-sm font-bold text-white flex items-center gap-1.5">
                           {article.author.name}

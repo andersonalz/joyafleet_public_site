@@ -184,7 +184,6 @@ const REPORTING_VISUALS: Record<string, ProductVisual> = {
     description: "Access prepared report structures for recurring operational information and common reporting requirements.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the Joya Fleet quick reporting interface",
-    imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
   },
   customReports: {
     id: "custom-report-builder",
@@ -192,7 +191,6 @@ const REPORTING_VISUALS: Record<string, ProductVisual> = {
     description: "Build reports around selected information, configurable columns, relevant filters and reusable output requirements.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the Joya Fleet custom report builder interface",
-    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
   },
   reportTemplate: {
     id: "report-template-workspace",
@@ -200,7 +198,6 @@ const REPORTING_VISUALS: Record<string, ProductVisual> = {
     description: "Maintain report structures, presentation settings and reusable layouts for operational reports that need consistent output.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the Joya Fleet report template interface",
-    imageUrl: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80"
   },
   reportingWorkspace: {
     id: "reporting-analytics-workspace",
@@ -208,7 +205,7 @@ const REPORTING_VISUALS: Record<string, ProductVisual> = {
     description: "One configurable workspace for report structure, filters, templates and outputs.",
     aspectRatio: "16:9",
     alt: "Product visual reserved for the Joya Fleet reporting and analytics workspace interface",
-    imageUrl: "/images/reports-interface.png",
+    imageUrl: "/images/reports-interface-1920.webp",
     width: 1920,
     height: 910
   }
@@ -533,7 +530,7 @@ export default function ReportingAnalytics() {
             
             {/* Elegant Breadcrumb */}
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Products</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Reporting & Analytics</span>
             </nav>
@@ -585,7 +582,7 @@ export default function ReportingAnalytics() {
                       to="/products"
                       className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                     >
-                      Explore the Platform
+                      Explore Products
                     </Link>
                   </div>
                   

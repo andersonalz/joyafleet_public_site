@@ -73,7 +73,7 @@ export default function OurApps() {
     description: "Explore the Joya Fleet Mobile Application for airline flight crew, pilots, and operations teams. Manage 30-day master schedules, personal rosters, duties, flight manuals, duty requests, and instant messaging.",
     canonicalPath: "/our-apps",
     ogTitle: "Joya Fleet Mobile Application — 1-Month Fleet Schedule & Crew Portal",
-    ogDescription: "Dedicated mobile platform for airline operations: Interactive 30-Day Master Schedule, Personal Rosters, Duties, Manuals, Requests, and Real-Time Notifications."
+    ogDescription: "Dedicated mobile products for airline operations: Interactive 30-Day Master Schedule, Personal Rosters, Duties, Manuals, Requests, and Real-Time Notifications."
   });
 
   const [activeFeatureId, setActiveFeatureId] = useState<string>('schedule');
@@ -557,7 +557,7 @@ export default function OurApps() {
                       All-in-One Mobile Suite.
                     </h2>
                     <p className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed mb-6 max-w-xl">
-                      The Joya Fleet Mobile App connects pilots, cabin crew, and dispatchers in one unified mobile platform. Access personal flight rosters, standby duties, offline flight manuals, leave & duty swap requests, and encrypted crew messaging.
+                      The Joya Fleet Mobile App connects pilots, cabin crew, and dispatchers through unified mobile products. Access personal flight rosters, standby duties, offline flight manuals, leave & duty swap requests, and encrypted crew messaging.
                     </p>
 
                     {/* Metric pills for Overall App Suite */}
@@ -1526,7 +1526,7 @@ export default function OurApps() {
                 to="/products"
                 className="w-full sm:w-auto text-white font-semibold text-sm sm:text-base hover:underline border border-white/30 hover:bg-white/10 px-8 py-3.5 rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                Explore Web Platform
+                Explore Web Products
               </Link>
             </div>
             <p className="text-xs font-mono text-[#AFC0D2] uppercase tracking-widest">

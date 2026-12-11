@@ -32,7 +32,7 @@ export function HomeIntegrationSelector() {
               aria-pressed={activeIntegrationCategory === 'aviation'}
               aria-controls="integration-options-panel"
               onClick={() => setActiveIntegrationCategory('aviation')}
-              className={`px-5 py-2.5 rounded-lg border text-xs font-bold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
+              className={`px-5 py-2.5 rounded-lg border text-xs font-bold uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
                 activeIntegrationCategory === 'aviation'
                   ? 'aviation-cta-bg text-white border-[#1267E5]/40 shadow-sm'
                   : 'bg-white/80 backdrop-blur-md text-[#52667F] border-[#DCE8F5] hover:text-[#10233F] hover:border-[#1267E5]/30'
@@ -45,7 +45,7 @@ export function HomeIntegrationSelector() {
               aria-pressed={activeIntegrationCategory === 'comms'}
               aria-controls="integration-options-panel"
               onClick={() => setActiveIntegrationCategory('comms')}
-              className={`px-5 py-2.5 rounded-lg border text-xs font-bold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
+              className={`px-5 py-2.5 rounded-lg border text-xs font-bold uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
                 activeIntegrationCategory === 'comms'
                   ? 'aviation-cta-bg text-white border-[#1267E5]/40 shadow-sm'
                   : 'bg-white/80 backdrop-blur-md text-[#52667F] border-[#DCE8F5] hover:text-[#10233F] hover:border-[#1267E5]/30'
@@ -58,7 +58,7 @@ export function HomeIntegrationSelector() {
               aria-pressed={activeIntegrationCategory === 'custom'}
               aria-controls="integration-options-panel"
               onClick={() => setActiveIntegrationCategory('custom')}
-              className={`px-5 py-2.5 rounded-lg border text-xs font-bold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
+              className={`px-5 py-2.5 rounded-lg border text-xs font-bold uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
                 activeIntegrationCategory === 'custom'
                   ? 'aviation-cta-bg text-white border-[#1267E5]/40 shadow-sm'
                   : 'bg-white/80 backdrop-blur-md text-[#52667F] border-[#DCE8F5] hover:text-[#10233F] hover:border-[#1267E5]/30'

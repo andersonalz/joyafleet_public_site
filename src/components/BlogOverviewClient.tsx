@@ -1,4 +1,5 @@
 "use client";
+import { AuthorInitials } from './AuthorInitials';
 
 import { useState } from 'react';
 import Link from './RouterLink';
@@ -87,11 +88,7 @@ export function BlogOverviewClient() {
 
                 <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-6">
                   <div className="flex items-center gap-3">
-                    <img
-                      src={featuredArticle.author.avatar}
-                      alt={featuredArticle.author.name}
-                      className="w-10 h-10 rounded-full object-cover border-2 border-[#1267E5]"
-                    />
+                    <AuthorInitials name={featuredArticle.author.name} className="w-10 h-10 border-2 border-[#1267E5]" />
                     <div>
                       <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-1">
                         {featuredArticle.author.name}
@@ -186,11 +183,7 @@ export function BlogOverviewClient() {
                     {/* Card Footer: Date, Author & Read Button */}
                     <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <img
-                          src={post.author.avatar}
-                          alt={post.author.name}
-                          className="w-7 h-7 rounded-full object-cover border border-[#1267E5]/30"
-                        />
+                        <AuthorInitials name={post.author.name} className="w-7 h-7 border border-[#1267E5]/30" />
                         <div className="flex flex-col">
                           <span className="text-[11px] font-bold text-[#10233F] leading-none">
                             {post.author.name}

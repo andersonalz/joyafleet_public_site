@@ -1,4 +1,5 @@
 import Link from '../components/RouterLink';
+import Image from 'next/image';
 import { HeroBackground } from '../components/HeroBackground';
 import { DispatchExecutionSelector, type ExecutionStage } from '../components/DispatchExecutionSelector';
 import {
@@ -27,8 +28,8 @@ const OPERATIONS_VISUALS: Record<string, ProductVisual> = {
     title: "Trip & Multi-Leg Operations View",
     description: "Workflow representation of trip management workflows including individual flights, connected multi-leg trips and operational information.",
     aspectRatio: "16:10",
-    alt: "Workflow representation of trip management workflows including individual flights, connected multi-leg trips and operational information",
-    imageUrl: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80"
+    alt: "JoyaFleet trip management workspace with connected flights and operational trip details",
+    imageUrl: "/images/operations-trip-management-interface.png"
   },
   tripmgmt2: {
     id: "coordination-operations",
@@ -36,7 +37,6 @@ const OPERATIONS_VISUALS: Record<string, ProductVisual> = {
     description: "Workflow representation of aircraft and crew information connected to operational flight records.",
     aspectRatio: "16:10",
     alt: "Workflow representation of aircraft and crew information connected to operational flight records",
-    imageUrl: "https://images.unsplash.com/photo-1519074069444-1ba4eae16748?auto=format&fit=crop&w=1200&q=80"
   },
   tripmgmt3: {
     id: "route-operations",
@@ -44,7 +44,6 @@ const OPERATIONS_VISUALS: Record<string, ProductVisual> = {
     description: "Workflow representation of route information, airport details and operational trip context.",
     aspectRatio: "16:10",
     alt: "Workflow representation of route information, airport details and operational trip context",
-    imageUrl: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80"
   },
   tripmgmt4: {
     id: "context-operations",
@@ -52,7 +51,6 @@ const OPERATIONS_VISUALS: Record<string, ProductVisual> = {
     description: "Workflow representation of supporting trip records, notes, attachments and operational context.",
     aspectRatio: "16:10",
     alt: "Workflow representation of supporting trip records, notes, attachments and operational context",
-    imageUrl: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80"
   },
   dispatchWorkspace: {
     id: "dispatch-workspace",
@@ -60,7 +58,6 @@ const OPERATIONS_VISUALS: Record<string, ProductVisual> = {
     description: "Workflow representation of dispatch preparation, configurable checks, approval steps and operational release records.",
     aspectRatio: "16:9",
     alt: "Workflow representation of dispatch release activities, operational checks, approvals and release records.",
-    imageUrl: "https://images.unsplash.com/photo-1517649763962-0c623266010b?auto=format&fit=crop&w=1200&q=80"
   },
   journeyRecords: {
     id: "journey-records",
@@ -68,15 +65,14 @@ const OPERATIONS_VISUALS: Record<string, ProductVisual> = {
     description: "Workflow representation of completed flight records, journey history, actual times, fuel information and operational data.",
     aspectRatio: "16:10",
     alt: "Workflow representation of journey records, completed flights and operational history.",
-    imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80"
   },
   operationsWorkspace: {
     id: "operations-workspace",
     title: "Operations & Dispatch Workflow Overview",
     description: "Workflow representation of trip management, dispatch activities, operational records and completed flight information.",
     aspectRatio: "16:9",
-    alt: "Workflow representation of operations coordination, dispatch activities and operational records",
-    imageUrl: "https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=1200&q=80"
+    alt: "JoyaFleet operations and dispatch interface",
+    imageUrl: "/images/operations-dispatch-interface.png"
   }
 };
 
@@ -488,93 +484,70 @@ export default function OperationsDispatch() {
   return (
   <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
       
-      {/* SECTION 1 — HERO & BREADCRUMB */}
-      <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
+      {/* SECTION 1 — HERO */}
+      <section id="hero" className="m-0 flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] pb-16 pt-24 text-white sm:pb-20 sm:pt-28 md:pt-32">
         <HeroBackground />
-        
-        {/* BREADCRUMB */}
-        <div 
-          data-aos="fade-down"
-          data-aos-duration="600"
-          className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
-        >
-          <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-            <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">
-              Platform
-            </Link>
-            <ChevronRight size={10} className="text-blue-300 shrink-0" aria-hidden="true" />
-            <span className="text-[#38BDF8] font-bold" aria-current="page">
-              Operations & Dispatch
-            </span>
-          </nav>
-        </div>
-
-        <div className="px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative isolate z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            {/* Hero text */}
-            <div 
-              data-aos="fade-right"
-              data-aos-duration="800"
-              className="lg:col-span-6 text-left space-y-6 bg-white/95 backdrop-blur-2xl border border-white/80 p-8 sm:p-10 lg:p-12 rounded-3xl shadow-2xl shadow-[#071E3D]/40 text-gray-900"
-            >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest">
-              <Radio size={12} className="text-[#1267E5]" aria-hidden="true" /> OPERATIONS & DISPATCH MODULE
-            </span>
-            <h1 className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1]">
-              Flight Operations & Dispatch Software
-              <span className="block text-[#1267E5] font-bold text-2xl sm:text-4xl mt-3">
-                From Trip Preparation to Completed Flight Records
+        <div className="relative z-10 w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+            <div data-aos="fade-right" data-aos-duration="800" className="lg:col-span-5 xl:col-span-5">
+              <nav aria-label="Breadcrumb" className="mb-5 inline-flex items-center gap-2 rounded-lg border border-[#38BDF8]/30 bg-[#1267E5]/20 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-200 shadow-2xs backdrop-blur-md">
+                <Link to="/products" className="rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">Products</Link>
+                <ChevronRight size={10} className="shrink-0 text-blue-300" aria-hidden="true" />
+                <span className="font-bold text-[#38BDF8]" aria-current="page">Operations & Dispatch</span>
+              </nav>
+              <span className="inline-flex items-center gap-2 rounded-lg border border-sky-300/30 bg-sky-300/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#39BFF8]">
+                <Radio size={12} aria-hidden="true" /> OPERATIONS & DISPATCH MODULE
               </span>
-            </h1>
-            
-            <p className="text-base sm:text-lg text-gray-800 font-normal leading-relaxed max-w-xl">
-              Connect trip management, operational coordination, dispatch activities, flight execution data and journey records within one aviation operations workflow.
-            </p>
-            
-            <p className="text-sm text-gray-600 font-normal leading-relaxed max-w-xl">
-              JoyaFleet helps operations and dispatch teams maintain a structured operational view by keeping relevant flight information connected from preparation through completion.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Link
-                to="/contact?intent=demo&module=operations-dispatch"
-                className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-7 py-3.5 rounded-lg transition-all shadow-lg shadow-[#EE1C25]/25 text-sm focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
-              >
-                Request an Operations Demo
-              </Link>
-              <Link
-                to="/products"
-                className="bg-white hover:bg-gray-50 border border-gray-300 text-center text-gray-900 font-semibold px-7 py-3.5 rounded-lg transition-all shadow-xs text-sm focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
-              >
-                Explore the Platform
-              </Link>
+              <h1 className="mt-5 max-w-xl text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl xl:text-7xl">
+                Flight Operations & Dispatch Software
+              </h1>
+              <p className="mt-3 max-w-xl text-3xl font-bold leading-[1.05] tracking-tight text-[#38B2F6] sm:text-4xl xl:text-5xl">
+                From Trip Preparation to Completed Flight Records
+              </p>
+              <p className="mt-7 max-w-xl text-base leading-relaxed text-sky-50 sm:text-lg">
+                Connect trip management, operational coordination, dispatch activities, flight execution data and journey records within one aviation operations workflow.
+              </p>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-sky-100/75 sm:text-base">
+                JoyaFleet helps operations and dispatch teams maintain a structured operational view from preparation through completion.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Link to="/contact?intent=demo&module=operations-dispatch" className="rounded-lg bg-[#EE1C25] px-7 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-[#EE1C25]/30 transition-colors hover:bg-[#D4151D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  Request an Operations Demo
+                </Link>
+                <Link to="/products" className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/80 bg-white px-7 py-3.5 text-sm font-bold text-[#071E3D] shadow-lg transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  Explore Products <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-widest font-mono pt-2">
-              Trip Management • Dispatch Release • Flight Records • Journey History
-            </p>
-          </div>
-
-          {/* Hero Premium Operational Flow Visual */}
-          <div 
-            data-aos="fade-left"
-            data-aos-duration="850"
-            data-aos-delay="150"
-            className="lg:col-span-6 w-full"
-          >
-            <div className="relative rounded-3xl overflow-hidden border border-[#1267E5]/30 bg-[#071B33] shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80" 
-                alt="Workflow representation of JoyaFleet flight operations and dispatch activities" 
-                className="w-full h-auto object-cover max-h-[420px] opacity-90"
-                referrerPolicy="no-referrer" 
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071B33]/80 via-transparent to-transparent pointer-events-none" />
+            <div data-aos="fade-left" data-aos-duration="900" className="relative mx-auto w-full max-w-4xl lg:col-span-7 xl:col-span-7">
+              <svg className="pointer-events-none absolute -inset-8 hidden h-[calc(100%+4rem)] w-[calc(100%+4rem)] lg:block" viewBox="0 0 1000 620" fill="none" aria-hidden="true">
+                <defs>
+                  <filter id="dispatchGlow"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+                </defs>
+                <path d="M48 172C116 90 212 94 267 148" stroke="#39BFF8" strokeWidth="2" strokeDasharray="5 8" opacity=".85"><animate attributeName="stroke-dashoffset" values="0;-52" dur="3s" repeatCount="indefinite" /></path>
+                <path d="M610 75C748 1 865 38 930 122" stroke="#C7F1FF" strokeWidth="2" strokeDasharray="5 8" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-52" dur="3s" repeatCount="indefinite" /></path>
+                <path d="M776 503C866 494 915 449 937 377" stroke="#39BFF8" strokeWidth="2" strokeDasharray="5 8" opacity=".75"><animate attributeName="stroke-dashoffset" values="0;-52" dur="3.4s" repeatCount="indefinite" /></path>
+                <circle cx="267" cy="148" r="5" fill="#39BFF8" filter="url(#dispatchGlow)"><animate attributeName="r" values="4;8;4" dur="1.5s" repeatCount="indefinite" /></circle>
+                <circle cx="610" cy="75" r="5" fill="#39BFF8" filter="url(#dispatchGlow)"><animate attributeName="r" values="4;8;4" dur="1.8s" repeatCount="indefinite" /></circle>
+                <path d="M744 49l19 15-19 15 5-15-5-15Z" fill="white"><animateTransform attributeName="transform" type="translate" values="0 0;18 8;0 0" dur="2.4s" repeatCount="indefinite" /></path>
+              </svg>
+              <div className="relative overflow-hidden rounded-2xl border border-[#57C5FF]/85 bg-[#071E3D] p-1 shadow-[0_0_0_2px_rgba(57,191,248,.18),0_0_42px_rgba(18,103,229,.7)]">
+                <div className="pointer-events-none absolute inset-0 animate-pulse bg-[#39BFF8]/10 blur-xl" aria-hidden="true" />
+                <div className="relative overflow-hidden rounded-xl bg-white">
+                  <Image
+                    src="/images/operations-dispatch-interface.png"
+                    alt="JoyaFleet operations and dispatch workspace"
+                    width={1918}
+                    height={1100}
+                    sizes="(max-width: 1024px) calc(100vw - 2rem), 58vw"
+                    className="block h-auto w-full"
+                    priority
+                  />
+                </div>
+              </div>
             </div>
           </div>
-
-        </div>
         </div>
       </section>
 
@@ -1288,13 +1261,13 @@ export default function OperationsDispatch() {
             className="max-w-3xl mb-16 text-left"
           >
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              CONNECTED ACROSS THE PLATFORM
+              CONNECTED ACROSS PRODUCTS
             </span>
             <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Connect operations with the wider JoyaFleet platform.
+              Connect operations with the wider JoyaFleet products.
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed">
-              Approved schedules transition into operational trips while aircraft, crew and completed flight records remain connected across the platform.
+              Approved schedules transition into operational trips while aircraft, crew and completed flight records remain connected across JoyaFleet products.
             </p>
           </div>
 

@@ -157,7 +157,7 @@ export default function Security() {
               Access Verification
             </h2>
             <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
-              Use authentication records, activity history and configured access controls to review how authorized users access the platform.
+              Use authentication records, activity history and configured access controls to review how authorized users access the products.
             </p>
           </div>
 

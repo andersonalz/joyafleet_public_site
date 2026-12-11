@@ -1,16 +1,19 @@
 import type { NextConfig } from "next";
+import { PRODUCT_SLUGS } from "./src/lib/products";
 
 const nextConfig: NextConfig = {
     output: "standalone",
     reactStrictMode: true,
     poweredByHeader: false,
     async redirects() {
-        return [
-            { source: '/platform', destination: '/products', permanent: true },
-            { source: '/platform/:slug', destination: '/products/:slug', permanent: true },
-            { source: '/product', destination: '/products', permanent: true },
-            { source: '/product/:slug', destination: '/products/:slug', permanent: true },
-        ];
+        return ['/platform', '/product'].flatMap((source) => [
+            { source, destination: '/products', permanent: true },
+            ...PRODUCT_SLUGS.map((slug) => ({
+                source: `${source}/${slug}`,
+                destination: `/products/${slug}`,
+                permanent: true,
+            })),
+        ]);
     },
 };
 

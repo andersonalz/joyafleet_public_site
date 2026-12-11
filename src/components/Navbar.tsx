@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import Link from './RouterLink';
 import { 
@@ -19,12 +18,21 @@ import {
   Smartphone
 } from 'lucide-react';
 
+const logoImage = {
+  src: '/logo/logo-104.webp',
+  srcSet: '/logo/logo-104.webp 104w, /logo/logo-208.webp 208w, /logo/logo-312.webp 312w',
+  sizes: '(min-width: 640px) 103px, 91px',
+  width: 104,
+  height: 36,
+};
+
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productDropdownOpen, setProductDropdownOpen] = useState(false);
   const [mobileProductExpanded, setMobileProductExpanded] = useState(true);
   const [isLogoFlightActive, setIsLogoFlightActive] = useState(false);
   const pathname = usePathname() ?? '/';
+  const prefetch = pathname === '/' ? false : undefined;
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -215,7 +223,7 @@ export function Navbar() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 bg-[#061b3a]/94 backdrop-blur-xl border-b border-sky-300/20 shadow-[0_8px_28px_rgba(1,14,36,0.34)] pointer-events-auto">
-        <Link 
+        <Link prefetch={prefetch}
           to="/" 
           aria-label="Animate the Joya Fleet logo"
           className="flex items-center rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]"
@@ -225,21 +233,15 @@ export function Navbar() {
           }}
         >
           <span className={`relative block h-8 w-[91px] transition-opacity duration-300 sm:h-9 sm:w-[103px] ${isLogoFlightActive ? 'opacity-0' : 'opacity-100'}`}>
-            <Image
-              src="/logo/logo.png"
+            <img
+              {...logoImage}
               alt="Joya Fleet"
-              width={774}
-              height={271}
-              preload
               className="absolute inset-0 h-full w-auto"
             />
-            <Image
-              src="/logo/logo.png"
+            <img
+              {...logoImage}
               alt=""
               aria-hidden="true"
-              width={774}
-              height={271}
-              preload
               className="absolute inset-0 h-full w-auto brightness-0 invert [-webkit-clip-path:inset(0_23%_0_0)] [clip-path:inset(0_23%_0_0)]"
             />
           </span>
@@ -301,7 +303,7 @@ export function Navbar() {
                       item.path === '/products' && pathname === '/products';
 
                     return (
-                      <Link
+                      <Link prefetch={prefetch}
                         key={item.name}
                         to={item.path}
                         onClick={() => setProductDropdownOpen(false)}
@@ -347,7 +349,7 @@ export function Navbar() {
           {otherNavItems.map((item) => {
             const isActive = pathname === item.path;
             return (
-              <Link
+              <Link prefetch={prefetch}
                 key={item.name}
                 to={item.path}
                 aria-current={isActive ? 'page' : undefined}
@@ -364,7 +366,7 @@ export function Navbar() {
         </div>
 
         <div className="hidden xl:flex items-center gap-2.5">
-          <Link
+          <Link prefetch={prefetch}
             to="/updates"
             className={`text-sm font-semibold px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
               pathname.startsWith('/updates')
@@ -376,7 +378,7 @@ export function Navbar() {
             <span>Updates</span>
           </Link>
 
-          <Link 
+          <Link prefetch={prefetch}
             to="/contact?intent=demo" 
             className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-sm font-semibold px-5 py-2 rounded-lg flex items-center gap-2 border border-[#EE1C25] transition-all pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"
           >
@@ -421,6 +423,18 @@ export function Navbar() {
               <X size={20} aria-hidden="true" />
             </button>
           </div>
+          <Link prefetch={prefetch}
+            to="/"
+            onClick={() => setMenuOpen(false)}
+            aria-current={pathname === '/' ? 'page' : undefined}
+            className={`border-b border-sky-100/15 py-3 text-left text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a] ${
+              pathname === '/'
+                ? 'border-l-2 border-sky-300 pl-2 font-bold text-white'
+                : 'text-sky-100/75 hover:text-white'
+            }`}
+          >
+            Home
+          </Link>
           {/* Mobile Product Accordion */}
           <div className="border-b border-sky-100/15 pb-2">
             <button
@@ -448,7 +462,7 @@ export function Navbar() {
                     pathname === item.path ||
                     item.path === '/products' && pathname === '/products';
                   return (
-                    <Link
+                    <Link prefetch={prefetch}
                       key={item.name}
                       to={item.path}
                       onClick={() => setMenuOpen(false)}
@@ -471,7 +485,7 @@ export function Navbar() {
           {otherNavItems.map((item) => {
             const isActive = pathname === item.path;
             return (
-              <Link
+              <Link prefetch={prefetch}
                 key={item.name}
                 to={item.path}
                 onClick={() => setMenuOpen(false)}
@@ -487,7 +501,7 @@ export function Navbar() {
             );
           })}
 
-          <Link
+          <Link prefetch={prefetch}
             to="/updates"
             onClick={() => setMenuOpen(false)}
             aria-current={pathname.startsWith('/updates') ? 'page' : undefined}
@@ -506,7 +520,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <Link 
+          <Link prefetch={prefetch}
             to="/contact?intent=demo" 
             onClick={() => setMenuOpen(false)} 
             className="mt-4 bg-[#EE1C25] hover:bg-[#D4151D] text-white text-sm font-semibold py-3 rounded-lg flex items-center justify-center border border-[#EE1C25] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"

@@ -1,7 +1,7 @@
 import Contact from '../../views/Contact';
 import type { ContactIntent, ContactModule } from '../../components/ContactForm';
 import { createPageMetadata } from '../metadata';
-export const metadata = createPageMetadata({ title: 'Contact Joya Fleet | Aviation Operations Platform', description: 'Contact Joya Fleet to discuss connected flight-operations workflows, platform demonstrations, customization and implementation options.', path: '/contact', });
+export const metadata = createPageMetadata({ title: 'Contact Joya Fleet | Aviation Operations Products', description: 'Contact Joya Fleet to discuss connected flight-operations workflows, products demonstrations, customization and implementation options.', path: '/contact', });
 const intents = new Set<ContactIntent>(['demo', 'trial', 'customization', 'general']);
 const modules = new Set<ContactModule>(['flight-scheduling', 'operations-dispatch', 'crew-management-ftl', 'fleet-maintenance', 'reporting-analytics', 'integrations']);
 type PageProps = { searchParams: Promise<{ intent?: string | string[]; module?: string | string[] }> };

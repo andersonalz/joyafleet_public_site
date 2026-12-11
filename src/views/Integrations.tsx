@@ -34,7 +34,6 @@ interface ProductVisualFrameProps {
   description: string;
   aspectRatio: "16:9" | "16:10";
   alt: string;
-  imageUrl?: string;
   children?: ReactNode;
 }
 
@@ -44,22 +43,9 @@ export function ProductVisualFrame({
   description,
   aspectRatio,
   alt,
-  imageUrl,
   children
 }: ProductVisualFrameProps) {
   const aspectClass = aspectRatio === "16:9" ? "aspect-[16/9]" : "aspect-[16/10]";
-
-  if (imageUrl) {
-    return (
-      <img
-        id={id}
-        src={imageUrl}
-        alt={alt}
-        referrerPolicy="no-referrer"
-        className={`w-full h-auto object-cover rounded-2xl border border-[#1267E5]/20 shadow-md ${aspectClass}`}
-      />
-    );
-  }
 
   return (
     <div
@@ -481,7 +467,7 @@ export default function Integrations() {
     },
     {
       title: "Reporting & Analytics",
-      text: "Use relevant connected platform information within configurable reporting workflows.",
+      text: "Use relevant connected products information within configurable reporting workflows.",
       destination: "/products/reporting-analytics"
     }
   ];
@@ -503,7 +489,7 @@ export default function Integrations() {
               aria-label="Breadcrumb" 
               className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs"
             >
-              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Products</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Integrations</span>
             </nav>
@@ -557,7 +543,7 @@ export default function Integrations() {
                       to="/products"
                       className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                     >
-                      Explore the Platform
+                      Explore Products
                     </Link>
                   </div>
                   
@@ -1108,7 +1094,7 @@ export default function Integrations() {
                 Keep integration access aligned with operational and administrative roles.
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Joya Fleet supports configurable users, groups and permissions for relevant platform and integration responsibilities.
+                Joya Fleet supports configurable users, groups and permissions for relevant products and integration responsibilities.
               </p>
             </div>
 
@@ -1236,10 +1222,10 @@ export default function Integrations() {
                 <Workflow size={12} className="text-[#1267E5]" /> INTEGRATIONS ACROSS OPERATIONS
               </span>
               <h2 className="text-3xl sm:text-5xl font-bold text-gray-950 tracking-tight mb-6">
-                Connect selected external workflows with the platform modules that use the information.
+                Connect selected external workflows with the products modules that use the information.
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Relevant connected information can support applicable platform workflows. Configured integration options can contribute relevant information to planning, operations, crew communication, fleet workflows and reporting.
+                Relevant connected information can support applicable products workflows. Configured integration options can contribute relevant information to planning, operations, crew communication, fleet workflows and reporting.
               </p>
             </div>
 
@@ -1306,8 +1292,7 @@ export default function Integrations() {
                 title="Joya Fleet Integrations Workspace"
                 description="A configurable workspace concept for approved add-ons, communication channels and separately assessed integrations."
                 aspectRatio="16:9"
-                alt="Product visual reserved for the Joya Fleet integrations workspace interface"
-                imageUrl="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+                alt="Diagram of configurable aviation add-ons and communication channels"
               />
             </div>
           </div>

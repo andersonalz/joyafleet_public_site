@@ -77,7 +77,7 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "Configurable report filters, reusable templates and PDF, Excel or CSV outputs.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet reporting and analytics interface",
-    imageUrl: "/images/reports-interface.png",
+    imageUrl: "/images/reports-interface-1920.webp",
     width: 1920,
     height: 910,
   },
@@ -87,7 +87,6 @@ const PRODUCT_PLACEHOLDERS: Record<string, ProductVisual> = {
     description: "A visual connection map for Skyputer, CAO IRI, SMS and email channels, with space for separately assessed custom integrations.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the JoyaFleet integration architecture",
-    imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
     width: 1200,
     height: 750,
   }
@@ -276,7 +275,7 @@ export default function Platform() {
   const capabilityCards: CardConfig[] = [
     {
       title: "Configurable Workflows",
-      text: "Adapt selected operational workflows and platform settings around operational requirements."
+      text: "Adapt selected operational workflows and products settings around operational requirements."
     },
     {
       title: "Granular Access Control",
@@ -300,7 +299,7 @@ export default function Platform() {
     },
     {
       title: "Configuration & Migration",
-      text: "Configure the platform and prepare relevant operational data for structured migration."
+      text: "Configure the products and prepare relevant operational data for structured migration."
     },
     {
       title: "Role-Based Training",
@@ -328,7 +327,7 @@ export default function Platform() {
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
               <Link to="/" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Home</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
-              <span className="text-[#38BDF8] font-bold" aria-current="page">Platform Overview</span>
+              <span className="text-[#38BDF8] font-bold" aria-current="page">Products Overview</span>
             </nav>
           </div>
 
@@ -341,7 +340,7 @@ export default function Platform() {
                 className="lg:col-span-7 flex flex-col items-start text-left bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900"
               >
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/25 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
-                  <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" /> FLIGHT MANAGEMENT SOFTWARE PLATFORM
+                  <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" /> FLIGHT MANAGEMENT SOFTWARE PRODUCTS
                 </span>
                 
                 <h1 className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1] mb-2">
@@ -352,7 +351,7 @@ export default function Platform() {
                 </h2>
                 
                 <p className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
-                  JoyaFleet connects the complete flight lifecycle through one cloud-based platform — from scheduling and operational coordination to crew management, dispatch workflows, flight records and reporting.
+                  JoyaFleet connects the complete flight lifecycle through cloud-based products — from scheduling and operational coordination to crew management, dispatch workflows, flight records and reporting.
                 </p>
                 
                 <p className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
@@ -364,7 +363,7 @@ export default function Platform() {
                     to="/contact?intent=demo"
                     className="bg-[#EE1C25] hover:bg-[#D4151D] border border-[#EE1C25] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
-                    Request a Platform Demo
+                    Request a Products Demo
                   </Link>
                   <a
                     href="#platform-modules"
@@ -375,7 +374,7 @@ export default function Platform() {
                 </div>
                 
                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-widest font-mono">
-                  Cloud Platform • Flight Operations • Crew & Dispatch • Operational Reporting
+                  Cloud Products • Flight Operations • Crew & Dispatch • Operational Reporting
                 </p>
               </div>
 
@@ -653,13 +652,13 @@ export default function Platform() {
             
             <div className="max-w-3xl mb-20 text-left">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                CORE PLATFORM MODULES
+                CORE PRODUCTS MODULES
               </span>
               <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
                 Built around the operational lifecycle.
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
-                Each module supports a specific part of flight operations while remaining connected to the wider platform.
+                Each module supports a specific part of flight operations while remaining connected to the wider products.
               </p>
             </div>
 
@@ -790,7 +789,7 @@ export default function Platform() {
             
             <div className="max-w-3xl mb-16 text-left">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                ONE PLATFORM. DIFFERENT OPERATIONAL ROLES.
+                PRODUCTS. DIFFERENT OPERATIONAL ROLES.
               </span>
               <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
                 Give every team the information relevant to its responsibilities.
@@ -894,13 +893,13 @@ export default function Platform() {
             
             <div className="max-w-3xl mb-16 text-left">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                STRUCTURED PLATFORM ADOPTION
+                STRUCTURED PRODUCTS ADOPTION
               </span>
               <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
                 Support your team through configuration, migration preparation, training and deployment.
               </h2>
               <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                Our implementation process is structured around operational discovery, platform configuration, data migration, role-based training and supported go-live.
+                Our implementation process is structured around operational discovery, products configuration, data migration, role-based training and supported go-live.
               </p>
             </div>
 
@@ -928,7 +927,7 @@ export default function Platform() {
                 to="/contact?intent=demo"
                 className="bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap inline-flex items-center gap-2 group shadow-md shadow-[#EE1C25]/25 focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Request a Platform Demo
+                Request a Products Demo
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </div>

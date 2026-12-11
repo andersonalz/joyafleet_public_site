@@ -15,7 +15,7 @@ export function Footer() {
               <span>Joya Fleet</span>
             </div>
             <p className="text-xs text-[#AFC0D2] leading-relaxed max-w-xs">
-              Joya Fleet connects flight scheduling, operations, crew management, dispatch, fleet planning and reporting through one configurable cloud platform.
+              Joya Fleet connects flight scheduling, operations, crew management, dispatch, fleet planning and reporting through configurable cloud products.
             </p>
             <p className="text-xs text-[#52667F] mt-2 font-mono">
               Developed in Shiraz, Iran.

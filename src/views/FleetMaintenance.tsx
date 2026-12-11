@@ -119,7 +119,6 @@ const FLEET_MAINTENANCE_VISUALS: Record<string, ProductVisual> = {
     description: "Aircraft identity, type, registration and home-base information within a structured operational profile.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the Joya Fleet aircraft profiles and fleet structure interface",
-    imageUrl: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80"
   },
   capacity: {
     id: "fleet-capacity-view",
@@ -127,7 +126,6 @@ const FLEET_MAINTENANCE_VISUALS: Record<string, ProductVisual> = {
     description: "Selected aircraft characteristics and supporting reference information for fleet planning.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the Joya Fleet operational aircraft information interface",
-    imageUrl: "https://images.unsplash.com/photo-1519074069444-1ba4eae16748?auto=format&fit=crop&w=1200&q=80"
   },
   performance: {
     id: "fleet-performance-view",
@@ -135,7 +133,6 @@ const FLEET_MAINTENANCE_VISUALS: Record<string, ProductVisual> = {
     description: "Aircraft status, planned activity and supporting records available during operational coordination.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the Joya Fleet aircraft planning context interface",
-    imageUrl: "https://images.unsplash.com/photo-1517649763962-0c623266010b?auto=format&fit=crop&w=1200&q=80"
   },
   defaults: {
     id: "fleet-defaults-view",
@@ -143,7 +140,6 @@ const FLEET_MAINTENANCE_VISUALS: Record<string, ProductVisual> = {
     description: "Selected planning defaults and operational settings configured around documented airline procedures.",
     aspectRatio: "16:10",
     alt: "Product visual reserved for the Joya Fleet aircraft operational defaults interface",
-    imageUrl: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80"
   },
   workspace: {
     id: "fleet-workspace-view",
@@ -453,7 +449,7 @@ export default function FleetMaintenance() {
             
             {/* Elegant Breadcrumb */}
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Platform</Link>
+              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Products</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
               <span className="text-[#38BDF8] font-bold" aria-current="page">Fleet & Maintenance Planning</span>
             </nav>
@@ -486,7 +482,7 @@ export default function FleetMaintenance() {
                 </h2>
                 
                 <p className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
-                  Maintain operational aircraft information, availability, scheduled maintenance, AOG periods and supporting records within one connected airline platform.
+                  Maintain operational aircraft information, availability, scheduled maintenance, AOG periods and supporting records within connected airline products.
                 </p>
                 
                 <p className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
@@ -505,7 +501,7 @@ export default function FleetMaintenance() {
                       to="/products"
                       className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                     >
-                      Explore the Platform
+                      Explore Products
                     </Link>
                   </div>
                   

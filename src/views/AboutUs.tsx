@@ -72,7 +72,7 @@ const FAQS: FAQItem[] = [
   },
   {
     question: "Who is Joya Fleet designed for?",
-    answer: "The platform is purpose-built for airline executives, operations control center (OCC) directors, chief pilots, crew schedulers, maintenance planners, and accountable managers coordinating connected flight-operations workflows."
+    answer: "The products are purpose-built for airline executives, operations control center (OCC) directors, chief pilots, crew schedulers, maintenance planners, and accountable managers coordinating connected flight-operations workflows."
   },
   {
     question: "Can Joya Fleet be configured around an airline's unique fleet & route network?",
@@ -138,7 +138,7 @@ export default function AboutUs() {
 
                 <div className="flex flex-wrap gap-4 items-center">
                   <Link
-                    to="/contact?intent=demo"
+                    to="/about#engineering-team"
                     className="bg-[#1267E5] hover:bg-[#0E54BD] text-white font-bold px-8 py-3.5 rounded-lg text-sm transition-all shadow-lg shadow-[#1267E5]/25"
                   >
                     Meet Our Engineering Team
@@ -147,7 +147,7 @@ export default function AboutUs() {
                     to="/products"
                     className="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-gray-800 font-bold px-8 py-3.5 rounded-lg text-sm transition-all"
                   >
-                    Explore Platform Capabilities
+                    Explore Products Capabilities
                   </Link>
                 </div>
 
@@ -174,7 +174,7 @@ export default function AboutUs() {
                 
                 <div>
                   <span className="text-[10px] font-mono tracking-widest text-[#38BDF8] block uppercase font-bold mb-2">
-                    PLATFORM IDENTITY
+                    PRODUCTS IDENTITY
                   </span>
                   <h3 className="text-xl font-bold font-mono tracking-tight text-white mb-4">
                     JOYA FLEET ARCHITECTURE
@@ -224,7 +224,7 @@ export default function AboutUs() {
                     In everyday airline operations, schedules live in spreadsheets, crew duty limits in separate offline software, maintenance logs in physical books or isolated databases, and civil aviation authority reporting in yet another portal.
                   </p>
                   <p>
-                    Joya Fleet bridges these silos into a cohesive, synchronized platform built specifically for the operational, regulatory, and technical realities of airline teams.
+                    Joya Fleet bridges these silos into cohesive, synchronized products built specifically for the operational, regulatory, and technical realities of airline teams.
                   </p>
                 </div>
               </div>
@@ -299,7 +299,7 @@ export default function AboutUs() {
                     Pragmatic Aviation Engineering
                   </h3>
                   <p className="text-base text-gray-700 leading-relaxed">
-                    Build a configurable flight-operations platform that genuinely supports documented airline workflows without overstating automation, unrealistic compliance claims, or universal connectivity.
+                    Build configurable flight-operations products that genuinely support documented airline workflows without overstating automation, unrealistic compliance claims, or universal connectivity.
                   </p>
                 </div>
                 <div className="pt-6 mt-6 border-t border-gray-200/80 font-mono text-xs text-gray-500">
@@ -393,7 +393,7 @@ export default function AboutUs() {
         </section>
 
         {/* SECTION 5 — THE ENGINEERING & PRODUCT TEAM */}
-        <section className="py-20 sm:py-32 relative isolate">
+        <section id="engineering-team" className="scroll-mt-20 py-20 sm:py-32 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="max-w-3xl mb-16 text-left">
@@ -480,7 +480,7 @@ export default function AboutUs() {
                   to="/products"
                   className="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-center font-bold px-6 py-4 rounded-xl text-sm flex items-center justify-center"
                 >
-                  <span>Explore Platform</span>
+                  <span>Explore Products</span>
                 </Link>
               </div>
             </div>

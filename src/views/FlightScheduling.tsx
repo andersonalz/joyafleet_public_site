@@ -334,7 +334,7 @@ export default function FlightScheduling() {
             <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
               <div data-aos="fade-right" data-aos-duration="800" className="lg:col-span-5 xl:col-span-5">
                 <nav aria-label="Breadcrumb" className="mb-5 inline-flex items-center gap-2 rounded-lg border border-[#38BDF8]/30 bg-[#1267E5]/20 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-200 shadow-2xs backdrop-blur-md">
-                  <Link to="/products" className="rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">Platform</Link>
+                  <Link to="/products" className="rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">Products</Link>
                   <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
                   <span className="font-bold text-[#38BDF8]">Flight Scheduling</span>
                 </nav>
@@ -355,7 +355,7 @@ export default function FlightScheduling() {
                     Request a Scheduling Demo
                   </Link>
                   <Link to="/products" className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/80 bg-white px-7 py-3.5 text-sm font-bold text-[#071E3D] shadow-lg transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                    Explore the Platform <ArrowRight size={16} aria-hidden="true" />
+                    Explore Products <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               </div>

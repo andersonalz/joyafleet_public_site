@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: 'JoyaFleet | Cloud-Based Flight Management Software',
     template: '%s | JoyaFleet',
   },
-  description: 'JoyaFleet is a cloud-based Flight Management Software platform for connected aviation operations.',
+  description: 'JoyaFleet provides cloud-based Flight Management Software products for connected aviation operations.',
 };
 
 export default function RootLayout({

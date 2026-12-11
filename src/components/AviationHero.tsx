@@ -1,7 +1,5 @@
-import Image from 'next/image';
 import { ArrowRight, Radio } from 'lucide-react';
 import Link from './RouterLink';
-import { MotionReveal } from './MotionReveal';
 
 const regionalLinks = [
   // One central continent node connects directly to every regional country node.
@@ -58,13 +56,16 @@ export function AviationHero() {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-16 sm:top-[76px]">
         {/* This fixed-ratio stage keeps the bitmap and SVG in the exact same coordinate system. */}
         <div className="absolute inset-x-0 top-0 aspect-[1916/821]">
-          <Image
-            src="/images/hero-aviation-operations-ultrawide.png"
-            alt=""
-            fill
-            priority
+          <img
+            src="/images/hero-aviation-operations-ultrawide-1536.webp"
+            srcSet="/images/hero-aviation-operations-ultrawide-640.webp 640w, /images/hero-aviation-operations-ultrawide-828.webp 828w, /images/hero-aviation-operations-ultrawide-1280.webp 1280w, /images/hero-aviation-operations-ultrawide-1536.webp 1536w, /images/hero-aviation-operations-ultrawide-1916.webp 1916w"
             sizes="100vw"
-            className="object-contain"
+            alt=""
+            width={1916}
+            height={821}
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 size-full object-contain"
           />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,20,48,0.98)_0%,rgba(3,20,48,0.9)_34%,rgba(3,20,48,0.35)_58%,transparent_78%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,27,58,0.32)_0%,rgba(6,27,58,0.12)_9%,transparent_22%)]" />
@@ -106,22 +107,22 @@ export function AviationHero() {
             <g className="hero-routes" filter="url(#hero-route-glow)">
             {/* Requested continent-to-continent operational connections. */}
             {/* North America → Europe */}
-            <path className="hero-route hero-route--slow" d="M878 258C958 184 1085 214 1163 246" />
+            <path className="hero-route" d="M878 258C958 184 1085 214 1163 246" />
             {/* North America → Africa */}
-            <path className="hero-route hero-route--fast" d="M878 258C982 330 1076 414 1181 382" />
+            <path className="hero-route" d="M878 258C982 330 1076 414 1181 382" />
             {/* Asia → South America */}
             <path className="hero-route" d="M1376 270C1310 154 1175 160 1080 270C1029 330 991 390 972 438" />
             {/* Europe → Australia */}
-            <path className="hero-route hero-route--slow" d="M1163 246C1257 294 1394 360 1492 490" />
+            <path className="hero-route" d="M1163 246C1257 294 1394 360 1492 490" />
             </g>
             <g filter="url(#hero-route-glow)">
             {/* One central node per visible continent. */}
             <circle className="hero-map-node" cx="878" cy="258" r="7" fill="url(#hero-node-fill)" />
-            <circle className="hero-map-node hero-map-node--late" cx="972" cy="438" r="7" fill="url(#hero-node-fill)" />
-            <circle className="hero-map-node hero-map-node--delayed" cx="1163" cy="246" r="7" fill="url(#hero-node-fill)" />
-            <circle className="hero-map-node hero-map-node--late" cx="1181" cy="382" r="7" fill="url(#hero-node-fill)" />
+            <circle className="hero-map-node" cx="972" cy="438" r="7" fill="url(#hero-node-fill)" />
+            <circle className="hero-map-node" cx="1163" cy="246" r="7" fill="url(#hero-node-fill)" />
+            <circle className="hero-map-node" cx="1181" cy="382" r="7" fill="url(#hero-node-fill)" />
             <circle className="hero-map-node" cx="1376" cy="270" r="7" fill="url(#hero-node-fill)" />
-            <circle className="hero-map-node hero-map-node--delayed" cx="1492" cy="490" r="7" fill="url(#hero-node-fill)" />
+            <circle className="hero-map-node" cx="1492" cy="490" r="7" fill="url(#hero-node-fill)" />
             </g>
           </g>
           </svg>
@@ -129,12 +130,11 @@ export function AviationHero() {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-[1600px] px-5 sm:px-8 lg:min-h-[564px] lg:px-14 xl:px-16">
-        <MotionReveal
-          variant="homeHero"
+        <div
           className="relative z-10 my-auto max-w-[610px] lg:max-w-[min(48%,610px)] lg:pb-7"
         >
           <div className="mb-7 hidden items-center gap-2 rounded-lg border border-sky-300/35 bg-sky-500/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-300 shadow-[0_0_24px_rgba(34,174,255,0.12)] xl:inline-flex xl:text-xs">
-            <Radio size={14} aria-hidden="true" /> Cloud-based flight operations platform
+            <Radio size={14} aria-hidden="true" /> Cloud-based flight operations products
           </div>
           <h1 className="max-w-[650px] text-[clamp(2.4rem,5.05vw,4.4rem)] font-bold leading-[1.05] tracking-[-0.045em] text-white">
             Fleet &amp; Crew Management Software
@@ -143,17 +143,17 @@ export function AviationHero() {
             </span>
           </h1>
           <p className="mt-7 max-w-[580px] text-lg leading-8 text-slate-100 sm:text-xl sm:leading-9">
-            JoyaFleet connects dispatch, crew coordination, scheduling, compliance, flight operations and reporting in one connected aviation platform.
+            JoyaFleet connects dispatch, crew coordination, scheduling, compliance, flight operations and reporting through connected aviation products.
           </p>
           <p className="mt-4 max-w-[550px] text-sm leading-6 text-sky-100/75 sm:text-base">
             Give your operations team greater visibility, smarter workflows and dependable control across the complete fleet lifecycle.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link to="/contact?intent=demo" className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#f21f2b] px-7 text-base font-bold text-white shadow-[0_12px_26px_rgba(222,20,32,0.32)] transition hover:-translate-y-0.5 hover:bg-[#d91622] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
+            <Link to="/contact?intent=demo" className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#f21f2b] px-7 text-base font-bold text-white shadow-[0_12px_26px_rgba(222,20,32,0.32)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5 hover:bg-[#d91622] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
               Request a Demo
             </Link>
             <Link to="/products" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-7 text-base font-bold text-[#10233f] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
-              Explore the Platform <ArrowRight size={18} aria-hidden="true" />
+              Explore Products <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
           <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-sky-100/20 pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-sky-100/75 sm:gap-x-4 sm:text-[11px]">
@@ -164,7 +164,7 @@ export function AviationHero() {
               </span>
             ))}
           </div>
-        </MotionReveal>
+        </div>
       </div>
     </section>
   );

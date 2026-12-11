@@ -7,7 +7,6 @@ export interface BlogPost {
   author: {
     name: string;
     role: string;
-    avatar: string;
   };
   date: string;
   readTime: string;
@@ -36,7 +35,6 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Captain Reza Alavi",
       role: "VP of Flight Operations & Aviation Tech",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
     },
     date: "August 2026",
     readTime: "9 min read",
@@ -109,7 +107,6 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Sina Rezaei",
       role: "Lead Aviation Systems Architect",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
     },
     date: "July 2026",
     readTime: "6 min read",
@@ -149,7 +146,6 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Eng. Maryam Hassani",
       role: "CAMO & Maintenance Systems Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
     },
     date: "June 2026",
     readTime: "7 min read",
@@ -188,7 +184,6 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Kaveh Shahrouzi",
       role: "Senior Flight Scheduling Director",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
     },
     date: "May 2026",
     readTime: "8 min read",

@@ -35,7 +35,7 @@ export default function NotFound() {
             to="/products"
             className="inline-flex items-center justify-center text-xs text-gray-500 hover:text-gray-900 font-semibold py-2 transition-colors focus-visible:outline-none focus-visible:underline"
           >
-            Explore the Platform Overview
+            Explore Products Overview
           </Link>
         </div>
       </div>

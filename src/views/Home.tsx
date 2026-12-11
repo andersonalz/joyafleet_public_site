@@ -17,7 +17,7 @@ export default function Home() {
           <div data-aos="fade-up" data-aos-duration="450" className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-4 block font-mono">CONNECTED FLIGHT OPERATIONS</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#10233F] mb-6 tracking-tight">
-              Connect every part of your flight operation in one platform.
+              Connect every part of your flight operation with JoyaFleet products.
             </h2>
             <p className="text-lg text-[#52667F] leading-relaxed">
               JoyaFleet connects planning, operations, dispatch, crew coordination and reporting workflows to help aviation teams manage each flight from preparation to completion.
@@ -30,7 +30,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="50"
-              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between"
+              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between"
             >
               <div>
                 <div className="w-12 h-12 bg-[#EEF7FF] rounded-xl flex items-center justify-center text-[#1267E5] mb-6 border border-[#DCE8F5]">
@@ -48,7 +48,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="100"
-              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between"
+              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between"
             >
               <div>
                 <div className="w-12 h-12 bg-[#EEF7FF] rounded-xl flex items-center justify-center text-[#1267E5] mb-6 border border-[#DCE8F5]">
@@ -66,7 +66,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="150"
-              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between"
+              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between"
             >
               <div>
                 <div className="w-12 h-12 bg-[#EEF7FF] rounded-xl flex items-center justify-center text-[#1267E5] mb-6 border border-[#DCE8F5]">
@@ -88,12 +88,12 @@ export default function Home() {
       <section id="platform-overview" className="py-20 sm:py-28 relative isolate overflow-hidden w-full">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div data-aos="fade-up" data-aos-duration="450" className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-4 block font-mono">THE JOYAFLEET PLATFORM</span>
+            <span className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-4 block font-mono">THE JOYAFLEET PRODUCTS</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#10233F] mb-6 tracking-tight">
-              One platform connecting essential flight operations workflows.
+              Products connecting essential flight operations workflows.
             </h2>
             <p className="text-lg text-[#52667F] leading-relaxed">
-              A modular platform for planning flights, coordinating crews, managing dispatch activities, maintaining fleet-planning visibility and turning daily operations into usable information.
+              Modular products for planning flights, coordinating crews, managing dispatch activities, maintaining fleet-planning visibility and turning daily operations into usable information.
             </p>
           </div>
 
@@ -104,12 +104,12 @@ export default function Home() {
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="40"
-              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] transition-all"
+              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
             >
-              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white transition-colors">
+              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white">
                 <Calendar size={18} aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5] transition-colors">Flight Scheduling</h3>
+              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5]">Flight Scheduling</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
                 Plan recurring and ad-hoc flights with aircraft context, multi-leg scheduling, draft and published schedules and operational planning visibility.
               </p>
@@ -121,12 +121,12 @@ export default function Home() {
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="80"
-              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] transition-all"
+              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
             >
-              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white transition-colors">
+              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white">
                 <FileText size={18} aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5] transition-colors">Operations & Dispatch</h3>
+              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5]">Operations & Dispatch</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
                 Coordinate operational trips, dispatch workflows, checklists, release activities and connected flight records.
               </p>
@@ -138,12 +138,12 @@ export default function Home() {
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="120"
-              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] transition-all"
+              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
             >
-              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white transition-colors">
+              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white">
                 <Users size={18} aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5] transition-colors">Crew Management & FTL</h3>
+              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5]">Crew Management & FTL</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
                 Manage crew assignments, qualifications, endorsements, duty visibility and FTL-related operational awareness.
               </p>
@@ -155,12 +155,12 @@ export default function Home() {
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="160"
-              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] transition-all"
+              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
             >
-              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white transition-colors">
+              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white">
                 <Settings size={18} aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5] transition-colors">Fleet & Maintenance Planning</h3>
+              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5]">Fleet & Maintenance Planning</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
                 Maintain aircraft operational visibility through fleet information, maintenance planning visibility and availability context.
               </p>
@@ -172,12 +172,12 @@ export default function Home() {
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="200"
-              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] transition-all"
+              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
             >
-              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white transition-colors">
+              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white">
                 <BarChart3 size={18} aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5] transition-colors">Reporting & Analytics</h3>
+              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5]">Reporting & Analytics</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
                 Create configurable operational reports using flight records, journey logs, delays, fuel information and exportable outputs.
               </p>
@@ -189,12 +189,12 @@ export default function Home() {
               data-aos="fade-up"
               data-aos-duration="400"
               data-aos-delay="240"
-              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] transition-all"
+              className="group bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left block outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
             >
-              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white transition-colors">
+              <div className="w-10 h-10 bg-[#EEF7FF] text-[#1267E5] rounded-xl flex items-center justify-center mb-6 border border-[#DCE8F5] group-hover:bg-[#1267E5] group-hover:text-white">
                 <Layers size={18} aria-hidden="true" />
               </div>
-              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5] transition-colors">Integrations</h3>
+              <h3 className="text-lg font-bold text-[#10233F] mb-3 group-hover:text-[#1267E5]">Integrations</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
                 Configurable add-ons for Skyputer and CAO IRI, configurable SMS and email channels, and separately assessed custom connections.
               </p>
@@ -216,7 +216,7 @@ export default function Home() {
                   Move operational work into connected digital workflows.
                 </h2>
                 <p className="text-[#D7E5F3] text-base sm:text-lg leading-relaxed mb-8">
-                  Reduce reliance on fragmented spreadsheets, repeated manual entry and disconnected paper records by bringing operational information, approvals and reports into one shared platform.
+                  Reduce reliance on fragmented spreadsheets, repeated manual entry and disconnected paper records by bringing operational information, approvals and reports into shared products.
                 </p>
                 <div className="bg-[#002D70]/60 border border-[#1267E5]/40 p-6 rounded-xl mb-4 backdrop-blur-md">
                   <span className="text-[10px] font-mono font-bold tracking-wider text-[#39BFF8] block mb-2 uppercase">DIGITAL TRANSFORMATION PATH</span>
@@ -276,21 +276,21 @@ export default function Home() {
             <div data-aos="fade-right" data-aos-duration="450" className="lg:col-span-5">
               <span className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-4 block font-mono">CONFIGURED AROUND YOUR AIRLINE</span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#10233F] mb-6 tracking-tight">
-                Adapt the platform to your operation—not your operation to the software.
+                Adapt the products to your operation—not your operation to the software.
               </h2>
               <p className="text-[#52667F] text-sm sm:text-base leading-relaxed mb-8">
                 JoyaFleet can be configured and extended around approved operational, reporting and integration requirements.
               </p>
               <Link
                 to="/contact?intent=customization" 
-                className="inline-flex items-center gap-2 bg-[#1267E5] text-white font-bold px-6 py-3.5 rounded-lg text-sm hover:bg-[#1F8BFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 shadow-xs"
+                className="inline-flex items-center gap-2 bg-[#1267E5] text-white font-bold px-6 py-3.5 rounded-lg text-sm hover:bg-[#1F8BFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 shadow-xs"
               >
                 Discuss Your Requirements <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="50" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs space-y-2">
+              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="50" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs space-y-2">
                 <span className="text-xs font-bold font-mono text-[#1267E5] uppercase">01</span>
                 <h3 className="text-lg font-bold text-[#10233F]">Configurable Workflows</h3>
                 <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
@@ -298,7 +298,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="100" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs space-y-2">
+              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="100" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs space-y-2">
                 <span className="text-xs font-bold font-mono text-[#1267E5] uppercase">02</span>
                 <h3 className="text-lg font-bold text-[#10233F]">Role-Based Experiences</h3>
                 <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
@@ -306,7 +306,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="150" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs space-y-2">
+              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="150" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs space-y-2">
                 <span className="text-xs font-bold font-mono text-[#1267E5] uppercase">03</span>
                 <h3 className="text-lg font-bold text-[#10233F]">Configurable Reporting</h3>
                 <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
@@ -314,7 +314,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="200" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs space-y-2">
+              <div data-aos="fade-left" data-aos-duration="400" data-aos-delay="200" className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs space-y-2">
                 <span className="text-xs font-bold font-mono text-[#1267E5] uppercase">04</span>
                 <h3 className="text-lg font-bold text-[#10233F]">Scoped Custom Integrations</h3>
                 <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
@@ -346,7 +346,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="40"
-              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between relative z-10"
+              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between relative z-10"
             >
               <div>
                 <span className="w-8 h-8 rounded-lg bg-[#002D70] text-[#39BFF8] flex items-center justify-center font-bold text-sm mb-4" aria-hidden="true">1</span>
@@ -362,7 +362,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="80"
-              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between relative z-10"
+              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between relative z-10"
             >
               <div>
                 <span className="w-8 h-8 rounded-lg bg-[#002D70] text-[#39BFF8] flex items-center justify-center font-bold text-sm mb-4" aria-hidden="true">2</span>
@@ -378,7 +378,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="120"
-              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between relative z-10"
+              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between relative z-10"
             >
               <div>
                 <span className="w-8 h-8 rounded-lg bg-[#002D70] text-[#39BFF8] flex items-center justify-center font-bold text-sm mb-4" aria-hidden="true">3</span>
@@ -394,7 +394,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="160"
-              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between relative z-10"
+              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between relative z-10"
             >
               <div>
                 <span className="w-8 h-8 rounded-lg bg-[#002D70] text-[#39BFF8] flex items-center justify-center font-bold text-sm mb-4" aria-hidden="true">4</span>
@@ -410,7 +410,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="200"
-              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between relative z-10"
+              className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs flex flex-col justify-between relative z-10"
             >
               <div>
                 <span className="w-8 h-8 rounded-lg bg-[#002D70] text-[#39BFF8] flex items-center justify-center font-bold text-sm mb-4" aria-hidden="true">5</span>
@@ -425,13 +425,13 @@ export default function Home() {
           <div data-aos="zoom-in" data-aos-duration="400" className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link 
               to="/contact?intent=demo" 
-              className="w-full sm:w-auto bg-[#EE1C25] text-white font-bold px-8 py-3.5 rounded-lg text-sm hover:bg-[#D4151D] transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-md shadow-[#EE1C25]/25"
+              className="w-full sm:w-auto bg-[#EE1C25] text-white font-bold px-8 py-3.5 rounded-lg text-sm hover:bg-[#D4151D] text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-md shadow-[#EE1C25]/25"
             >
               Request a Demo
             </Link>
             <Link 
               to="/contact?intent=trial" 
-              className="w-full sm:w-auto bg-white/90 border border-[#1267E5] text-[#1267E5] font-semibold px-8 py-3.5 rounded-lg text-sm hover:bg-[#EEF7FF] transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 shadow-xs backdrop-blur-xs"
+              className="w-full sm:w-auto bg-white/90 border border-[#1267E5] text-[#1267E5] font-semibold px-8 py-3.5 rounded-lg text-sm hover:bg-[#EEF7FF] text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 shadow-xs backdrop-blur-xs"
             >
               Request Trial Consideration
             </Link>
@@ -458,7 +458,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="50"
-              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs"
+              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs"
             >
               <h3 className="text-xl font-bold text-[#10233F] mb-3">Operational design</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
@@ -471,11 +471,11 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="100"
-              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs"
+              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs"
             >
               <h3 className="text-xl font-bold text-[#10233F] mb-3">Connected workflows</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
-                Keep planning, crew coordination, flight watch and reporting connected in one platform.
+                Keep planning, crew coordination, flight watch and reporting connected through JoyaFleet products.
               </p>
             </div>
 
@@ -484,7 +484,7 @@ export default function Home() {
               data-aos="fade-up" 
               data-aos-duration="400"
               data-aos-delay="150"
-              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs"
+              className="bg-white/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 shadow-xs"
             >
               <h3 className="text-xl font-bold text-[#10233F] mb-3">Product direction</h3>
               <p className="text-[#52667F] text-xs sm:text-sm leading-relaxed">
@@ -509,13 +509,13 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full mb-8">
               <Link
                 to="/contact?intent=demo" 
-                className="w-full sm:w-auto bg-[#EE1C25] text-white font-bold px-8 py-3.5 rounded-lg text-base hover:bg-[#D4151D] transition-colors shadow-lg shadow-[#EE1C25]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33]"
+                className="w-full sm:w-auto bg-[#EE1C25] text-white font-bold px-8 py-3.5 rounded-lg text-base hover:bg-[#D4151D] shadow-lg shadow-[#EE1C25]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33]"
               >
                 Request a Demo
               </Link>
             </div>
             <p className="text-xs font-mono text-[#AFC0D2] uppercase tracking-widest">
-              Cloud Platform • Flight Operations • Crew & Dispatch • Reporting
+              Cloud Products • Flight Operations • Crew & Dispatch • Reporting
             </p>
           </div>
         </div>

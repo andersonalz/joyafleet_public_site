@@ -1,18 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '../content/blog';
 import { RELEASE_UPDATES } from '../content/updates';
+import { PRODUCT_SLUGS } from '../lib/products';
 import { siteMetadataBase } from './metadata';
 
 const canonicalStaticPaths = [
   '/',
   '/about',
   '/products',
-  '/products/flight-scheduling',
-  '/products/operations-dispatch',
-  '/products/crew-management-ftl',
-  '/products/fleet-maintenance',
-  '/products/reporting-analytics',
-  '/products/integrations',
+  ...PRODUCT_SLUGS.map((slug) => `/products/${slug}`),
   '/solutions',
   '/security',
   '/blog',
@@ -29,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...canonicalStaticPaths.map((path) => ({
       url: toUrl(path),
-      changeFrequency: path === '/' ? 'monthly' : 'monthly' as const,
+      changeFrequency: 'monthly' as const,
       priority: path === '/' ? 1 : 0.8,
     })),
     ...BLOG_POSTS.map((post) => ({

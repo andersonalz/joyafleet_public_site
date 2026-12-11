@@ -23,7 +23,7 @@ export default function PlatformDetailPlaceholder() {
         </div>
         
         <h1 className="text-3xl font-bold text-gray-900 tracking-tight mb-4 animate-fade-in">
-          Platform Module Not Found
+          Products Module Not Found
         </h1>
         <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-8">
           The module slug <code className="px-1.5 py-0.5 bg-gray-100 rounded text-xs text-red-600 font-mono">/platform/{module}</code> is not a recognized or active module of the Joya Fleet workspace.
@@ -35,7 +35,7 @@ export default function PlatformDetailPlaceholder() {
             className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-full transition-colors text-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Platform Overview
+            Back to Products Overview
           </Link>
         </div>
       </div>
