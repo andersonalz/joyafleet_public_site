@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import type { ContentKind, ContentLocale, PublishedContent } from './site-contract';
 
 interface PublishedIndexEntry {
@@ -20,10 +21,11 @@ async function getPublished<T>(endpoint: string, search: Record<string, string>)
   return response.json() as Promise<T>;
 }
 
-export async function getPublication(path: string, locale: ContentLocale) {
+// Combine repeated reads in the same server render while keeping publication changes visible on the next request.
+export const getPublication = cache(async function getPublication(path: string, locale: ContentLocale) {
   const result = await getPublished<PublishedContent>('/public/content', { path, locale });
   return { content: result === withdrawn ? null : result, withdrawn: result === withdrawn };
-}
+});
 
 export async function getPublishedContent(path: string, locale: ContentLocale) {
   return (await getPublication(path, locale)).content;

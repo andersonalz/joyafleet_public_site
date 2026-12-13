@@ -4,6 +4,12 @@ import Link from './RouterLink';
 import { HOME_HERO, sectionText } from '../content/home';
 import type { ContentSection } from '../content/site-contract';
 
+const heroAsset = '/images/hero-aviation-operations-ultrawide';
+const webpSrcSet = [640, 828, 1280, 1536, 1916].map((width) => heroAsset + '-' + width + '.webp ' + width + 'w').join(', ');
+const mobileAvifSrcSet = [640, 828, 1280].map((width) => heroAsset + '-' + width + '.avif ' + width + 'w').join(', ');
+const mobileHero = '(width < 640px)';
+const desktopHero = '(width >= 640px)';
+
 const regionalLinks = [
   // One central continent node connects directly to every regional country node.
   // North America
@@ -67,17 +73,24 @@ export function AviationHero({ section, fallback = HOME_HERO, rtl = false, previ
       <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 top-16 sm:top-[76px] ${rtl ? '-scale-x-100' : ''}`}>
         {/* This fixed-ratio stage keeps the bitmap and SVG in the exact same coordinate system. */}
         <div className="absolute inset-x-0 top-0 aspect-[1916/821]">
-          <img {...visualField('hero', 'background')}
-            src={image.src}
-            srcSet={originalImage ? "/images/hero-aviation-operations-ultrawide-640.webp 640w, /images/hero-aviation-operations-ultrawide-828.webp 828w, /images/hero-aviation-operations-ultrawide-1280.webp 1280w, /images/hero-aviation-operations-ultrawide-1536.webp 1536w, /images/hero-aviation-operations-ultrawide-1916.webp 1916w" : undefined}
-            sizes="100vw"
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            loading={preview ? 'lazy' : 'eager'}
-            fetchPriority={preview ? undefined : 'high'}
-            className="absolute inset-0 size-full object-contain"
-          />
+          {!preview && originalImage && <>
+            <link rel="preload" as="image" type="image/avif" media={mobileHero} imageSrcSet={mobileAvifSrcSet} imageSizes="100vw" fetchPriority="high" />
+            <link rel="preload" as="image" type="image/webp" media={desktopHero} imageSrcSet={webpSrcSet} imageSizes="100vw" fetchPriority="high" />
+          </>}
+          <picture>
+            {originalImage && <source type="image/avif" media={mobileHero} srcSet={mobileAvifSrcSet} sizes="100vw" />}
+            <img {...visualField('hero', 'background')}
+              src={image.src}
+              srcSet={originalImage ? webpSrcSet : undefined}
+              sizes="100vw"
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              loading={preview ? 'lazy' : 'eager'}
+              fetchPriority={preview ? undefined : 'high'}
+              className="absolute inset-0 size-full object-contain"
+            />
+          </picture>
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,20,48,0.98)_0%,rgba(3,20,48,0.9)_34%,rgba(3,20,48,0.35)_58%,transparent_78%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,27,58,0.32)_0%,rgba(6,27,58,0.12)_9%,transparent_22%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#061b3a_0%,rgba(6,27,58,0.9)_12%,rgba(6,27,58,0.42)_29%,transparent_50%)]" />
