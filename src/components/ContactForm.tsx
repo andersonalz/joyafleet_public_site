@@ -10,7 +10,7 @@ import { CheckCircle2, Send, ShieldCheck } from 'lucide-react';
 export type ContactIntent = 'demo' | 'trial' | 'customization' | 'general';
 export type ContactModule = 'flight-scheduling' | 'operations-dispatch' | 'crew-management-ftl' | 'fleet-maintenance' | 'reporting-analytics' | 'integrations';
 
-const inputClassName = 'w-full bg-white/90 border border-[#1267E5]/20 focus:border-[#1267E5] focus:ring-2 focus:ring-[#1267E5]/20 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none transition-all placeholder:text-gray-600';
+const inputClassName = 'w-full bg-white/90 border border-[#1267E5]/20 focus:border-[#1267E5] focus:ring-2 focus:ring-[#0B549F] rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none transition-all placeholder:text-gray-600';
 const selectClassName = `${inputClassName} cursor-pointer`;
 
 function Field({ htmlFor, label, required = false, children }: { htmlFor: string; label: string; required?: boolean; children: ReactNode }) {

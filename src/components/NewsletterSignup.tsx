@@ -53,14 +53,14 @@ export function NewsletterSignup({ section, digest = false }: { section?: Conten
           <div className="relative w-full sm:w-80">
             <Mail size={17} aria-hidden="true" className="absolute start-4 top-1/2 -translate-y-1/2 text-blue-200/70" />
             <input {...binding('emailPlaceholder')} id={id} name="email" type="email" required maxLength={254} autoComplete="email" placeholder={copy('emailPlaceholder')}
-              className="w-full rounded-xl border border-[#1267E5]/30 bg-[#071B33]/80 px-5 py-3.5 ps-11 text-sm text-white placeholder-blue-200/50 focus:ring-2 focus:ring-[#39BFF8] focus:outline-none" />
+              className="w-full rounded-xl border border-[#1267E5]/30 bg-[#071B33]/80 px-5 py-3.5 ps-11 text-sm text-white placeholder-blue-200 focus:ring-2 focus:ring-[#39BFF8] focus:outline-none" />
           </div>
           <button {...binding('subscribeAction')} type="submit" disabled={state === 'success'} className="rounded-xl bg-[#C71326] px-8 py-3.5 text-sm font-bold text-white hover:bg-[#A40F20] focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60">
             {state === 'pending' ? (fa ? 'در حال ثبت…' : 'Submitting…') : copy('subscribeAction')}
           </button>
         </div>
         <label className="mt-3 flex max-w-md items-start gap-2 text-xs leading-relaxed text-blue-100">
-          <input name="consent" type="checkbox" required className="mt-1" />
+          <input name="consent" type="checkbox" required className="mt-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" />
           {fa ? 'مایلم خبرنامهٔ جویا فلیت را از طریق ایمیل دریافت کنم.' : 'I agree to receive the JoyaFleet newsletter by email.'}
         </label>
         {!digest && <p {...binding('privacyText')} className="mt-2 max-w-md text-[11px] leading-relaxed text-blue-100/70">{copy('privacyText')}</p>}

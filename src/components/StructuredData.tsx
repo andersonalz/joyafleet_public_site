@@ -12,7 +12,7 @@ export function StructuredData({ value }: { value: JsonLd }) {
 }
 
 export function PageStructuredData({ document, path, locale, company, author }: {
-  document: Pick<ContentDocument, 'title' | 'description'>;
+  document: Pick<ContentDocument, 'title' | 'description'> & Partial<Pick<ContentDocument, 'sections'>>;
   path: string;
   locale: ContentLocale;
   company?: CompanyProfile;
@@ -23,6 +23,7 @@ export function PageStructuredData({ document, path, locale, company, author }: 
   const actual = url(path);
   const publisher = {
     '@type': 'Organization',
+    '@id': new URL('/#organization', siteMetadataBase).toString(),
     name: company?.legalName || 'JoyaFleet',
     url: siteMetadataBase.toString(),
     logo: new URL('/logo/logo-312.webp', siteMetadataBase).toString(),
@@ -43,8 +44,15 @@ export function PageStructuredData({ document, path, locale, company, author }: 
     });
   }
   if (author) {
+    const visible = document.sections?.filter(section => section.visible) ?? [];
+    const date = visible.find(section => section.id === 'article-details')?.fields.date;
+    const parsedDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(date) : undefined;
+    const datePublished = parsedDate && Number.isFinite(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === date ? date : undefined;
+    const image = visible.filter(section => section.id !== 'article-details').flatMap(section => Object.values(section.images))
+      .find(asset => URL.canParse(asset.src, siteMetadataBase) && /^(?:\/(?!\/)|https:\/\/)/i.test(asset.src));
     graph.push({
-      '@type': 'BlogPosting', url: actual, mainEntityOfPage: actual, headline: document.title,
+      '@type': 'BlogPosting', url: actual, mainEntityOfPage: { '@type': 'WebPage', '@id': actual }, headline: document.title,
+      datePublished, image: image ? new URL(image.src, siteMetadataBase).toString() : undefined,
       description: document.description, inLanguage: locale, publisher,
       author: { '@type': author.verified ? 'Person' : 'Organization', name: author.name, url: author.profileUrl },
     });
