@@ -361,3 +361,16 @@ section[id="cta"] h2,
 [class*="aviation-cta-bg"] h2 {
   color: #ffffff !important;
 }
+
+@media (width < 640px) {
+  /* Keep the first published section and Hero in the initial mobile layout. */
+  .persian-public-home > div > section:not(:first-child, #hero) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 48rem;
+  }
+
+  body:has(.persian-public-home) nav[aria-label="منوی اصلی"] {
+    backdrop-filter: none;
+    background-color: #061b3a;
+  }
+}

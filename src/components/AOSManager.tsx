@@ -11,8 +11,17 @@ export function AOSManager() {
       return;
     }
 
+    const measured = new WeakSet<Element>();
     const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
+      for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+        if (!measured.has(target)) {
+          measured.add(target);
+          // The first observation supplies layout without a synchronous geometry read.
+          if (boundingClientRect.top < (rootBounds?.bottom ?? window.innerHeight)) {
+            observer.unobserve(target);
+            continue;
+          }
+        }
         if (!isIntersecting || !(target instanceof HTMLElement)) continue;
 
         const duration = Number(target.dataset.aosDuration);
@@ -30,8 +39,7 @@ export function AOSManager() {
     });
 
     for (const element of document.querySelectorAll('[data-aos]:not([data-revealed])')) {
-      // Keep initially visible content stable while the page hydrates.
-      if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+      observer.observe(element);
     }
 
     return () => observer.disconnect();
