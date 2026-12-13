@@ -2,6 +2,7 @@ import { visualField } from '../content/visual-binding';
 import { ArrowRight, Radio } from 'lucide-react';
 import Link from './RouterLink';
 import { HOME_HERO, sectionText } from '../content/home';
+import { mobileHeroImage } from '../content/mobile-hero-image';
 import type { ContentSection } from '../content/site-contract';
 
 const heroAsset = '/images/hero-aviation-operations-ultrawide';
@@ -68,17 +69,18 @@ export function AviationHero({ section, fallback = HOME_HERO, rtl = false, previ
   const text = (field: string) => sectionText(section, field, fallback);
   const image = section?.images.background ?? fallback.images.background;
   const originalImage = image.src === HOME_HERO.images.background.src;
+  const embedMobileImage = rtl && !preview && originalImage;
   return (
     <section id="hero" className="relative isolate overflow-hidden bg-[#061b3a] pb-14 pt-28 text-white sm:pb-16 sm:pt-32 lg:min-h-[780px] lg:pb-20 lg:pt-36">
       <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 top-16 sm:top-[76px] ${rtl ? '-scale-x-100' : ''}`}>
         {/* This fixed-ratio stage keeps the bitmap and SVG in the exact same coordinate system. */}
         <div className="absolute inset-x-0 top-0 aspect-[1916/821]">
           {!preview && originalImage && <>
-            <link rel="preload" as="image" type="image/avif" media={mobileHero} imageSrcSet={mobileAvifSrcSet} imageSizes="100vw" fetchPriority="high" />
+            {!embedMobileImage && <link rel="preload" as="image" type="image/avif" media={mobileHero} imageSrcSet={mobileAvifSrcSet} imageSizes="100vw" fetchPriority="high" />}
             <link rel="preload" as="image" type="image/webp" media={desktopHero} imageSrcSet={webpSrcSet} imageSizes="100vw" fetchPriority="high" />
           </>}
           <picture>
-            {originalImage && <source type="image/avif" media={mobileHero} srcSet={mobileAvifSrcSet} sizes="100vw" />}
+            {originalImage && <source type="image/avif" media={mobileHero} srcSet={embedMobileImage ? mobileHeroImage : mobileAvifSrcSet} sizes={embedMobileImage ? undefined : "100vw"} />}
             <img {...visualField('hero', 'background')}
               src={image.src}
               srcSet={originalImage ? webpSrcSet : undefined}
