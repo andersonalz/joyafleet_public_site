@@ -1,3 +1,5 @@
+import type { ImageContent } from './site-contract';
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -20,6 +22,7 @@ export interface BlogPost {
       body: string[];
       quote?: string;
       bulletPoints?: string[];
+      images?: ImageContent[];
     }[];
     takeaways: string[];
   };

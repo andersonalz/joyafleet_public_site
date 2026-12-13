@@ -1,9 +1,12 @@
 "use client";
 
+import { visualField, visualMember, visualFields } from '../content/visual-binding';
+import { Fragment, type ReactNode } from 'react';
+import { APPS_CONTENT, pageText } from '../content/apps';
+import type { ContentDocument } from '../content/site-contract';
 import React, { useState } from 'react';
 import Link from '../components/RouterLink';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
-import { useSEO } from '../hooks/useSEO';
 import { HeroBackground } from '../components/HeroBackground';
 import {
   Calendar,
@@ -67,15 +70,9 @@ interface FlightItem {
   accentColor: string;
 }
 
-export default function OurApps() {
-  useSEO({
-    title: "Joya Fleet Mobile Apps | 1-Month Interactive Master Schedule",
-    description: "Explore the Joya Fleet Mobile Application for airline flight crew, pilots, and operations teams. Manage 30-day master schedules, personal rosters, duties, flight manuals, duty requests, and instant messaging.",
-    canonicalPath: "/our-apps",
-    ogTitle: "Joya Fleet Mobile Application — 1-Month Fleet Schedule & Crew Portal",
-    ogDescription: "Dedicated mobile products for airline operations: Interactive 30-Day Master Schedule, Personal Rosters, Duties, Manuals, Requests, and Real-Time Notifications."
-  });
-
+export default function OurApps({ document = APPS_CONTENT }: { document?: ContentDocument }) {
+  const saved = new Map(document.sections.map((section) => [section.id, section]));
+  const text = (id: string, key: string) => pageText(saved.get(id), id, key);
   const [activeFeatureId, setActiveFeatureId] = useState<string>('schedule');
   const [phoneScreen, setPhoneScreen] = useState<'home' | 'schedule'>('schedule');
   const [selectedDay, setSelectedDay] = useState<string>('19');
@@ -151,145 +148,145 @@ export default function OurApps() {
   const appFeatures: AppFeature[] = [
     {
       id: 'schedule',
-      name: 'Schedule (1-Month Fleet View)',
-      badge: '30-DAY MASTER SCHEDULE',
+      name: text('mobile-features', 'appfeatures.1.name'),
+      badge: text('mobile-features', 'appfeatures.1.badge'),
       color: '#86BF02',
       borderAccent: 'border-l-[#86BF02]',
       iconBg: 'bg-lime-50 text-[#86BF02]',
       iconColor: 'text-[#86BF02]',
       icon: CalendarDays,
-      shortDesc: 'Complete 30-day month view of all airline flights',
-      fullDesc: 'High-visibility interactive monthly calendar giving flight crew and operations controllers full transparency over every scheduled commercial, charter, and ferry flight across the entire airline fleet for any selected month.',
+      shortDesc: text('mobile-features', 'appfeatures.1.shortDesc'),
+      fullDesc: text('mobile-features', 'appfeatures.1.fullDesc'),
       capabilities: [
-        'Interactive 30-day / 1-month matrix calendar grid with visual flight volume status',
-        'Single-tap date selection: instantaneously updates the bottom sheet list of all daily flights',
-        'Standard UTC Zulu departure and arrival times (e.g. 21:00 UTC IST ✈ IKA 23:55 UTC) for accurate international operations',
-        'Complete operating crew assignment strings per leg (e.g. AHAD-ASAM-ALJA-CKAV-MOBA-ANIL-MSAF)',
-        'Aircraft tail number tracking (EP-SIM, EP-SIJ) with real-time operational status indicators',
-        'Quick navigation to Today, previous month, and next month with one tap'
+        text('mobile-features', 'appfeatures.1.capabilities.1'),
+        text('mobile-features', 'appfeatures.1.capabilities.2'),
+        text('mobile-features', 'appfeatures.1.capabilities.3'),
+        text('mobile-features', 'appfeatures.1.capabilities.4'),
+        text('mobile-features', 'appfeatures.1.capabilities.5'),
+        text('mobile-features', 'appfeatures.1.capabilities.6')
       ],
-      operationalValue: 'Gives pilots, cabin crew, and dispatchers complete 360° visibility over fleet schedules, helping teams anticipate connections and pairings weeks in advance.'
-    },
+      operationalValue: text('mobile-features', 'appfeatures.1.operationalValue')
+    , ...visualFields({ "name": ['mobile-features', 'appfeatures.1.name'], "badge": ['mobile-features', 'appfeatures.1.badge'], "shortDesc": ['mobile-features', 'appfeatures.1.shortDesc'], "fullDesc": ['mobile-features', 'appfeatures.1.fullDesc'], "operationalValue": ['mobile-features', 'appfeatures.1.operationalValue'] , "capabilities.0": ['mobile-features', 'appfeatures.1.capabilities.1'], "capabilities.1": ['mobile-features', 'appfeatures.1.capabilities.2'], "capabilities.2": ['mobile-features', 'appfeatures.1.capabilities.3'], "capabilities.3": ['mobile-features', 'appfeatures.1.capabilities.4'], "capabilities.4": ['mobile-features', 'appfeatures.1.capabilities.5'], "capabilities.5": ['mobile-features', 'appfeatures.1.capabilities.6'] }), },
     {
       id: 'my-schedule',
-      name: 'My Schedule',
-      badge: 'PERSONAL ROSTER & PAIRINGS',
+      name: text('mobile-features', 'appfeatures.2.name'),
+      badge: text('mobile-features', 'appfeatures.2.badge'),
       color: '#1267E5',
       borderAccent: 'border-l-[#1267E5]',
       iconBg: 'bg-blue-50 text-[#1267E5]',
       iconColor: 'text-[#1267E5]',
       icon: Calendar,
-      shortDesc: 'Personal flight schedule and assignments',
-      fullDesc: 'Comprehensive personal flight calendar giving pilots and cabin crew real-time visibility into upcoming flight pairings, report times, check-in deadlines, rest intervals, and FTL margins.',
+      shortDesc: text('mobile-features', 'appfeatures.2.shortDesc'),
+      fullDesc: text('mobile-features', 'appfeatures.2.fullDesc'),
       capabilities: [
-        'Interactive personal flight schedule with daily, weekly, and monthly roster views',
-        'Automatic pairing breakdown with flight sectors, departure/arrival UTC and local times',
-        'Crew composition lookup: see captains, first officers, and purser assignments per leg',
-        'Built-in Flight Time Limitations (FTL) rest period and duty ceiling tracker',
-        'One-touch calendar export to Apple Calendar, Google Calendar, and Outlook'
+        text('mobile-features', 'appfeatures.2.capabilities.1'),
+        text('mobile-features', 'appfeatures.2.capabilities.2'),
+        text('mobile-features', 'appfeatures.2.capabilities.3'),
+        text('mobile-features', 'appfeatures.2.capabilities.4'),
+        text('mobile-features', 'appfeatures.2.capabilities.5')
       ],
-      operationalValue: 'Prevents roster confusion and reduces dispatch call volume by giving crew continuous access to their latest verified flight duties.'
-    },
+      operationalValue: text('mobile-features', 'appfeatures.2.operationalValue')
+    , ...visualFields({ "name": ['mobile-features', 'appfeatures.2.name'], "badge": ['mobile-features', 'appfeatures.2.badge'], "shortDesc": ['mobile-features', 'appfeatures.2.shortDesc'], "fullDesc": ['mobile-features', 'appfeatures.2.fullDesc'], "operationalValue": ['mobile-features', 'appfeatures.2.operationalValue'] , "capabilities.0": ['mobile-features', 'appfeatures.2.capabilities.1'], "capabilities.1": ['mobile-features', 'appfeatures.2.capabilities.2'], "capabilities.2": ['mobile-features', 'appfeatures.2.capabilities.3'], "capabilities.3": ['mobile-features', 'appfeatures.2.capabilities.4'], "capabilities.4": ['mobile-features', 'appfeatures.2.capabilities.5'] }), },
     {
       id: 'duties',
-      name: 'Duties',
-      badge: 'DUTY & STANDBY MANAGEMENT',
+      name: text('mobile-features', 'appfeatures.3.name'),
+      badge: text('mobile-features', 'appfeatures.3.badge'),
       color: '#F97316',
       borderAccent: 'border-l-[#F97316]',
       iconBg: 'bg-orange-50 text-[#F97316]',
       iconColor: 'text-[#F97316]',
       icon: ClipboardList,
-      shortDesc: 'View and manage duty requests & assignments',
-      fullDesc: 'Dedicated module for tracking non-flying and ground duties including airport reserve standbys, home standbys, simulator recurrent sessions, recurrent ground training, and medical checks.',
+      shortDesc: text('mobile-features', 'appfeatures.3.shortDesc'),
+      fullDesc: text('mobile-features', 'appfeatures.3.fullDesc'),
       capabilities: [
-        'Airport Standby (SBY) & Home Standby duty countdowns with activation alerts',
-        'Simulator training scheduling and check-ride appointment confirmations',
-        'Ground school, annual recurrent training, and CRM class tracking',
-        'Duty acknowledgment workflow with digital time-stamped confirmations',
-        'Real-time duty hours accumulation counter against monthly CAO IRI regulatory limits'
+        text('mobile-features', 'appfeatures.3.capabilities.1'),
+        text('mobile-features', 'appfeatures.3.capabilities.2'),
+        text('mobile-features', 'appfeatures.3.capabilities.3'),
+        text('mobile-features', 'appfeatures.3.capabilities.4'),
+        text('mobile-features', 'appfeatures.3.capabilities.5')
       ],
-      operationalValue: 'Guarantees compliance with civil aviation duty limits while automating standby activation records.'
-    },
+      operationalValue: text('mobile-features', 'appfeatures.3.operationalValue')
+    , ...visualFields({ "name": ['mobile-features', 'appfeatures.3.name'], "badge": ['mobile-features', 'appfeatures.3.badge'], "shortDesc": ['mobile-features', 'appfeatures.3.shortDesc'], "fullDesc": ['mobile-features', 'appfeatures.3.fullDesc'], "operationalValue": ['mobile-features', 'appfeatures.3.operationalValue'] , "capabilities.0": ['mobile-features', 'appfeatures.3.capabilities.1'], "capabilities.1": ['mobile-features', 'appfeatures.3.capabilities.2'], "capabilities.2": ['mobile-features', 'appfeatures.3.capabilities.3'], "capabilities.3": ['mobile-features', 'appfeatures.3.capabilities.4'], "capabilities.4": ['mobile-features', 'appfeatures.3.capabilities.5'] }), },
     {
       id: 'requests',
-      name: 'Requests & Endorsements',
-      badge: 'CREW WORKFLOW & QUALIFICATIONS',
+      name: text('mobile-features', 'appfeatures.4.name'),
+      badge: text('mobile-features', 'appfeatures.4.badge'),
       color: '#10B981',
       borderAccent: 'border-l-[#10B981]',
       iconBg: 'bg-emerald-50 text-[#10B981]',
       iconColor: 'text-[#10B981]',
       icon: Layers,
-      shortDesc: 'Flight swaps, leave requests & certifications',
-      fullDesc: 'Streamlined self-service portal for submitting duty swaps, annual leave bids, preferred off-days, and viewing license ratings, type endorsements, and medical renewals.',
+      shortDesc: text('mobile-features', 'appfeatures.4.shortDesc'),
+      fullDesc: text('mobile-features', 'appfeatures.4.fullDesc'),
       capabilities: [
-        'Peer-to-peer flight and duty swap marketplace with automatic FTL pre-validation',
-        'Annual leave and requested days-off submission with status tracking (Pending/Approved)',
-        'Digital endorsement locker: Type ratings, Instrument Rating, Dangerous Goods, SEP',
-        'Expiration warning alerts (60-day, 30-day, 7-day) for Medical Class 1 and ICAO ELP',
-        'Direct document upload for license renewals and training completion certificates'
+        text('mobile-features', 'appfeatures.4.capabilities.1'),
+        text('mobile-features', 'appfeatures.4.capabilities.2'),
+        text('mobile-features', 'appfeatures.4.capabilities.3'),
+        text('mobile-features', 'appfeatures.4.capabilities.4'),
+        text('mobile-features', 'appfeatures.4.capabilities.5')
       ],
-      operationalValue: 'Replaces paper leave forms and chaotic email chains with an automated, rule-checked workflow.'
-    },
+      operationalValue: text('mobile-features', 'appfeatures.4.operationalValue')
+    , ...visualFields({ "name": ['mobile-features', 'appfeatures.4.name'], "badge": ['mobile-features', 'appfeatures.4.badge'], "shortDesc": ['mobile-features', 'appfeatures.4.shortDesc'], "fullDesc": ['mobile-features', 'appfeatures.4.fullDesc'], "operationalValue": ['mobile-features', 'appfeatures.4.operationalValue'] , "capabilities.0": ['mobile-features', 'appfeatures.4.capabilities.1'], "capabilities.1": ['mobile-features', 'appfeatures.4.capabilities.2'], "capabilities.2": ['mobile-features', 'appfeatures.4.capabilities.3'], "capabilities.3": ['mobile-features', 'appfeatures.4.capabilities.4'], "capabilities.4": ['mobile-features', 'appfeatures.4.capabilities.5'] }), },
     {
       id: 'manuals',
-      name: 'Manuals & Documents',
-      badge: 'OFFLINE EFB REPOSITORY',
+      name: text('mobile-features', 'appfeatures.5.name'),
+      badge: text('mobile-features', 'appfeatures.5.badge'),
       color: '#4F46E5',
       borderAccent: 'border-l-[#4F46E5]',
       iconBg: 'bg-indigo-50 text-[#4F46E5]',
       iconColor: 'text-[#4F46E5]',
       icon: FileText,
-      shortDesc: 'Aircraft and safety documentation',
-      fullDesc: 'Electronic Flight Bag (EFB) certified document repository providing fast, offline-accessible flight manuals, standard operating procedures, minimum equipment lists, and emergency checklists.',
+      shortDesc: text('mobile-features', 'appfeatures.5.shortDesc'),
+      fullDesc: text('mobile-features', 'appfeatures.5.fullDesc'),
       capabilities: [
-        'Encrypted offline library for OM-A, OM-B, OM-C, OM-D, FCOM, MEL, and QRH',
-        'Instant full-text search with hyperlinked indices across hundreds of manual pages',
-        'Revision management: highlighted changes and mandatory read-and-sign receipts',
-        'Aircraft-specific Quick Reference Handbooks (QRH) formatted for instant cockpit access',
-        'Automatic background synchronization over Wi-Fi when new revisions are published by OCC'
+        text('mobile-features', 'appfeatures.5.capabilities.1'),
+        text('mobile-features', 'appfeatures.5.capabilities.2'),
+        text('mobile-features', 'appfeatures.5.capabilities.3'),
+        text('mobile-features', 'appfeatures.5.capabilities.4'),
+        text('mobile-features', 'appfeatures.5.capabilities.5')
       ],
-      operationalValue: 'Ensures cockpit and cabin crew are always operating with current, regulator-approved flight documentation even when airborne without cellular service.'
-    },
+      operationalValue: text('mobile-features', 'appfeatures.5.operationalValue')
+    , ...visualFields({ "name": ['mobile-features', 'appfeatures.5.name'], "badge": ['mobile-features', 'appfeatures.5.badge'], "shortDesc": ['mobile-features', 'appfeatures.5.shortDesc'], "fullDesc": ['mobile-features', 'appfeatures.5.fullDesc'], "operationalValue": ['mobile-features', 'appfeatures.5.operationalValue'] , "capabilities.0": ['mobile-features', 'appfeatures.5.capabilities.1'], "capabilities.1": ['mobile-features', 'appfeatures.5.capabilities.2'], "capabilities.2": ['mobile-features', 'appfeatures.5.capabilities.3'], "capabilities.3": ['mobile-features', 'appfeatures.5.capabilities.4'], "capabilities.4": ['mobile-features', 'appfeatures.5.capabilities.5'] }), },
     {
       id: 'messaging',
-      name: 'Messaging & Crew Comms',
-      badge: 'DIRECT OPERATIONAL CHAT',
+      name: text('mobile-features', 'appfeatures.6.name'),
+      badge: text('mobile-features', 'appfeatures.6.badge'),
       color: '#EC4899',
       borderAccent: 'border-l-[#EC4899]',
       iconBg: 'bg-pink-50 text-[#EC4899]',
       iconColor: 'text-[#EC4899]',
       icon: MessageSquare,
-      shortDesc: 'Crew communications and flight updates',
-      fullDesc: 'Secure, aviation-dedicated instant messaging network connecting operating flight crews directly with OCC controllers, dispatchers, maintenance engineers, and crew schedulers.',
+      shortDesc: text('mobile-features', 'appfeatures.6.shortDesc'),
+      fullDesc: text('mobile-features', 'appfeatures.6.fullDesc'),
       capabilities: [
-        'Auto-generated flight trip chat groups created dynamically for every operating sector',
-        'Direct 1-on-1 private messaging with Crew Planning, Dispatch, and Chief Pilot office',
-        'Broadcast channels for airline-wide operational bulletins and safety notices',
-        'Attachment sharing for loadsheets, weather METAR/TAF graphics, and technical logs',
-        'End-to-end encrypted protocol with read receipts and audit logging'
+        text('mobile-features', 'appfeatures.6.capabilities.1'),
+        text('mobile-features', 'appfeatures.6.capabilities.2'),
+        text('mobile-features', 'appfeatures.6.capabilities.3'),
+        text('mobile-features', 'appfeatures.6.capabilities.4'),
+        text('mobile-features', 'appfeatures.6.capabilities.5')
       ],
-      operationalValue: 'Eliminates reliance on unsecured third-party consumer messaging apps and creates an accountable operational communication trail.'
-    },
+      operationalValue: text('mobile-features', 'appfeatures.6.operationalValue')
+    , ...visualFields({ "name": ['mobile-features', 'appfeatures.6.name'], "badge": ['mobile-features', 'appfeatures.6.badge'], "shortDesc": ['mobile-features', 'appfeatures.6.shortDesc'], "fullDesc": ['mobile-features', 'appfeatures.6.fullDesc'], "operationalValue": ['mobile-features', 'appfeatures.6.operationalValue'] , "capabilities.0": ['mobile-features', 'appfeatures.6.capabilities.1'], "capabilities.1": ['mobile-features', 'appfeatures.6.capabilities.2'], "capabilities.2": ['mobile-features', 'appfeatures.6.capabilities.3'], "capabilities.3": ['mobile-features', 'appfeatures.6.capabilities.4'], "capabilities.4": ['mobile-features', 'appfeatures.6.capabilities.5'] }), },
     {
       id: 'notifications',
-      name: 'Notifications & Alerts',
-      badge: 'REAL-TIME OCC BROADCASTS',
+      name: text('mobile-features', 'appfeatures.7.name'),
+      badge: text('mobile-features', 'appfeatures.7.badge'),
       color: '#002D70',
       borderAccent: 'border-l-[#002D70]',
       iconBg: 'bg-[#002D70]/10 text-[#002D70]',
       iconColor: 'text-[#002D70]',
       icon: Bell,
-      shortDesc: 'Instant schedule changes, gate alerts & dispatch updates',
-      fullDesc: 'High-priority push notification engine delivering time-critical operational alerts to crew mobile devices, with guaranteed delivery receipts and mandatory acknowledgment workflows.',
+      shortDesc: text('mobile-features', 'appfeatures.7.shortDesc'),
+      fullDesc: text('mobile-features', 'appfeatures.7.fullDesc'),
       capabilities: [
-        'Urgent roster change notifications with visual side-by-side diff comparisons',
-        'Departure delay, slot adjustment (CTOT), and gate change push broadcasts',
-        'Weather alerts (SIGMET/AIRMET) affecting destination and alternate aerodromes',
-        'Mandatory acknowledgment button requiring crew confirmation for major revisions',
-        'Customizable alert channels with Do-Not-Disturb exemptions for critical flight calls'
+        text('mobile-features', 'appfeatures.7.capabilities.1'),
+        text('mobile-features', 'appfeatures.7.capabilities.2'),
+        text('mobile-features', 'appfeatures.7.capabilities.3'),
+        text('mobile-features', 'appfeatures.7.capabilities.4'),
+        text('mobile-features', 'appfeatures.7.capabilities.5')
       ],
-      operationalValue: 'Guarantees that schedule revisions and flight-critical updates reach crew members immediately, wherever they are.'
-    }
+      operationalValue: text('mobile-features', 'appfeatures.7.operationalValue')
+    , ...visualFields({ "name": ['mobile-features', 'appfeatures.7.name'], "badge": ['mobile-features', 'appfeatures.7.badge'], "shortDesc": ['mobile-features', 'appfeatures.7.shortDesc'], "fullDesc": ['mobile-features', 'appfeatures.7.fullDesc'], "operationalValue": ['mobile-features', 'appfeatures.7.operationalValue'] , "capabilities.0": ['mobile-features', 'appfeatures.7.capabilities.1'], "capabilities.1": ['mobile-features', 'appfeatures.7.capabilities.2'], "capabilities.2": ['mobile-features', 'appfeatures.7.capabilities.3'], "capabilities.3": ['mobile-features', 'appfeatures.7.capabilities.4'], "capabilities.4": ['mobile-features', 'appfeatures.7.capabilities.5'] }), }
   ];
 
   // Calendar cells matching 2026 August screenshot exactly
@@ -456,12 +453,10 @@ export default function OurApps() {
     ? rawFlights 
     : rawFlights.filter(f => f.aircraft === filterAircraft);
 
-  return (
-    <MotionConfig reducedMotion="user">
-      <div id="our-apps-page" className="our-apps-page w-full min-h-screen font-sans text-gray-900 pointer-events-auto">
+  const blocks: Record<string, ReactNode> = {
         
-        {/* 1. HERO SECTION */}
-        <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
+    'hero': (
+      <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
           <HeroBackground />
           
           {/* BREADCRUMB */}
@@ -474,9 +469,9 @@ export default function OurApps() {
             className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
           >
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Home</Link>
+              <Link {...visualField('hero', 'link')} to="/" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">{text('hero', 'link')}</Link>
               <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
-              <span className="text-[#38BDF8] font-bold" aria-current="page">Mobile Applications</span>
+              <span {...visualField('hero', 'label')} className="text-[#38BDF8] font-bold" aria-current="page">{text('hero', 'label')}</span>
             </nav>
           </motion.div>
 
@@ -490,7 +485,7 @@ export default function OurApps() {
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 data-aos="fade-right"
                 data-aos-duration="800"
-                className="lg:col-span-6 w-full lg:w-[609px] max-w-full flex flex-col items-start text-left bg-white/95 backdrop-blur-2xl rounded-3xl p-8 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 transition-all duration-300 text-gray-900"
+                className="lg:col-span-6 w-full lg:w-[609px] max-w-full flex flex-col items-start text-start bg-white/95 backdrop-blur-2xl rounded-3xl p-8 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 transition-all duration-300 text-gray-900"
               >
                 
                 {/* Contextual Badge */}
@@ -515,29 +510,29 @@ export default function OurApps() {
                     transition={{ duration: 0.35, ease: "easeOut" }}
                     className="w-full flex flex-col items-start"
                   >
-                    <h1 className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-none mb-3">
-                      1-Month Fleet Schedule.
+                    <h1 {...visualField('hero', 'heading')} className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-none mb-3">
+                      {text('hero', 'heading')}
                     </h1>
-                    <h2 className="text-2xl sm:text-4xl font-bold text-[#1267E5] tracking-tight leading-tight mb-4">
-                      Interactive Airline Operations.
+                    <h2 {...visualField('hero', 'heading2')} className="text-2xl sm:text-4xl font-bold text-[#1267E5] tracking-tight leading-tight mb-4">
+                      {text('hero', 'heading2')}
                     </h2>
-                    <p className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed mb-6 max-w-xl">
-                      The Joya Fleet Mobile App provides an interactive 30-day calendar matrix of all airline flights. Inspect commercial schedules, operating crew assignments, and aircraft registrations with instant date selection and Zulu timing.
+                    <p {...visualField('hero', 'body')} className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed mb-6 max-w-xl">
+                      {text('hero', 'body')}
                     </p>
                     
                     {/* Metric pills for 1-Month Schedule */}
                     <div className="grid grid-cols-2 gap-3 w-full mb-6 pt-4 border-t border-gray-200">
-                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-left">
-                        <div className="flex items-center gap-1 text-[#1267E5] mb-1 font-bold text-xs">
-                          <CalendarDays size={14} /> 30-Day Grid
+                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-start">
+                        <div {...visualField('hero', 'text')} className="flex items-center gap-1 text-[#1267E5] mb-1 font-bold text-xs">
+                          <CalendarDays size={14} />{text('hero', 'text')}
                         </div>
-                        <p className="text-[11px] text-gray-600">Real-time crew & tail lookup</p>
+                        <p {...visualField('hero', 'body2')} className="text-[11px] text-gray-600">{text('hero', 'body2')}</p>
                       </div>
-                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-left">
-                        <div className="flex items-center gap-1 text-[#1267E5] mb-1 font-bold text-xs">
-                          <Clock size={14} /> UTC Zulu Times
+                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-start">
+                        <div {...visualField('hero', 'text2')} className="flex items-center gap-1 text-[#1267E5] mb-1 font-bold text-xs">
+                          <Clock size={14} />{text('hero', 'text2')}
                         </div>
-                        <p className="text-[11px] text-gray-600">Standard aviation departure/arrival</p>
+                        <p {...visualField('hero', 'body3')} className="text-[11px] text-gray-600">{text('hero', 'body3')}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -550,29 +545,29 @@ export default function OurApps() {
                     transition={{ duration: 0.35, ease: "easeOut" }}
                     className="w-full flex flex-col items-start"
                   >
-                    <h1 className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-none mb-3">
-                      Digital Aircrew Portal.
+                    <h1 {...visualField('hero', 'heading3')} className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-none mb-3">
+                      {text('hero', 'heading3')}
                     </h1>
-                    <h2 className="text-2xl sm:text-4xl font-bold text-[#1267E5] tracking-tight leading-tight mb-4">
-                      All-in-One Mobile Suite.
+                    <h2 {...visualField('hero', 'heading4')} className="text-2xl sm:text-4xl font-bold text-[#1267E5] tracking-tight leading-tight mb-4">
+                      {text('hero', 'heading4')}
                     </h2>
-                    <p className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed mb-6 max-w-xl">
-                      The Joya Fleet Mobile App connects pilots, cabin crew, and dispatchers through unified mobile products. Access personal flight rosters, standby duties, offline flight manuals, leave & duty swap requests, and encrypted crew messaging.
+                    <p {...visualField('hero', 'body4')} className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed mb-6 max-w-xl">
+                      {text('hero', 'body4')}
                     </p>
 
                     {/* Metric pills for Overall App Suite */}
                     <div className="grid grid-cols-2 gap-3 w-full mb-6 pt-4 border-t border-gray-200">
-                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-left">
-                        <div className="flex items-center gap-1 text-[#1267E5] mb-1 font-bold text-xs">
-                          <WifiOff size={14} /> Offline First EFB
+                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-start">
+                        <div {...visualField('hero', 'text3')} className="flex items-center gap-1 text-[#1267E5] mb-1 font-bold text-xs">
+                          <WifiOff size={14} />{text('hero', 'text3')}
                         </div>
-                        <p className="text-[11px] text-gray-600">Full roster & manual access in flight</p>
+                        <p {...visualField('hero', 'body5')} className="text-[11px] text-gray-600">{text('hero', 'body5')}</p>
                       </div>
-                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-left">
-                        <div className="flex items-center gap-1 text-[#10B981] mb-1 font-bold text-xs">
-                          <Layers size={14} /> 7 Core Modules
+                      <div className="bg-gray-50 p-3 rounded-xl border border-gray-200/80 text-start">
+                        <div {...visualField('hero', 'text4')} className="flex items-center gap-1 text-[#10B981] mb-1 font-bold text-xs">
+                          <Layers size={14} />{text('hero', 'text4')}
                         </div>
-                        <p className="text-[11px] text-gray-600">Rosters, duties, docs & comms</p>
+                        <p {...visualField('hero', 'body6')} className="text-[11px] text-gray-600">{text('hero', 'body6')}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -594,7 +589,7 @@ export default function OurApps() {
                   }`}
                 >
                   <CalendarDays size={14} />
-                  <span>📅 Month Schedule View</span>
+                  <span {...visualField('hero', 'label2')}>{text('hero', 'label2')}</span>
                 </button>
                 <button
                   type="button"
@@ -609,22 +604,22 @@ export default function OurApps() {
                   }`}
                 >
                   <Smartphone size={14} />
-                  <span>📱 Menu / Roster View</span>
+                  <span {...visualField('hero', 'label3')}>{text('hero', 'label3')}</span>
                 </button>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-                <Link
+                <Link {...visualField('hero', 'link2')}
                   to="/contact?intent=demo"
                   className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-8 py-3.5 rounded-lg text-sm sm:text-base transition-colors shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  Request Demo
+                  {text('hero', 'link2')}
                 </Link>
-                <a
+                <a {...visualField('hero', 'text5')}
                   href="#schedule-deep-dive"
                   className="bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 text-center font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition-all whitespace-nowrap shadow-xs"
                 >
-                  Explore 1-Month Features
+                  {text('hero', 'text5')}
                 </a>
               </div>
             </motion.div>
@@ -643,7 +638,7 @@ export default function OurApps() {
               {/* Interactive Phone Screen Title Bar Indicator */}
               <div className="mb-3 px-4 py-1.5 bg-gray-900/90 backdrop-blur-md text-white rounded-full text-xs font-mono flex items-center gap-2 border border-white/20 shadow-md">
                 <span className="w-2 h-2 rounded-full bg-[#86BF02] animate-pulse" />
-                <span>Live Interactive Screen:</span>
+                <span {...visualField('hero', 'label4')}>{text('hero', 'label4')}</span>
                 <span className="font-bold text-[#39BFF8] uppercase">
                   {phoneScreen === 'schedule' ? 'Schedule (August 2026)' : 'Home Panel'}
                 </span>
@@ -663,10 +658,10 @@ export default function OurApps() {
                   
                   {/* Top Status Bar (Time, Wifi, Battery) */}
                   <div className="bg-[#002D70] text-white px-6 pt-3 pb-1 flex justify-between items-center text-[10px] font-mono z-40">
-                    <span className="font-bold">09:41</span>
+                    <span {...visualField('hero', 'label5')} className="font-bold">{text('hero', 'label5')}</span>
                     <div className="flex items-center gap-2">
-                      <span>5G</span>
-                      <span>100%</span>
+                      <span {...visualField('hero', 'label6')}>{text('hero', 'label6')}</span>
+                      <span {...visualField('hero', 'label7')}>{text('hero', 'label7')}</span>
                     </div>
                   </div>
 
@@ -687,8 +682,8 @@ export default function OurApps() {
                           <ChevronLeft size={22} />
                         </button>
 
-                        <h3 className="font-bold text-base tracking-wide font-sans text-center">
-                          Schedule
+                        <h3 {...visualField('hero', 'subheading')} className="font-bold text-base tracking-wide font-sans text-center">
+                          {text('hero', 'subheading')}
                         </h3>
 
                         <div className="flex items-center gap-1">
@@ -717,34 +712,34 @@ export default function OurApps() {
                       {/* Filter Overlay Bar (when filter is toggled) */}
                       {filterActive && (
                         <div className="bg-[#071B33] text-white px-4 py-2 flex items-center justify-between text-xs border-b border-[#1267E5]/30">
-                          <span className="font-mono text-blue-200">Filter Aircraft:</span>
+                          <span {...visualField('hero', 'label8')} className="font-mono text-blue-200">{text('hero', 'label8')}</span>
                           <div className="flex items-center gap-1">
-                            <button
+                            <button {...visualField('hero', 'button')}
                               type="button"
                               onClick={() => setFilterAircraft('all')}
                               className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 filterAircraft === 'all' ? 'bg-[#86BF02] text-gray-950' : 'bg-white/10 text-white'
                               }`}
                             >
-                              ALL
+                              {text('hero', 'button')}
                             </button>
-                            <button
+                            <button {...visualField('hero', 'button2')}
                               type="button"
                               onClick={() => setFilterAircraft('EP-SIM')}
                               className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 filterAircraft === 'EP-SIM' ? 'bg-[#86BF02] text-gray-950' : 'bg-white/10 text-white'
                               }`}
                             >
-                              EP-SIM
+                              {text('hero', 'button2')}
                             </button>
-                            <button
+                            <button {...visualField('hero', 'button3')}
                               type="button"
                               onClick={() => setFilterAircraft('EP-SIJ')}
                               className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 filterAircraft === 'EP-SIJ' ? 'bg-[#86BF02] text-gray-950' : 'bg-white/10 text-white'
                               }`}
                             >
-                              EP-SIJ
+                              {text('hero', 'button3')}
                             </button>
                           </div>
                         </div>
@@ -752,17 +747,17 @@ export default function OurApps() {
 
                       {/* Month Title & Navigation Strip */}
                       <div className="px-4 py-2.5 flex items-center justify-between bg-white border-b border-gray-200">
-                        <span className="font-bold text-sm text-gray-900 font-sans">
-                          2026 August
+                        <span {...visualField('hero', 'label9')} className="font-bold text-sm text-gray-900 font-sans">
+                          {text('hero', 'label9')}
                         </span>
 
                         <div className="flex items-center gap-1.5">
-                          <button 
+                          <button {...visualField('hero', 'button4')}
                             type="button"
                             onClick={() => setSelectedDay('19')}
                             className="bg-white border border-gray-300 text-gray-700 text-xs px-2.5 py-1 rounded font-medium hover:bg-gray-50 active:scale-95 transition-all shadow-2xs"
                           >
-                            Today
+                            {text('hero', 'button4')}
                           </button>
                           <button 
                             type="button"
@@ -783,13 +778,13 @@ export default function OurApps() {
 
                       {/* Day Name Columns (Sun Mon Tue Wed Thu Fri Sat) */}
                       <div className="grid grid-cols-7 text-center bg-white text-[11px] font-medium text-gray-700 py-1 border-b border-gray-200">
-                        <span>Sun</span>
-                        <span>Mon</span>
-                        <span>Tue</span>
-                        <span>Wed</span>
-                        <span>Thu</span>
-                        <span>Fri</span>
-                        <span>Sat</span>
+                        <span {...visualField('hero', 'label10')}>{text('hero', 'label10')}</span>
+                        <span {...visualField('hero', 'label11')}>{text('hero', 'label11')}</span>
+                        <span {...visualField('hero', 'label12')}>{text('hero', 'label12')}</span>
+                        <span {...visualField('hero', 'label13')}>{text('hero', 'label13')}</span>
+                        <span {...visualField('hero', 'label14')}>{text('hero', 'label14')}</span>
+                        <span {...visualField('hero', 'label15')}>{text('hero', 'label15')}</span>
+                        <span {...visualField('hero', 'label16')}>{text('hero', 'label16')}</span>
                       </div>
 
                       {/* Lime Green Calendar Grid (Exact reproduction of screenshot 2) */}
@@ -808,7 +803,7 @@ export default function OurApps() {
                                   handleSelectDay(cell.display);
                                 }
                               }}
-                              className={`h-9 sm:h-10 relative p-1 text-right flex flex-col justify-between transition-all select-none group ${
+                              className={`h-9 sm:h-10 relative p-1 text-end flex flex-col justify-between transition-all select-none group ${
                                 cell.isCurrentMonth
                                   ? 'bg-[#8CBD00] hover:brightness-105 active:scale-95'
                                   : 'bg-[#9ECE1A]/80 opacity-80'
@@ -860,17 +855,17 @@ export default function OurApps() {
                             <div className="flex items-center gap-1.5">
                               <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
                               <span className="font-bold text-xs text-gray-900 font-sans">
-                                Aug {selectedDay}, 2026
+                                <span {...visualField('hero', 'label17')}>{text('hero', 'label17')}</span>{selectedDay}<span {...visualField('hero', 'label18')}>{text('hero', 'label18')}</span>
                               </span>
                               <span className="text-[10px] text-gray-500 font-mono hidden sm:inline">
-                                • {displayedFlights.length} Flights
+                                • {displayedFlights.length}<span {...visualField('hero', 'label19')}>{text('hero', 'label19')}</span>
                               </span>
                             </div>
 
                             {/* Center Drag Hint Pill */}
                             <div className="flex items-center gap-1 text-[10px] text-gray-400 font-mono bg-white px-2 py-0.5 rounded-md border border-gray-200 shadow-2xs group-hover:text-[#002D70]">
                               <GripHorizontal size={12} className="text-gray-400 group-hover:text-[#002D70]" />
-                              <span className="font-medium">↕ Drag with mouse</span>
+                              <span {...visualField('hero', 'label20')} className="font-medium">{text('hero', 'label20')}</span>
                             </div>
 
                             {/* Snap Toggle Buttons */}
@@ -893,13 +888,13 @@ export default function OurApps() {
                         {/* Selected Date Summary & Filter Strip */}
                         <div className="px-3.5 py-1.5 flex items-center justify-between text-xs text-gray-600 font-mono bg-blue-50/60 border-b border-blue-100 shrink-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-gray-700 font-bold">Scheduled Flights</span>
-                            <span className="text-[11px] px-1.5 py-0.2 bg-[#002D70] text-white rounded font-bold">
-                              UTC Zulu
+                            <span {...visualField('hero', 'label21')} className="text-gray-700 font-bold">{text('hero', 'label21')}</span>
+                            <span {...visualField('hero', 'label22')} className="text-[11px] px-1.5 py-0.2 bg-[#002D70] text-white rounded font-bold">
+                              {text('hero', 'label22')}
                             </span>
                           </div>
                           <span className="text-[#10B981] font-bold text-[11px]">
-                            {displayedFlights.length} Active Legs
+                            {displayedFlights.length}<span {...visualField('hero', 'label23')}>{text('hero', 'label23')}</span>
                           </span>
                         </div>
 
@@ -919,7 +914,7 @@ export default function OurApps() {
                                   key={fl.flightNo}
                                   type="button"
                                   onClick={() => setSelectedFlight(fl)}
-                                  className="w-full text-left bg-white hover:bg-gray-50 active:bg-blue-50/50 p-2.5 rounded-xl border border-gray-200/90 shadow-2xs transition-all relative overflow-hidden group flex flex-col gap-1.5 select-none"
+                                  className="w-full text-start bg-white hover:bg-gray-50 active:bg-blue-50/50 p-2.5 rounded-xl border border-gray-200/90 shadow-2xs transition-all relative overflow-hidden group flex flex-col gap-1.5 select-none"
                                 >
                                   {/* Left Colored Accent Bar */}
                                   <div 
@@ -953,7 +948,7 @@ export default function OurApps() {
                                   {/* Line 2: Crew Assignments */}
                                   <div className="flex items-center gap-1 text-[10px] text-gray-600 font-mono pl-2 truncate">
                                     <Plane size={10} className="text-gray-400 shrink-0" />
-                                    <span className="text-gray-400 font-bold">Crew :</span>
+                                    <span {...visualField('hero', 'label24')} className="text-gray-400 font-bold">{text('hero', 'label24')}</span>
                                     <span className="text-gray-700 tracking-tighter truncate font-semibold">
                                       {fl.crew}
                                     </span>
@@ -971,37 +966,37 @@ export default function OurApps() {
                         <div className="absolute inset-x-0 bottom-0 bg-[#071B33] text-white p-4 rounded-t-3xl shadow-2xl border-t border-[#1267E5]/40 z-40 animate-in slide-in-from-bottom duration-200">
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <span className="text-[10px] font-mono text-[#39BFF8] uppercase">FLIGHT DETAILS</span>
+                              <span {...visualField('hero', 'label25')} className="text-[10px] font-mono text-[#39BFF8] uppercase">{text('hero', 'label25')}</span>
                               <h4 className="text-lg font-bold text-white font-mono">
-                                Flight #{selectedFlight.flightNo} • {selectedFlight.aircraft}
+                                <span {...visualField('hero', 'cardTitle')}>{text('hero', 'cardTitle')}</span>{selectedFlight.flightNo} • {selectedFlight.aircraft}
                               </h4>
                             </div>
-                            <button
+                            <button {...visualField('hero', 'button5')}
                               type="button"
                               onClick={() => setSelectedFlight(null)}
                               className="text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-full font-mono"
                             >
-                              Close ✕
+                              {text('hero', 'button5')}
                             </button>
                           </div>
 
                           <div className="bg-[#002D70]/80 p-2.5 rounded-xl border border-white/10 text-xs font-mono space-y-1 mb-2">
                             <div className="flex justify-between">
-                              <span className="text-gray-300">Routing:</span>
+                              <span {...visualField('hero', 'label26')} className="text-gray-300">{text('hero', 'label26')}</span>
                               <span className="font-bold text-white">{selectedFlight.depAirport} ➔ {selectedFlight.arrAirport}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-300">Zulu Time:</span>
-                              <span className="text-white">{selectedFlight.depTime} to {selectedFlight.arrTime}</span>
+                              <span {...visualField('hero', 'label27')} className="text-gray-300">{text('hero', 'label27')}</span>
+                              <span className="text-white">{selectedFlight.depTime}<span {...visualField('hero', 'label28')}>{text('hero', 'label28')}</span>{selectedFlight.arrTime}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-300">Status:</span>
+                              <span {...visualField('hero', 'label29')} className="text-gray-300">{text('hero', 'label29')}</span>
                               <span className="text-[#10B981] font-bold">{selectedFlight.status}</span>
                             </div>
                           </div>
 
                           <div className="text-[10px] font-mono text-gray-300">
-                            <span className="text-[#39BFF8] block font-bold mb-0.5">Assigned Operating Crew:</span>
+                            <span {...visualField('hero', 'label30')} className="text-[#39BFF8] block font-bold mb-0.5">{text('hero', 'label30')}</span>
                             <p className="bg-black/30 p-1.5 rounded border border-white/5 break-all text-blue-100">
                               {selectedFlight.crew}
                             </p>
@@ -1036,8 +1031,8 @@ export default function OurApps() {
                         </button>
 
                         <div className="flex flex-col items-center">
-                          <span className="font-extrabold text-lg tracking-wider font-sans leading-none">JOYA</span>
-                          <span className="text-[9px] font-mono text-blue-200 tracking-widest mt-0.5">ADM</span>
+                          <span {...visualField('hero', 'label31')} className="font-extrabold text-lg tracking-wider font-sans leading-none">{text('hero', 'label31')}</span>
+                          <span {...visualField('hero', 'label32')} className="text-[9px] font-mono text-blue-200 tracking-widest mt-0.5">{text('hero', 'label32')}</span>
                         </div>
 
                         <button 
@@ -1055,21 +1050,21 @@ export default function OurApps() {
                       <div className="bg-[#002D70] px-5 pb-5 pt-1 text-white flex items-center justify-between relative z-10 shadow-sm">
                         <div className="flex items-center gap-3">
                           <div className="relative">
-                            <div className="w-10 h-10 rounded-full bg-[#071B33] border border-white/20 flex items-center justify-center font-bold text-sm text-white">
-                              A
+                            <div {...visualField('hero', 'text6')} className="w-10 h-10 rounded-full bg-[#071B33] border border-white/20 flex items-center justify-center font-bold text-sm text-white">
+                              {text('hero', 'text6')}
                             </div>
                             <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#10B981] border-2 border-[#002D70] rounded-full" />
                           </div>
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-semibold">Admin</span>
+                              <span {...visualField('hero', 'label33')} className="text-xs font-semibold">{text('hero', 'label33')}</span>
                               <span className="w-1 h-1 rounded-full bg-white/40" />
-                              <span className="text-[10px] text-[#10B981] bg-[#10B981]/20 px-1.5 py-0.2 rounded-full font-medium">Online</span>
+                              <span {...visualField('hero', 'label34')} className="text-[10px] text-[#10B981] bg-[#10B981]/20 px-1.5 py-0.2 rounded-full font-medium">{text('hero', 'label34')}</span>
                             </div>
                           </div>
                         </div>
-                        <span className="bg-[#071B33]/80 border border-white/10 text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md text-blue-200">
-                          ADMIN
+                        <span {...visualField('hero', 'label35')} className="bg-[#071B33]/80 border border-white/10 text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md text-blue-200">
+                          {text('hero', 'label35')}
                         </span>
                       </div>
 
@@ -1083,17 +1078,17 @@ export default function OurApps() {
                           <div className="flex justify-between items-center mb-2 pl-2">
                             <div className="flex items-center gap-1.5">
                               <span className="w-1 h-3.5 bg-[#10B981] rounded-full inline-block" />
-                              <span className="text-base font-bold text-[#10B981]">184</span>
+                              <span {...visualField('hero', 'label36')} className="text-base font-bold text-[#10B981]">{text('hero', 'label36')}</span>
                             </div>
-                            <span className="bg-emerald-50 text-[#10B981] text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-200">
-                              #1
+                            <span {...visualField('hero', 'label37')} className="bg-emerald-50 text-[#10B981] text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-200">
+                              {text('hero', 'label37')}
                             </span>
                           </div>
 
                           <div className="flex items-center justify-between pl-2 my-2">
-                            <div className="text-left">
-                              <span className="text-sm font-bold text-gray-900 block">07:05</span>
-                              <span className="text-[10px] text-gray-500 font-mono uppercase">THR</span>
+                            <div className="text-start">
+                              <span {...visualField('hero', 'label38')} className="text-sm font-bold text-gray-900 block">{text('hero', 'label38')}</span>
+                              <span {...visualField('hero', 'label39')} className="text-[10px] text-gray-500 font-mono uppercase">{text('hero', 'label39')}</span>
                             </div>
 
                             <div className="flex-1 flex flex-col items-center px-3">
@@ -1101,18 +1096,18 @@ export default function OurApps() {
                               <div className="w-full border-t border-dashed border-gray-300" />
                             </div>
 
-                            <div className="text-right">
-                              <span className="text-sm font-bold text-gray-900 block">08:35</span>
-                              <span className="text-[10px] text-gray-500 font-mono uppercase">PGU</span>
+                            <div className="text-end">
+                              <span {...visualField('hero', 'label40')} className="text-sm font-bold text-gray-900 block">{text('hero', 'label40')}</span>
+                              <span {...visualField('hero', 'label41')} className="text-[10px] text-gray-500 font-mono uppercase">{text('hero', 'label41')}</span>
                             </div>
                           </div>
 
                           <div className="flex justify-between items-center text-[10px] text-gray-500 font-mono pt-2 border-t border-gray-100 pl-2">
                             <div className="flex items-center gap-1">
                               <Plane size={11} className="text-gray-400" />
-                              <span>EP-SIJ</span>
+                              <span {...visualField('hero', 'label42')}>{text('hero', 'label42')}</span>
                             </div>
-                            <span>Oct 11</span>
+                            <span {...visualField('hero', 'label43')}>{text('hero', 'label43')}</span>
                           </div>
                         </div>
 
@@ -1132,7 +1127,7 @@ export default function OurApps() {
                                     setPhoneScreen('schedule');
                                   }
                                 }}
-                                className={`w-full bg-white rounded-2xl p-3 sm:p-3.5 shadow-sm border transition-all text-left flex items-center justify-between relative overflow-hidden group ${
+                                className={`w-full bg-white rounded-2xl p-3 sm:p-3.5 shadow-sm border transition-all text-start flex items-center justify-between relative overflow-hidden group ${
                                   isSelected 
                                     ? 'border-[#1267E5] ring-2 ring-[#1267E5]/30 shadow-md' 
                                     : 'border-gray-200/80 hover:border-gray-300 hover:shadow-xs'
@@ -1149,16 +1144,16 @@ export default function OurApps() {
 
                                   <div className="pr-2">
                                     <div className="flex items-center gap-1.5">
-                                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 leading-tight">
+                                      <h3 {...visualMember(feat, "name")} className="text-xs sm:text-sm font-bold text-gray-900 leading-tight">
                                         {feat.name}
                                       </h3>
                                       {feat.id === 'schedule' && (
-                                        <span className="bg-[#86BF02]/20 text-[#86BF02] text-[9px] font-bold px-1.5 rounded">
-                                          1-Month
+                                        <span {...visualField('hero', 'label44')} className="bg-[#86BF02]/20 text-[#86BF02] text-[9px] font-bold px-1.5 rounded">
+                                          {text('hero', 'label44')}
                                         </span>
                                       )}
                                     </div>
-                                    <p className="text-[10px] text-gray-500 leading-tight mt-0.5 line-clamp-1">
+                                    <p {...visualMember(feat, "shortDesc")} className="text-[10px] text-gray-500 leading-tight mt-0.5 line-clamp-1">
                                       {feat.shortDesc}
                                     </p>
                                   </div>
@@ -1199,24 +1194,25 @@ export default function OurApps() {
           </div>
         </div>
       </section>
+    ),
 
-      {/* 2. DEDICATED DEEP DIVE: 1-MONTH FLEET SCHEDULE SECTION */}
+    'schedule-deep-dive': (
       <section id="schedule-deep-dive" className="relative isolate py-20 sm:py-28 overflow-hidden">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#86BF02]/15 text-[#5e8700] border border-[#86BF02]/30 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              <CalendarDays size={13} className="text-[#5e8700]" /> MASTER FLEET CALENDAR
+            <span {...visualField('schedule-deep-dive', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#86BF02]/15 text-[#5e8700] border border-[#86BF02]/30 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              <CalendarDays size={13} className="text-[#5e8700]" />{text('schedule-deep-dive', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-gray-950 mb-6">
-              Schedule Module: 30-Day Master Fleet Flight Visibility
+            <h2 {...visualField('schedule-deep-dive', 'heading')} className="text-3xl sm:text-5xl font-bold tracking-tight text-gray-950 mb-6">
+              {text('schedule-deep-dive', 'heading')}
             </h2>
-            <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-              The Schedule module gives pilots, cabin crew, dispatchers, and operations controllers a unified 30-day calendar matrix of all scheduled commercial, charter, and ferry flights—complete with UTC Zulu timing, crew pairings, and aircraft tail allocations.
+            <p {...visualField('schedule-deep-dive', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+              {text('schedule-deep-dive', 'body')}
             </p>
           </div>
 
@@ -1232,12 +1228,12 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#86BF02]/15 text-[#5e8700] flex items-center justify-center mb-4 border border-[#86BF02]/25">
                   <Calendar size={20} />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Unified 30-Day Calendar Grid</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  High-visibility monthly matrix styled in aviation green with one-tap date switching and fast jumps to Today, past, or future rosters.
+                <h3 {...visualField('schedule-deep-dive', 'subheading')} className="text-lg font-bold text-gray-900 mb-2">{text('schedule-deep-dive', 'subheading')}</h3>
+                <p {...visualField('schedule-deep-dive', 'body2')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('schedule-deep-dive', 'body2')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#5e8700] mt-4 uppercase font-bold tracking-wider">One-Tap Day Selection</span>
+              <span {...visualField('schedule-deep-dive', 'label2')} className="text-[10px] font-mono text-[#5e8700] mt-4 uppercase font-bold tracking-wider">{text('schedule-deep-dive', 'label2')}</span>
             </div>
 
             <div 
@@ -1250,12 +1246,12 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#1267E5]/10 text-[#1267E5] flex items-center justify-center mb-4 border border-[#1267E5]/20">
                   <Clock size={20} />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Standard UTC Zulu Timing</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Accurate Zulu departure and arrival times (e.g. 21:00 UTC IST ➔ IKA 23:55 UTC) ensuring zero time-zone confusion across international flight sectors.
+                <h3 {...visualField('schedule-deep-dive', 'subheading2')} className="text-lg font-bold text-gray-900 mb-2">{text('schedule-deep-dive', 'subheading2')}</h3>
+                <p {...visualField('schedule-deep-dive', 'body3')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('schedule-deep-dive', 'body3')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">Standard Aviation Zulu</span>
+              <span {...visualField('schedule-deep-dive', 'label3')} className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">{text('schedule-deep-dive', 'label3')}</span>
             </div>
 
             <div 
@@ -1268,12 +1264,12 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/10 text-[#8B5CF6] flex items-center justify-center mb-4 border border-[#8B5CF6]/20">
                   <Users size={20} />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Operating Crew Composition</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Direct visibility of complete operating crew rosters (Captain, First Officer, Lead Purser, and Flight Attendants) per flight sector.
+                <h3 {...visualField('schedule-deep-dive', 'subheading3')} className="text-lg font-bold text-gray-900 mb-2">{text('schedule-deep-dive', 'subheading3')}</h3>
+                <p {...visualField('schedule-deep-dive', 'body4')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('schedule-deep-dive', 'body4')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#8B5CF6] mt-4 uppercase font-bold tracking-wider">Full Operating Crew String</span>
+              <span {...visualField('schedule-deep-dive', 'label4')} className="text-[10px] font-mono text-[#8B5CF6] mt-4 uppercase font-bold tracking-wider">{text('schedule-deep-dive', 'label4')}</span>
             </div>
 
             <div 
@@ -1286,36 +1282,37 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#10B981]/10 text-[#10B981] flex items-center justify-center mb-4 border border-[#10B981]/20">
                   <Plane size={20} />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Aircraft Tail & Fleet Filters</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Real-time tail tracking (EP-SIM, EP-SIJ) with instant interactive filtering by aircraft type and live flight operational status.
+                <h3 {...visualField('schedule-deep-dive', 'subheading4')} className="text-lg font-bold text-gray-900 mb-2">{text('schedule-deep-dive', 'subheading4')}</h3>
+                <p {...visualField('schedule-deep-dive', 'body5')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('schedule-deep-dive', 'body5')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#10B981] mt-4 uppercase font-bold tracking-wider">Aircraft Tail Tracking</span>
+              <span {...visualField('schedule-deep-dive', 'label5')} className="text-[10px] font-mono text-[#10B981] mt-4 uppercase font-bold tracking-wider">{text('schedule-deep-dive', 'label5')}</span>
             </div>
 
           </div>
 
         </div>
       </section>
+    ),
 
-      {/* 3. DETAILED BREAKDOWN OF ALL 7 CORE MOBILE MODULES */}
+    'mobile-features': (
       <section id="mobile-features" className="relative isolate py-20 sm:py-28 overflow-hidden">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              <Sparkles size={12} className="text-[#1267E5]" /> 7 CORE MOBILE PILLARS
+            <span {...visualField('mobile-features', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              <Sparkles size={12} className="text-[#1267E5]" />{text('mobile-features', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-950 tracking-tight mb-6">
-              Complete functionality for pilots and cabin crew.
+            <h2 {...visualField('mobile-features', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-950 tracking-tight mb-6">
+              {text('mobile-features', 'heading')}
             </h2>
-            <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-              Every section of the Joya Fleet Mobile Application is engineered to support fast operational decisions, strict FTL compliance, and smooth communications between aircrew and OCC.
+            <p {...visualField('mobile-features', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+              {text('mobile-features', 'body')}
             </p>
           </div>
 
@@ -1348,33 +1345,33 @@ export default function OurApps() {
                         <IconComponent size={22} />
                       </div>
                       <span className="text-[10px] font-mono tracking-widest text-gray-400 font-bold">
-                        0{idx + 1}
+                        <span {...visualField('mobile-features', 'label2')}>{text('mobile-features', 'label2')}</span>{idx + 1}
                       </span>
                     </div>
 
                     <div className="pl-2 mb-4">
-                      <span className="text-[10px] font-mono tracking-wider font-bold uppercase text-[#1267E5] block mb-1">
+                      <span {...visualMember(feature, "badge")} className="text-[10px] font-mono tracking-wider font-bold uppercase text-[#1267E5] block mb-1">
                         {feature.badge}
                       </span>
-                      <h3 className="text-xl font-bold text-gray-900 tracking-tight">
+                      <h3 {...visualMember(feature, "name")} className="text-xl font-bold text-gray-900 tracking-tight">
                         {feature.name}
                       </h3>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6 pl-2">
+                    <p {...visualMember(feature, "fullDesc")} className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6 pl-2">
                       {feature.fullDesc}
                     </p>
 
                     {/* Capabilities list */}
                     <div className="border-t border-gray-200/80 pt-5 mb-6 pl-2">
-                      <span className="text-[10px] font-mono tracking-widest text-gray-500 uppercase block mb-3 font-bold">
-                        KEY CAPABILITIES
+                      <span {...visualField('mobile-features', 'label3')} className="text-[10px] font-mono tracking-widest text-gray-500 uppercase block mb-3 font-bold">
+                        {text('mobile-features', 'label3')}
                       </span>
                       <ul className="space-y-2">
                         {feature.capabilities.map((cap, cIdx) => (
                           <li key={cIdx} className="text-xs text-gray-700 flex items-start gap-2">
                             <CheckCircle2 size={13} className="text-[#10B981] shrink-0 mt-0.5" />
-                            <span>{cap}</span>
+                            <span {...visualMember(feature, "capabilities." + cIdx)}>{cap}</span>
                           </li>
                         ))}
                       </ul>
@@ -1382,11 +1379,11 @@ export default function OurApps() {
                   </div>
 
                   {/* Operational Value Box */}
-                  <div className="bg-white/90 rounded-xl p-3.5 border border-gray-200/80 text-left pl-3.5 shadow-2xs">
-                    <span className="text-[9px] font-mono tracking-widest text-[#1267E5] font-bold block uppercase mb-1">
-                      OPERATIONAL VALUE
+                  <div className="bg-white/90 rounded-xl p-3.5 border border-gray-200/80 text-start pl-3.5 shadow-2xs">
+                    <span {...visualField('mobile-features', 'label4')} className="text-[9px] font-mono tracking-widest text-[#1267E5] font-bold block uppercase mb-1">
+                      {text('mobile-features', 'label4')}
                     </span>
-                    <p className="text-xs text-gray-600 italic leading-relaxed">
+                    <p {...visualMember(feature, "operationalValue")} className="text-xs text-gray-600 italic leading-relaxed">
                       {feature.operationalValue}
                     </p>
                   </div>
@@ -1398,24 +1395,25 @@ export default function OurApps() {
 
         </div>
       </section>
+    ),
 
-      {/* 4. MOBILE ARCHITECTURE & AIRLINE INTEGRATION */}
-      <section className="relative isolate py-20 sm:py-28 overflow-hidden">
+    'architecture': (
+      <section id="architecture" className="relative isolate py-20 sm:py-28 overflow-hidden">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              <ShieldCheck size={12} className="text-[#1267E5]" /> ENGINEERED FOR FLIGHT OPERATIONS
+            <span {...visualField('architecture', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              <ShieldCheck size={12} className="text-[#1267E5]" />{text('architecture', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-gray-950 mb-6">
-              Built for high reliability in aviation environments.
+            <h2 {...visualField('architecture', 'heading')} className="text-3xl sm:text-5xl font-bold tracking-tight text-gray-950 mb-6">
+              {text('architecture', 'heading')}
             </h2>
-            <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-              Aircrews operate across varying network conditions, multiple time zones, and strict safety guidelines. Joya Mobile is designed to maintain data integrity at all times.
+            <p {...visualField('architecture', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+              {text('architecture', 'body')}
             </p>
           </div>
 
@@ -1431,12 +1429,12 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#1267E5]/10 text-[#1267E5] flex items-center justify-center mb-4 border border-[#1267E5]/20">
                   <WifiOff size={20} />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Offline-First Architecture</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Local encrypted SQLite storage keeps full rosters, manuals, and briefing packages available in flight without cellular reception.
+                <h3 {...visualField('architecture', 'subheading')} className="text-base sm:text-lg font-bold text-gray-900 mb-2">{text('architecture', 'subheading')}</h3>
+                <p {...visualField('architecture', 'body2')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('architecture', 'body2')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">Auto-Sync On Reconnect</span>
+              <span {...visualField('architecture', 'label2')} className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">{text('architecture', 'label2')}</span>
             </div>
 
             <div 
@@ -1449,12 +1447,12 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#1267E5]/10 text-[#1267E5] flex items-center justify-center mb-4 border border-[#1267E5]/20">
                   <ShieldCheck size={20} />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Role-Based Access Control</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Strict permission tiers separating Captain, First Officer, Purser, Cabin Crew, and Dispatcher views.
+                <h3 {...visualField('architecture', 'subheading2')} className="text-base sm:text-lg font-bold text-gray-900 mb-2">{text('architecture', 'subheading2')}</h3>
+                <p {...visualField('architecture', 'body3')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('architecture', 'body3')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">Crew Level Security</span>
+              <span {...visualField('architecture', 'label3')} className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">{text('architecture', 'label3')}</span>
             </div>
 
             <div 
@@ -1467,12 +1465,12 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#1267E5]/10 text-[#1267E5] flex items-center justify-center mb-4 border border-[#1267E5]/20">
                   <Clock size={20} />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Multi Time-Zone Engine</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Seamless conversion between UTC Zulu, Base Time, and Station Local Times to prevent briefing confusion during international routes.
+                <h3 {...visualField('architecture', 'subheading3')} className="text-base sm:text-lg font-bold text-gray-900 mb-2">{text('architecture', 'subheading3')}</h3>
+                <p {...visualField('architecture', 'body4')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('architecture', 'body4')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">UTC & Local Clocks</span>
+              <span {...visualField('architecture', 'label4')} className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">{text('architecture', 'label4')}</span>
             </div>
 
             <div 
@@ -1485,57 +1483,66 @@ export default function OurApps() {
                 <div className="w-10 h-10 rounded-xl bg-[#1267E5]/10 text-[#1267E5] flex items-center justify-center mb-4 border border-[#1267E5]/20">
                   <Download size={20} />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">EFB Class 1 & 2 Ready</h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Optimized for both personal smartphones (iOS & Android) and airline-issued iPad EFB tablets mounted in the flight deck.
+                <h3 {...visualField('architecture', 'subheading4')} className="text-base sm:text-lg font-bold text-gray-900 mb-2">{text('architecture', 'subheading4')}</h3>
+                <p {...visualField('architecture', 'body5')} className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {text('architecture', 'body5')}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">Phone & Tablet Layouts</span>
+              <span {...visualField('architecture', 'label5')} className="text-[10px] font-mono text-[#1267E5] mt-4 uppercase font-bold tracking-wider">{text('architecture', 'label5')}</span>
             </div>
 
           </div>
 
         </div>
       </section>
+    ),
 
-      {/* 5. FINAL CALL TO ACTION */}
-      <section className="relative isolate py-20 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto w-full pointer-events-auto">
+    'apps-cta': (
+      <section id="apps-cta" className="relative isolate py-20 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto w-full pointer-events-auto">
         <div 
           data-aos="zoom-in"
           data-aos-duration="700"
           className="aviation-cta-bg rounded-3xl p-8 sm:p-16 text-white text-center relative overflow-hidden flex flex-col items-center shadow-2xl border border-[#1267E5]/30"
         >
           <div className="relative z-10 max-w-3xl flex flex-col items-center">
-            <span className="text-xs font-bold text-[#39BFF8] uppercase tracking-widest mb-4 font-mono">
-              CONNECT YOUR AIRCREW TODAY
+            <span {...visualField('apps-cta', 'label')} className="text-xs font-bold text-[#39BFF8] uppercase tracking-widest mb-4 font-mono">
+              {text('apps-cta', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold mb-6 tracking-tight leading-tight text-white">
-              Ready to modernize your airline crew experience?
+            <h2 {...visualField('apps-cta', 'heading')} className="text-3xl sm:text-5xl font-bold mb-6 tracking-tight leading-tight text-white">
+              {text('apps-cta', 'heading')}
             </h2>
-            <p className="text-base sm:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed mb-10">
-              Schedule a live demonstration of the Joya Fleet Mobile Application with our aviation solutions team.
+            <p {...visualField('apps-cta', 'body')} className="text-base sm:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed mb-10">
+              {text('apps-cta', 'body')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full mb-8">
-              <Link 
+              <Link {...visualField('apps-cta', 'link')}
                 to="/contact?intent=demo" 
                 className="w-full sm:w-auto bg-[#EE1C25] text-white font-bold px-8 py-3.5 rounded-lg text-base hover:bg-[#D4151D] transition-colors shadow-lg shadow-[#EE1C25]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                Request Demo
+                {text('apps-cta', 'link')}
               </Link>
-              <Link 
+              <Link {...visualField('apps-cta', 'link2')}
                 to="/products"
                 className="w-full sm:w-auto text-white font-semibold text-sm sm:text-base hover:underline border border-white/30 hover:bg-white/10 px-8 py-3.5 rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                Explore Web Products
+                {text('apps-cta', 'link2')}
               </Link>
             </div>
-            <p className="text-xs font-mono text-[#AFC0D2] uppercase tracking-widest">
-              iOS & Android • Offline EFB • Role-Based Security • Real-Time Synchronization
+            <p {...visualField('apps-cta', 'body2')} className="text-xs font-mono text-[#AFC0D2] uppercase tracking-widest">
+              {text('apps-cta', 'body2')}
             </p>
           </div>
         </div>
       </section>
+    ),
 
+  };
+  const order = new Set([...saved.keys(), ...APPS_CONTENT.sections.map(({ id }) => id)]);
+  const visible = [...order].filter((id) => Object.hasOwn(blocks, id) && saved.get(id)?.visible !== false);
+  return (
+    <MotionConfig reducedMotion="user">
+      <div id="our-apps-page" className="our-apps-page w-full min-h-screen font-sans text-gray-900 pointer-events-auto">
+        {visible.map((id) => <Fragment key={id}>{blocks[id]}</Fragment>)}
       </div>
     </MotionConfig>
   );

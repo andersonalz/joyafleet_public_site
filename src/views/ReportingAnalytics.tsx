@@ -3,13 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { visualField, visualImage, visualImageCopy } from '../content/visual-binding';
+import { productUi } from '../content/product-ui';
+import { Fragment, type ReactNode as ProductBlock } from 'react';
+import { PRODUCT_CONTENT as productContent } from '../content/product-pages/reporting-analytics';
+import { productVisuals, productText } from '../content/product-copy';
+import type { ContentDocument } from '../content/site-contract';
 import React from 'react';
 import Image from 'next/image';
 import Link from '../components/RouterLink';
-import { HeroBackground } from '../components/HeroBackground';
+import { ProductHero } from '../components/ProductHero';
 import {
   BarChart3,
-  ChevronRight,
+
   ArrowRight,
   FileText,
   SlidersHorizontal,
@@ -39,6 +45,8 @@ interface ProductVisual {
 }
 
 interface ProductVisualFrameProps {
+  binding?: ReturnType<typeof visualImage>;
+  locale?: 'en' | 'fa';
   id: string;
   title: string;
   description: string;
@@ -51,6 +59,7 @@ interface ProductVisualFrameProps {
 }
 
 export function ProductVisualFrame({
+  binding,
   id,
   title,
   description,
@@ -59,13 +68,16 @@ export function ProductVisualFrame({
   imageUrl,
   width,
   height,
-  children
+  children,
+  locale = 'en',
 }: ProductVisualFrameProps) {
+  const ui = (value: string) => productUi(value, locale);
   const aspectClass = aspectRatio === "16:9" ? "aspect-[16/9]" : "aspect-[16/10]";
 
   if (imageUrl?.startsWith('/')) {
     return (
       <Image
+        {...binding}
         id={id}
         src={imageUrl}
         alt={alt}
@@ -80,6 +92,7 @@ export function ProductVisualFrame({
   if (imageUrl) {
     return (
       <img
+        {...binding}
         id={id}
         src={imageUrl}
         alt={alt}
@@ -92,6 +105,8 @@ export function ProductVisualFrame({
   return (
     <div
       id={id}
+      {...binding}
+      data-visual-kind={binding ? "image" : undefined}
       role="img"
       aria-label={alt}
       className={`relative w-full overflow-hidden rounded-xl border border-[#1267E5]/30 bg-gradient-to-br from-[#071B33] to-[#0A2240] p-6 flex flex-col justify-between text-white ${aspectClass}`}
@@ -99,17 +114,15 @@ export function ProductVisualFrame({
       <div className="absolute top-0 right-0 w-48 h-48 bg-[#1267E5]/15 rounded-full blur-3xl pointer-events-none" />
       
       <div className="z-10">
-        <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-1 font-semibold">
-          JOYA FLEET PRODUCT WORKSPACE
-        </span>
-        <h4 className="text-xs font-bold text-white tracking-wide uppercase font-mono flex items-center gap-2">
+        <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-1 font-semibold">{ui("JOYA FLEET PRODUCT WORKSPACE")}</span>
+        <h4 {...visualImageCopy(binding, 'title')} className="text-xs font-bold text-white tracking-wide uppercase font-mono flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8]" />
           {title}
         </h4>
       </div>
 
       <div className="my-4 flex-1 flex flex-col justify-center space-y-3 z-10">
-        <p className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
+        <p {...visualImageCopy(binding, 'description')} className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
           {description}
         </p>
         {children ? (
@@ -124,10 +137,8 @@ export function ProductVisualFrame({
 
       <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[10px] text-gray-400 font-mono z-10">
         <span className="flex items-center gap-1.5 text-[#39BFF8]">
-          <span className="w-1 h-1 rounded-full bg-[#39BFF8] animate-pulse" />
-          REPORTING WORKSPACE
-        </span>
-        <span className="text-gray-400">CONFIGURABLE REPORTING CONTEXT</span>
+          <span className="w-1 h-1 rounded-full bg-[#39BFF8] animate-pulse" />{ui("REPORTING WORKSPACE")}</span>
+        <span className="text-gray-400">{ui("CONFIGURABLE REPORTING CONTEXT")}</span>
       </div>
     </div>
   );
@@ -211,393 +222,326 @@ const REPORTING_VISUALS: Record<string, ProductVisual> = {
   }
 };
 
-const CHALLENGE_CARDS: ValueCard[] = [
-  {
-    title: "Connected Operational Information",
-    text: "Use relevant flight, crew, aircraft and operational information within structured reporting workflows.",
-    icon: <Activity size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Reusable Report Structures",
-    text: "Save report configurations, filters and templates for repeated operational requirements.",
-    icon: <Layers size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Flexible Output Formats",
-    text: "Prepare report information for PDF, Excel and CSV output according to the reporting requirement.",
-    icon: <FileSpreadsheet size={20} className="text-[#1267E5]" />
-  }
-];
+function reportingCards(ui: (value: string) => string, visuals: typeof REPORTING_VISUALS) {
+  const CHALLENGE_CARDS: ValueCard[] = [
+    {
+      title: ui("Connected Operational Information"),
+      text: ui("Use relevant flight, crew, aircraft and operational information within structured reporting workflows."),
+      icon: <Activity size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Reusable Report Structures"),
+      text: ui("Save report configurations, filters and templates for repeated operational requirements."),
+      icon: <Layers size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Flexible Output Formats"),
+      text: ui("Prepare report information for PDF, Excel and CSV output according to the reporting requirement."),
+      icon: <FileSpreadsheet size={20} className="text-[#1267E5]" />
+    }
+  ];
 
-const CAPABILITIES: CapabilityItem[] = [
-  {
-    title: "Quick Reports",
-    description: "Access prepared report structures for recurring operational information and common reporting requirements.",
-    labels: ["Prepared report structures", "Reusable filters", "Repeatable outputs", "Operational exports"],
-    businessValue: "Use consistent report structures for recurring operational review.",
-    visual: REPORTING_VISUALS.quickReports
-  },
-  {
-    title: "Custom Reports",
-    description: "Build reports around selected information, configurable columns, relevant filters and reusable output requirements.",
-    labels: ["Custom report workflow", "Configurable columns", "Configurable filters", "Saved configurations"],
-    businessValue: "Adapt report structure around the information required by a specific team or operational process.",
-    visual: REPORTING_VISUALS.customReports
-  }
-];
+  const CAPABILITIES: CapabilityItem[] = [
+    {
+      title: ui("Quick Reports"),
+      description: visuals.quickReports.description,
+      labels: [ui("Prepared report structures"), ui("Reusable filters"), ui("Repeatable outputs"), ui("Operational exports")],
+      businessValue: ui("Use consistent report structures for recurring operational review."),
+      visual: visuals.quickReports
+    },
+    {
+      title: ui("Custom Reports"),
+      description: visuals.customReports.description,
+      labels: [ui("Custom report workflow"), ui("Configurable columns"), ui("Configurable filters"), ui("Saved configurations")],
+      businessValue: ui("Adapt report structure around the information required by a specific team or operational process."),
+      visual: visuals.customReports
+    }
+  ];
 
-const WORKFLOW_STAGES: WorkflowStage[] = [
-  {
-    step: "01",
-    title: "Choose Report Context",
-    text: "Start with the relevant operational information and reporting requirement."
-  },
-  {
-    step: "02",
-    title: "Select Fields",
-    text: "Choose the information required for the report output."
-  },
-  {
-    step: "03",
-    title: "Configure Columns",
-    text: "Organize selected information into the required report structure."
-  },
-  {
-    step: "04",
-    title: "Apply Filters",
-    text: "Use relevant conditions to focus the report on the required operational records."
-  },
-  {
-    step: "05",
-    title: "Preview & Export",
-    text: "Review the configured output before generating the required report format."
-  }
-];
+  const WORKFLOW_STAGES: WorkflowStage[] = [
+    {
+      step: "01",
+      title: ui("Choose Report Context"),
+      text: ui("Start with the relevant operational information and reporting requirement.")
+    },
+    {
+      step: "02",
+      title: ui("Select Fields"),
+      text: ui("Choose the information required for the report output.")
+    },
+    {
+      step: "03",
+      title: ui("Configure Columns"),
+      text: ui("Organize selected information into the required report structure.")
+    },
+    {
+      step: "04",
+      title: ui("Apply Filters"),
+      text: ui("Use relevant conditions to focus the report on the required operational records.")
+    },
+    {
+      step: "05",
+      title: ui("Preview & Export"),
+      text: ui("Review the configured output before generating the required report format.")
+    }
+  ];
 
-const DYNAMIC_CARDS: ValueCard[] = [
-  {
-    title: "Configurable Column Selection",
-    text: "Choose and organize relevant information for the required report structure.",
-    icon: <Layers size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Configurable Filters",
-    text: "Focus reports around selected operational conditions and relevant record criteria.",
-    icon: <SlidersHorizontal size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Multiple Filter Conditions",
-    text: "Combine applicable conditions to create more specific operational report views.",
-    icon: <Layers size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Reusable Configurations",
-    text: "Save relevant report structures for repeated operational requirements.",
-    icon: <FileText size={20} className="text-[#1267E5]" />
-  }
-];
+  const DYNAMIC_CARDS: ValueCard[] = [
+    {
+      title: ui("Configurable Column Selection"),
+      text: ui("Choose and organize relevant information for the required report structure."),
+      icon: <Layers size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Configurable Filters"),
+      text: ui("Focus reports around selected operational conditions and relevant record criteria."),
+      icon: <SlidersHorizontal size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Multiple Filter Conditions"),
+      text: ui("Combine applicable conditions to create more specific operational report views."),
+      icon: <Layers size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Reusable Configurations"),
+      text: ui("Save relevant report structures for repeated operational requirements."),
+      icon: <FileText size={20} className="text-[#1267E5]" />
+    }
+  ];
 
-const TEMPLATE_CAPABILITIES: ValueCard[] = [
-  {
-    title: "Reusable Layouts",
-    text: "Maintain repeatable report structures for recurring operational requirements.",
-    icon: <Layers size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Saved Presets",
-    text: "Reuse configured report settings and selected output requirements.",
-    icon: <SlidersHorizontal size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Branded Presentation",
-    text: "Configure relevant report headers, presentation elements and approved airline branding.",
-    icon: <Settings size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Specialized Outputs",
-    text: "Support report layouts designed around specific operational information and review processes.",
-    icon: <FileText size={20} className="text-[#1267E5]" />
-  }
-];
+  const TEMPLATE_CAPABILITIES: ValueCard[] = [
+    {
+      title: ui("Reusable Layouts"),
+      text: ui("Maintain repeatable report structures for recurring operational requirements."),
+      icon: <Layers size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Saved Presets"),
+      text: ui("Reuse configured report settings and selected output requirements."),
+      icon: <SlidersHorizontal size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Branded Presentation"),
+      text: ui("Configure relevant report headers, presentation elements and approved airline branding."),
+      icon: <Settings size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Specialized Outputs"),
+      text: ui("Support report layouts designed around specific operational information and review processes."),
+      icon: <FileText size={20} className="text-[#1267E5]" />
+    }
+  ];
 
-const EDITING_BLOCKS: TemplateBlock[] = [
-  {
-    title: "Template Configuration",
-    description: "Configure supported report layout, content and presentation settings.",
-    labels: [
-      "Template content",
-      "Layout settings",
-      "Presentation structure",
-      "Output formatting"
-    ]
-  },
-  {
-    title: "Preview Before Use",
-    description: "Review the report structure before applying the configured template to an output.",
-    labels: [
-      "Template preview",
-      "Output review",
-      "Presentation check",
-      "Report structure"
-    ]
-  },
-  {
-    title: "Saved Layouts",
-    description: "Maintain reusable report layouts for recurring operational requirements.",
-    labels: [
-      "Reusable layouts",
-      "Saved configuration",
-      "Recurring reports",
-      "Output structure"
-    ]
-  },
-  {
-    title: "Controlled Updates",
-    description: "Update reusable template settings when reporting requirements change.",
-    labels: [
-      "Template updates",
-      "Layout changes",
-      "Configuration review",
-      "Reusable structure"
-    ]
-  }
-];
+  const EDITING_BLOCKS: TemplateBlock[] = [
+    {
+      title: ui("Template Configuration"),
+      description: ui("Configure supported report layout, content and presentation settings."),
+      labels: [
+        ui("Template content"),
+        ui("Layout settings"),
+        ui("Presentation structure"),
+        ui("Output formatting")
+      ]
+    },
+    {
+      title: ui("Preview Before Use"),
+      description: ui("Review the report structure before applying the configured template to an output."),
+      labels: [
+        ui("Template preview"),
+        ui("Output review"),
+        ui("Presentation check"),
+        ui("Report structure")
+      ]
+    },
+    {
+      title: ui("Saved Layouts"),
+      description: ui("Maintain reusable report layouts for recurring operational requirements."),
+      labels: [
+        ui("Reusable layouts"),
+        ui("Saved configuration"),
+        ui("Recurring reports"),
+        ui("Output structure")
+      ]
+    },
+    {
+      title: ui("Controlled Updates"),
+      description: ui("Update reusable template settings when reporting requirements change."),
+      labels: [
+        ui("Template updates"),
+        ui("Layout changes"),
+        ui("Configuration review"),
+        ui("Reusable structure")
+      ]
+    }
+  ];
 
-const OUTPUT_CARDS: OutputCard[] = [
-  {
-    title: "PDF Reports",
-    description: "Create structured report documents for review, distribution and operational record requirements.",
-    labels: ["Report presentation", "Branded layouts", "Structured documents", "Reusable templates"]
-  },
-  {
-    title: "Excel Reports",
-    description: "Generate spreadsheet outputs, including configured structures for selected reporting requirements.",
-    labels: ["Excel export", "Custom Excel layouts", "Structured data", "Reusable output formats"]
-  },
-  {
-    title: "CSV Exports",
-    description: "Export structured report data for compatible operational and administrative workflows.",
-    labels: ["CSV output", "Structured records", "Data review", "External workflows"]
-  }
-];
+  const OUTPUT_CARDS: OutputCard[] = [
+    {
+      title: ui("PDF Reports"),
+      description: ui("Create structured report documents for review, distribution and operational record requirements."),
+      labels: [ui("Report presentation"), ui("Branded layouts"), ui("Structured documents"), ui("Reusable templates")]
+    },
+    {
+      title: ui("Excel Reports"),
+      description: ui("Generate spreadsheet outputs, including configured structures for selected reporting requirements."),
+      labels: [ui("Excel export"), ui("Custom Excel layouts"), ui("Structured data"), ui("Reusable output formats")]
+    },
+    {
+      title: ui("CSV Exports"),
+      description: ui("Export structured report data for compatible operational and administrative workflows."),
+      labels: [ui("CSV output"), ui("Structured records"), ui("Data review"), ui("External workflows")]
+    }
+  ];
 
-const PROGRESS_ITEMS: ValueCard[] = [
-  {
-    title: "Review Configuration",
-    text: "Confirm the selected fields, filters, structure and output format before preparing the report.",
-    icon: <Layers size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Prepare the Output",
-    text: "Generate the required report from the configured operational information.",
-    icon: <FileText size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Reuse the Report Setup",
-    text: "Return to a saved configuration when the same reporting structure is required again.",
-    icon: <Settings size={20} className="text-[#1267E5]" />
-  }
-];
+  const PROGRESS_ITEMS: ValueCard[] = [
+    {
+      title: ui("Review Configuration"),
+      text: ui("Confirm the selected fields, filters, structure and output format before preparing the report."),
+      icon: <Layers size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Prepare the Output"),
+      text: ui("Generate the required report from the configured operational information."),
+      icon: <FileText size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Reuse the Report Setup"),
+      text: ui("Return to a saved configuration when the same reporting structure is required again."),
+      icon: <Settings size={20} className="text-[#1267E5]" />
+    }
+  ];
 
-const SPECIALIZED_CARDS: ValueCard[] = [
-  {
-    title: "Operational Reports",
-    text: "Prepare structured reports around relevant flight and operational information.",
-    icon: <FileText size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Crew & FTL Reports",
-    text: "Use relevant crew, duty and FTL information in structured report outputs.",
-    icon: <Users size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Fleet & Maintenance Reports",
-    text: "Present relevant aircraft and maintenance information through configured report structures.",
-    icon: <Layers size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Weekly Operational Layouts",
-    text: "Use configurable weekly layouts where operational review requires a time-based report presentation.",
-    icon: <Calendar size={20} className="text-[#1267E5]" />
-  }
-];
+  const SPECIALIZED_CARDS: ValueCard[] = [
+    {
+      title: ui("Operational Reports"),
+      text: ui("Prepare structured reports around relevant flight and operational information."),
+      icon: <FileText size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Crew & FTL Reports"),
+      text: ui("Use relevant crew, duty and FTL information in structured report outputs."),
+      icon: <Users size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Fleet & Maintenance Reports"),
+      text: ui("Present relevant aircraft and maintenance information through configured report structures."),
+      icon: <Layers size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Weekly Operational Layouts"),
+      text: ui("Use configurable weekly layouts where operational review requires a time-based report presentation."),
+      icon: <Calendar size={20} className="text-[#1267E5]" />
+    }
+  ];
 
-const PRESENTATION_CARDS: ValueCard[] = [
-  {
-    title: "English-First Product Interface",
-    text: "Maintain a consistent English-language application experience across operational teams.",
-    icon: <Globe size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Configurable Report Layouts",
-    text: "Configure selected report structures, headers and presentation settings around documented requirements.",
-    icon: <SlidersHorizontal size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Approved Branding Elements",
-    text: "Apply approved airline branding elements to selected report layouts where configured.",
-    icon: <Settings size={20} className="text-[#1267E5]" />
-  }
-];
+  const PRESENTATION_CARDS: ValueCard[] = [
+    {
+      title: ui("English-First Product Interface"),
+      text: ui("Maintain a consistent English-language application experience across operational teams."),
+      icon: <Globe size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Configurable Report Layouts"),
+      text: ui("Configure selected report structures, headers and presentation settings around documented requirements."),
+      icon: <SlidersHorizontal size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Approved Branding Elements"),
+      text: ui("Apply approved airline branding elements to selected report layouts where configured."),
+      icon: <Settings size={20} className="text-[#1267E5]" />
+    }
+  ];
 
-const ROLE_CARDS: RoleCard[] = [
-  {
-    title: "Executive Management",
-    description: "Review relevant operational information through consistent, configurable management reports.",
-    areas: ["Operational overview", "Fleet information", "Reusable reports"]
-  },
-  {
-    title: "Operations & Dispatch",
-    description: "Prepare reports around trips, flight activity, operational records, delays, fuel and journey information.",
-    areas: ["Flight operations", "Journey records", "Operational exports"]
-  },
-  {
-    title: "Crew Planning",
-    description: "Use relevant crew schedules, duties, qualifications and FTL information in report outputs.",
-    areas: ["Crew activity", "Duty information", "FTL reports"]
-  },
-  {
-    title: "Fleet & Maintenance Planning",
-    description: "Review relevant aircraft, maintenance, AOG and fleet information through configured reporting workflows.",
-    areas: ["Aircraft information", "Maintenance activity", "Fleet records"]
-  },
-  {
-    title: "System Administration",
-    description: "Configure report structures, templates, access and reusable output requirements.",
-    areas: ["Report configuration", "Template management", "Output settings"]
-  }
-];
+  const ROLE_CARDS: RoleCard[] = [
+    {
+      title: ui("Executive Management"),
+      description: ui("Review relevant operational information through consistent, configurable management reports."),
+      areas: [ui("Operational overview"), ui("Fleet information"), ui("Reusable reports")]
+    },
+    {
+      title: ui("Operations & Dispatch"),
+      description: ui("Prepare reports around trips, flight activity, operational records, delays, fuel and journey information."),
+      areas: [ui("Flight operations"), ui("Journey records"), ui("Operational exports")]
+    },
+    {
+      title: ui("Crew Planning"),
+      description: ui("Use relevant crew schedules, duties, qualifications and FTL information in report outputs."),
+      areas: [ui("Crew activity"), ui("Duty information"), ui("FTL reports")]
+    },
+    {
+      title: ui("Fleet & Maintenance Planning"),
+      description: ui("Review relevant aircraft, maintenance, AOG and fleet information through configured reporting workflows."),
+      areas: [ui("Aircraft information"), ui("Maintenance activity"), ui("Fleet records")]
+    },
+    {
+      title: ui("System Administration"),
+      description: ui("Configure report structures, templates, access and reusable output requirements."),
+      areas: [ui("Report configuration"), ui("Template management"), ui("Output settings")]
+    }
+  ];
 
-const CONNECTED_MODULES: ConnectedModule[] = [
-  {
-    title: "Flight Scheduling",
-    text: "Use relevant planned and published schedule information in operational reports.",
-    destination: "/products/flight-scheduling"
-  },
-  {
-    title: "Operations & Dispatch",
-    text: "Report on relevant trip, dispatch, flight-execution and journey information.",
-    destination: "/products/operations-dispatch"
-  },
-  {
-    title: "Crew Management & FTL",
-    text: "Use relevant crew, duty, qualification and FTL information in report outputs.",
-    destination: "/products/crew-management-ftl"
-  },
-  {
-    title: "Fleet & Maintenance Planning",
-    text: "Prepare reports around relevant aircraft, fleet and maintenance information.",
-    destination: "/products/fleet-maintenance"
-  },
-  {
-    title: "Integrations",
-    text: "Extend selected reporting workflows through configured add-ons and separately assessed connections.",
-    destination: "/products/integrations"
-  }
-];
+  const CONNECTED_MODULES: ConnectedModule[] = [
+    {
+      title: ui("Flight Scheduling"),
+      text: ui("Use relevant planned and published schedule information in operational reports."),
+      destination: "/products/flight-scheduling"
+    },
+    {
+      title: ui("Operations & Dispatch"),
+      text: ui("Report on relevant trip, dispatch, flight-execution and journey information."),
+      destination: "/products/operations-dispatch"
+    },
+    {
+      title: ui("Crew Management & FTL"),
+      text: ui("Use relevant crew, duty, qualification and FTL information in report outputs."),
+      destination: "/products/crew-management-ftl"
+    },
+    {
+      title: ui("Fleet & Maintenance Planning"),
+      text: ui("Prepare reports around relevant aircraft, fleet and maintenance information."),
+      destination: "/products/fleet-maintenance"
+    },
+    {
+      title: ui("Integrations"),
+      text: ui("Extend selected reporting workflows through configured add-ons and separately assessed connections."),
+      destination: "/products/integrations"
+    }
+  ];
 
-const CUSTOMIZATION_CARDS: ValueCard[] = [
-  {
-    title: "Custom Report Structures",
-    text: "Configure relevant fields, columns and filters around specific operational reporting requirements.",
-    icon: <Layers size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Reusable Templates",
-    text: "Maintain repeatable report layouts and presentation structures for recurring workflows.",
-    icon: <FileText size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Role-Based Reporting Access",
-    text: "Configure relevant report access through users, groups and operational permissions.",
-    icon: <Lock size={20} className="text-[#1267E5]" />
-  },
-  {
-    title: "Tailored Output Requirements",
-    text: "Evaluate specialized layouts, Excel structures and report presentation needs around the airline environment.",
-    icon: <Settings size={20} className="text-[#1267E5]" />
-  }
-];
+  const CUSTOMIZATION_CARDS: ValueCard[] = [
+    {
+      title: ui("Custom Report Structures"),
+      text: ui("Configure relevant fields, columns and filters around specific operational reporting requirements."),
+      icon: <Layers size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Reusable Templates"),
+      text: ui("Maintain repeatable report layouts and presentation structures for recurring workflows."),
+      icon: <FileText size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Role-Based Reporting Access"),
+      text: ui("Configure relevant report access through users, groups and operational permissions."),
+      icon: <Lock size={20} className="text-[#1267E5]" />
+    },
+    {
+      title: ui("Tailored Output Requirements"),
+      text: ui("Evaluate specialized layouts, Excel structures and report presentation needs around the airline environment."),
+      icon: <Settings size={20} className="text-[#1267E5]" />
+    }
+  ];
+  return { CHALLENGE_CARDS, CAPABILITIES, WORKFLOW_STAGES, DYNAMIC_CARDS, TEMPLATE_CAPABILITIES, EDITING_BLOCKS, OUTPUT_CARDS, PROGRESS_ITEMS, SPECIALIZED_CARDS, PRESENTATION_CARDS, ROLE_CARDS, CONNECTED_MODULES, CUSTOMIZATION_CARDS };
+}
 
-export default function ReportingAnalytics() {
-  return (
-    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
-        
-        {/* SECTION 1 — HERO */}
-        <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
-          <HeroBackground />
-          <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
-            
-            {/* Elegant Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Products</Link>
-              <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
-              <span className="text-[#38BDF8] font-bold" aria-current="page">Reporting & Analytics</span>
-            </nav>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              
-              <div className="lg:col-span-7 flex flex-col items-start text-left bg-white/95 backdrop-blur-2xl p-6 sm:p-10 lg:p-12 rounded-3xl border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900">
-                <span 
-                  data-aos="fade-up"
-                  data-aos-duration="400"
-                  className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-5 font-mono"
-                >
-                  <BarChart3 size={12} aria-hidden="true" className="text-[#1267E5]" /> REPORTING & ANALYTICS
-                </span>
-                
-                <h1 
-                  data-aos="fade-up"
-                  data-aos-duration="400"
-                  className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1] mb-2"
-                >
-                  Build the report.
-                </h1>
-                <h2 
-                  data-aos="fade-up"
-                  data-aos-duration="400"
-                  data-aos-delay="40"
-                  className="text-3xl sm:text-5xl font-bold text-[#1267E5] tracking-tight leading-tight mb-6"
-                >
-                  Keep the operational context.
-                </h2>
-                
-                <p className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
-                  Turn connected flight, crew, fleet and operational information into configurable reports, reusable templates and structured exports.
-                </p>
-                
-                <p className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
-                  Joya Fleet helps airline teams create reporting workflows around the information they need—without rebuilding the same report structure every time.
-                </p>
-                
-                <div className="w-full">
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
-                    <Link
-                      to="/contact?intent=demo&module=reporting-analytics"
-                      className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
-                    >
-                      Request a Demo
-                    </Link>
-                    <Link
-                      to="/products"
-                      className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
-                    >
-                      Explore Products
-                    </Link>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gray-200/80 w-full">
-                    {["Custom reports", "Configurable filters", "Reusable templates", "PDF, Excel & CSV"].map((tag) => (
-                      <span key={tag} className="text-xs text-[#1267E5] font-semibold tracking-wide font-mono uppercase bg-[#1267E5]/5 px-2.5 py-0.5 rounded-md border border-[#1267E5]/15">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Premium Neutral Operational Visual Concept */}
-              <div className="lg:col-span-5 w-full">
+export default function ReportingAnalytics({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
+  const ui = (value: string) => productUi(value, locale);
+  const saved = new Map(document.sections.map((section) => [section.id, section]));
+  const visuals = productVisuals(REPORTING_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'));
+  const { CHALLENGE_CARDS, CAPABILITIES, WORKFLOW_STAGES, DYNAMIC_CARDS, TEMPLATE_CAPABILITIES, EDITING_BLOCKS, OUTPUT_CARDS, PROGRESS_ITEMS, SPECIALIZED_CARDS, PRESENTATION_CARDS, ROLE_CARDS, CONNECTED_MODULES, CUSTOMIZATION_CARDS } = reportingCards(ui, visuals);
+  const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
+  const blocks: Record<string, ProductBlock> = {
+    'hero': (
+      <ProductHero breadcrumb={text('hero', 'link')} label={text('hero', 'label')} locale={locale} visual={
                 <div className="bg-white/80 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#1267E5]/20 shadow-xl overflow-hidden">
                   <div className="flex justify-between items-center border-b border-gray-200/80 pb-3 mb-5">
                     <div className="flex items-center gap-2">
@@ -605,43 +549,97 @@ export default function ReportingAnalytics() {
                       <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                       <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                     </div>
-                    <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                      REPORTING WORKSPACE
+                    <span {...visualField('hero', 'label3')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                      {text('hero', 'label3')}
                     </span>
                   </div>
                   <ProductVisualFrame
-                    id={REPORTING_VISUALS.reportingWorkspace.id}
-                    title={REPORTING_VISUALS.reportingWorkspace.title}
-                    description={REPORTING_VISUALS.reportingWorkspace.description}
-                    aspectRatio={REPORTING_VISUALS.reportingWorkspace.aspectRatio}
-                    alt={REPORTING_VISUALS.reportingWorkspace.alt}
-                    imageUrl={REPORTING_VISUALS.reportingWorkspace.imageUrl}
-                    width={REPORTING_VISUALS.reportingWorkspace.width}
-                    height={REPORTING_VISUALS.reportingWorkspace.height}
+                    locale={locale}
+                    id={visuals.reportingWorkspace.id}
+                    title={visuals.reportingWorkspace.title}
+                    description={visuals.reportingWorkspace.description}
+                    aspectRatio={visuals.reportingWorkspace.aspectRatio}
+                    alt={visuals.reportingWorkspace.alt}
+                    binding={visualImage(visuals.reportingWorkspace)} imageUrl={visuals.reportingWorkspace.imageUrl}
+                    width={visuals.reportingWorkspace.width}
+                    height={visuals.reportingWorkspace.height}
                   />
                 </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2 — THE REPORTING CHALLENGE */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+      }>
+                <span {...visualField('hero', 'label2')}
+                  data-aos="fade-up"
+                  data-aos-duration="400"
+                  className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-5 font-mono"
+                >
+                  <BarChart3 size={12} aria-hidden="true" className="text-[#1267E5]" />{text('hero', 'label2')}
+                </span>
+                
+                <h1 {...visualField('hero', 'heading')}
+                  data-aos="fade-up"
+                  data-aos-duration="400"
+                  className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1] mb-2"
+                >
+                  {text('hero', 'heading')}
+                </h1>
+                <h2 {...visualField('hero', 'heading2')}
+                  data-aos="fade-up"
+                  data-aos-duration="400"
+                  data-aos-delay="40"
+                  className="text-3xl sm:text-5xl font-bold text-[#1267E5] tracking-tight leading-tight mb-6"
+                >
+                  {text('hero', 'heading2')}
+                </h2>
+                
+                <p {...visualField('hero', 'body')} className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
+                  {text('hero', 'body')}
+                </p>
+                
+                <p {...visualField('hero', 'body2')} className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
+                  {text('hero', 'body2')}
+                </p>
+                
+                <div className="w-full">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
+                    <Link {...visualField('hero', 'link2')}
+                      to="/contact?intent=demo&module=reporting-analytics"
+                      className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
+                      {text('hero', 'link2')}
+                    </Link>
+                    <Link {...visualField('hero', 'link3')}
+                      to="/products"
+                      className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
+                    >
+                      {text('hero', 'link3')}
+                    </Link>
+                  </div>
+                  
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gray-200/80 w-full">
+                    {[ui("Custom reports"), ui("Configurable filters"), ui("Reusable templates"), ui("PDF, Excel & CSV")].map((tag) => (
+                      <span key={tag} className="text-xs text-[#1267E5] font-semibold tracking-wide font-mono uppercase bg-[#1267E5]/5 px-2.5 py-0.5 rounded-md border border-[#1267E5]/15">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+      </ProductHero>
+    ),
+    'the-reporting-challenge': (
+      <section id="the-reporting-challenge" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Activity size={12} className="text-[#1267E5]" aria-hidden="true" /> REPORTING AROUND THE OPERATION
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('the-reporting-challenge', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Activity size={12} className="text-[#1267E5]" aria-hidden="true" />{text('the-reporting-challenge', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Different teams need different views of the same operational information.
+              <h2 {...visualField('the-reporting-challenge', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('the-reporting-challenge', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-3">
-                Leadership, operations, crew planning, dispatch and fleet teams often review different parts of the airline operation—but the underlying information should remain connected.
+              <p {...visualField('the-reporting-challenge', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed mb-3">
+                {text('the-reporting-challenge', 'body')}
               </p>
-              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                Joya Fleet supports reusable report structures so teams can organize relevant information without recreating the same reporting workflow from the beginning.
+              <p {...visualField('the-reporting-challenge', 'body2')} className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                {text('the-reporting-challenge', 'body2')}
               </p>
             </div>
 
@@ -665,20 +663,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 3 — QUICK REPORTS AND CUSTOM REPORTS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'quick-reports-and-custom-reports': (
+      <section id="quick-reports-and-custom-reports" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-16 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <SlidersHorizontal size={12} className="text-[#1267E5]" aria-hidden="true" /> FROM STANDARD OUTPUTS TO CUSTOM REQUIREMENTS
+            <div className="max-w-3xl mb-16 text-start">
+              <span {...visualField('quick-reports-and-custom-reports', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <SlidersHorizontal size={12} className="text-[#1267E5]" aria-hidden="true" />{text('quick-reports-and-custom-reports', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Use a prepared report—or build around a specific operational question.
+              <h2 {...visualField('quick-reports-and-custom-reports', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('quick-reports-and-custom-reports', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Joya Fleet supports both quick report workflows and configurable custom reports for more specific operational requirements.
+              <p {...visualField('quick-reports-and-custom-reports', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('quick-reports-and-custom-reports', 'body')}
               </p>
             </div>
 
@@ -693,20 +691,21 @@ export default function ReportingAnalytics() {
                       <div className="bg-white/80 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#1267E5]/20 shadow-xl overflow-hidden">
                         <div className="flex justify-between items-center border-b border-gray-200/80 pb-3 mb-5">
                           <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold">
-                            {cap.title.toUpperCase()} VIEW
+                            {cap.title.toUpperCase()}<span {...visualField('quick-reports-and-custom-reports', 'label2')}>{text('quick-reports-and-custom-reports', 'label2')}</span>
                           </span>
-                          <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                            REPORTING WORKSPACE CONTEXT
+                          <span {...visualField('quick-reports-and-custom-reports', 'label3')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                            {text('quick-reports-and-custom-reports', 'label3')}
                           </span>
                         </div>
                         
                         <ProductVisualFrame
+                          locale={locale}
                           id={cap.visual.id}
                           title={cap.visual.title}
                           description={cap.visual.description}
                           aspectRatio={cap.visual.aspectRatio}
                           alt={cap.visual.alt}
-                          imageUrl={cap.visual.imageUrl}
+                          binding={visualImage(cap.visual)} imageUrl={cap.visual.imageUrl}
                           width={cap.visual.width}
                           height={cap.visual.height}
                         />
@@ -716,7 +715,7 @@ export default function ReportingAnalytics() {
                     {/* Content Area */}
                     <div className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'} flex flex-col items-start`}>
                       <span className="text-xs font-bold text-[#1267E5] font-mono mb-2.5 uppercase tracking-wider">
-                        REPORTING TYPE 0{idx + 1}
+                        <span {...visualField('quick-reports-and-custom-reports', 'label4')}>{text('quick-reports-and-custom-reports', 'label4')}</span>{idx + 1}
                       </span>
                       <h3 className="font-bold text-gray-900 text-2xl sm:text-3xl mb-3">
                         {cap.title}
@@ -725,7 +724,7 @@ export default function ReportingAnalytics() {
                         {cap.description}
                       </p>
 
-                      <div className="px-4 py-3 bg-white/80 backdrop-blur-md border-l-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-lg shadow-xs leading-relaxed mb-6">
+                      <div className="px-4 py-3 bg-white/80 backdrop-blur-md border-s-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-lg shadow-xs leading-relaxed mb-6">
                         {cap.businessValue}
                       </div>
 
@@ -745,20 +744,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 4 — BUILD REPORTS AROUND RELEVANT INFORMATION */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'build-reports-around-relevant-information': (
+      <section id="build-reports-around-relevant-information" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Filter size={12} className="text-[#1267E5]" aria-hidden="true" /> CONFIGURABLE REPORT BUILDING
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('build-reports-around-relevant-information', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Filter size={12} className="text-[#1267E5]" aria-hidden="true" />{text('build-reports-around-relevant-information', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Choose the information, structure and filters relevant to the report.
+              <h2 {...visualField('build-reports-around-relevant-information', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('build-reports-around-relevant-information', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Create report configurations through a structured workflow for selecting fields, organizing columns and applying relevant operational filters.
+              <p {...visualField('build-reports-around-relevant-information', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('build-reports-around-relevant-information', 'body')}
               </p>
             </div>
 
@@ -768,10 +767,10 @@ export default function ReportingAnalytics() {
                 <div key={idx} className="relative bg-white/80 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between">
                   <div>
                     <div className="flex justify-between items-center mb-4">
-                      <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider">STAGE {stage.step}</span>
+                      <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider"><span {...visualField('build-reports-around-relevant-information', 'label2')}>{text('build-reports-around-relevant-information', 'label2')}</span>{stage.step}</span>
                       {idx < 4 && (
                         <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 bg-white p-1 rounded-full border border-[#1267E5]/30 shadow-xs text-[#1267E5] items-center justify-center">
-                          <ArrowRight size={12} aria-hidden="true" />
+                          <ArrowRight size={12} aria-hidden="true" className="rtl:rotate-180" />
                         </div>
                       )}
                     </div>
@@ -788,20 +787,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 5 — CONFIGURABLE COLUMNS AND FILTERS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'configurable-columns-and-filters': (
+      <section id="configurable-columns-and-filters" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Layers size={12} className="text-[#1267E5]" aria-hidden="true" /> REPORT THE INFORMATION THAT MATTERS
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('configurable-columns-and-filters', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Layers size={12} className="text-[#1267E5]" aria-hidden="true" />{text('configurable-columns-and-filters', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Configure report structure without being limited to one fixed view.
+              <h2 {...visualField('configurable-columns-and-filters', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('configurable-columns-and-filters', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Select relevant report columns and combine configurable filters around operational reporting requirements.
+              <p {...visualField('configurable-columns-and-filters', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('configurable-columns-and-filters', 'body')}
               </p>
             </div>
 
@@ -809,7 +808,7 @@ export default function ReportingAnalytics() {
               {DYNAMIC_CARDS.map((card, idx) => (
                 <div key={idx} className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between">
                   <div>
-                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider block mb-2.5">PARAMETER 0{idx + 1}</span>
+                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider block mb-2.5"><span {...visualField('configurable-columns-and-filters', 'label2')}>{text('configurable-columns-and-filters', 'label2')}</span>{idx + 1}</span>
                     <h3 className="font-bold text-gray-900 text-lg mb-2.5">
                       {card.title}
                     </h3>
@@ -821,28 +820,28 @@ export default function ReportingAnalytics() {
               ))}
             </div>
 
-            <div className="px-5 py-4 bg-white/80 backdrop-blur-md border-l-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-xl shadow-xs leading-relaxed max-w-3xl">
-              <strong className="text-gray-900">Operational Alignment:</strong> Flexible report configuration supports role-relevant operational review without changing the underlying connected information.
+            <div {...visualField('configurable-columns-and-filters', 'text2')} className="px-5 py-4 bg-white/80 backdrop-blur-md border-s-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-xl shadow-xs leading-relaxed max-w-3xl">
+              <strong {...visualField('configurable-columns-and-filters', 'text')} className="text-gray-900">{text('configurable-columns-and-filters', 'text')}</strong>{text('configurable-columns-and-filters', 'text2')}
             </div>
 
           </div>
         </section>
-
-        {/* SECTION 6 — REUSABLE REPORT TEMPLATES */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'reusable-report-templates': (
+      <section id="reusable-report-templates" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
               <div className="lg:col-span-5 grid grid-cols-1 gap-5">
                 <div>
-                  <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                    <FileText size={12} className="text-[#1267E5]" aria-hidden="true" /> CONSISTENT REPORT PRESENTATION
+                  <span {...visualField('reusable-report-templates', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                    <FileText size={12} className="text-[#1267E5]" aria-hidden="true" />{text('reusable-report-templates', 'label')}
                   </span>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                    Create reusable templates around recurring reporting requirements.
+                  <h2 {...visualField('reusable-report-templates', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                    {text('reusable-report-templates', 'heading')}
                   </h2>
-                  <p className="text-base text-gray-700 leading-relaxed mb-6">
-                    Maintain report structures, presentation settings and reusable layouts for operational reports that need consistent output.
+                  <p {...visualField('reusable-report-templates', 'body')} className="text-base text-gray-700 leading-relaxed mb-6">
+                    {text('reusable-report-templates', 'body')}
                   </p>
                 </div>
 
@@ -864,23 +863,24 @@ export default function ReportingAnalytics() {
               <div className="lg:col-span-7">
                 <div className="bg-white/80 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#1267E5]/20 shadow-xl overflow-hidden">
                   <div className="flex justify-between items-center border-b border-gray-200/80 pb-3 mb-5">
-                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold">
-                      REPORT TEMPLATE WORKSPACE
+                    <span {...visualField('reusable-report-templates', 'label2')} className="text-[10px] font-mono text-[#1267E5] uppercase font-bold">
+                      {text('reusable-report-templates', 'label2')}
                     </span>
-                    <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                      JOYA FLEET PRODUCT WORKSPACE
+                    <span {...visualField('reusable-report-templates', 'label3')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                      {text('reusable-report-templates', 'label3')}
                     </span>
                   </div>
 
                   <ProductVisualFrame
-                    id={REPORTING_VISUALS.reportTemplate.id}
-                    title={REPORTING_VISUALS.reportTemplate.title}
-                    description={REPORTING_VISUALS.reportTemplate.description}
-                    aspectRatio={REPORTING_VISUALS.reportTemplate.aspectRatio}
-                    alt={REPORTING_VISUALS.reportTemplate.alt}
-                    imageUrl={REPORTING_VISUALS.reportTemplate.imageUrl}
-                    width={REPORTING_VISUALS.reportTemplate.width}
-                    height={REPORTING_VISUALS.reportTemplate.height}
+                    locale={locale}
+                    id={visuals.reportTemplate.id}
+                    title={visuals.reportTemplate.title}
+                    description={visuals.reportTemplate.description}
+                    aspectRatio={visuals.reportTemplate.aspectRatio}
+                    alt={visuals.reportTemplate.alt}
+                    binding={visualImage(visuals.reportTemplate)} imageUrl={visuals.reportTemplate.imageUrl}
+                    width={visuals.reportTemplate.width}
+                    height={visuals.reportTemplate.height}
                   >
                     {/* Subtle decorative operational template hierarchy graphic without fictional elements */}
                     <div className="grid grid-cols-3 gap-2 pt-2">
@@ -899,20 +899,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 7 — TEMPLATE EDITING AND REUSABLE LAYOUTS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'template-editing-and-reusable-layouts': (
+      <section id="template-editing-and-reusable-layouts" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Settings size={12} className="text-[#1267E5]" aria-hidden="true" /> CONTROLLED TEMPLATE MANAGEMENT
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('template-editing-and-reusable-layouts', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Settings size={12} className="text-[#1267E5]" aria-hidden="true" />{text('template-editing-and-reusable-layouts', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Configure and reuse report presentation across recurring requirements.
+              <h2 {...visualField('template-editing-and-reusable-layouts', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('template-editing-and-reusable-layouts', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Joya Fleet supports configurable report-template settings, preview workflows and reusable layouts for structured report preparation.
+              <p {...visualField('template-editing-and-reusable-layouts', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('template-editing-and-reusable-layouts', 'body')}
               </p>
             </div>
 
@@ -923,7 +923,7 @@ export default function ReportingAnalytics() {
                   className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2.5 block">CONTROL BLOCK 0{idx + 1}</span>
+                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2.5 block"><span {...visualField('template-editing-and-reusable-layouts', 'label2')}>{text('template-editing-and-reusable-layouts', 'label2')}</span>{idx + 1}</span>
                     <h3 className="font-bold text-gray-900 text-lg sm:text-xl mb-2.5">
                       {item.title}
                     </h3>
@@ -940,26 +940,26 @@ export default function ReportingAnalytics() {
               ))}
             </div>
 
-            <p className="text-xs text-gray-500 font-medium tracking-wide">
-              * Template configuration is available according to assigned access permissions.
+            <p {...visualField('template-editing-and-reusable-layouts', 'body2')} className="text-xs text-gray-500 font-medium tracking-wide">
+              {text('template-editing-and-reusable-layouts', 'body2')}
             </p>
 
           </div>
         </section>
-
-        {/* SECTION 8 — OUTPUTS FOR DIFFERENT REPORTING REQUIREMENTS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'outputs-for-different-reporting-requirements': (
+      <section id="outputs-for-different-reporting-requirements" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Download size={12} className="text-[#1267E5]" aria-hidden="true" /> MULTIPLE OUTPUT FORMATS
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('outputs-for-different-reporting-requirements', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Download size={12} className="text-[#1267E5]" aria-hidden="true" />{text('outputs-for-different-reporting-requirements', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Prepare operational information in the format the workflow requires.
+              <h2 {...visualField('outputs-for-different-reporting-requirements', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('outputs-for-different-reporting-requirements', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Generate report outputs for digital review, structured data workflows and repeatable operational documentation.
+              <p {...visualField('outputs-for-different-reporting-requirements', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('outputs-for-different-reporting-requirements', 'body')}
               </p>
             </div>
 
@@ -970,7 +970,7 @@ export default function ReportingAnalytics() {
                   className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider block mb-2.5">FORMAT 0{idx + 1}</span>
+                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider block mb-2.5"><span {...visualField('outputs-for-different-reporting-requirements', 'label2')}>{text('outputs-for-different-reporting-requirements', 'label2')}</span>{idx + 1}</span>
                     <h3 className="font-bold text-gray-900 text-xl sm:text-2xl mb-2.5">
                       {card.title}
                     </h3>
@@ -993,20 +993,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 9 — REPORT PREPARATION AND SAVED CONFIGURATIONS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'report-preparation-and-saved-configurations': (
+      <section id="report-preparation-and-saved-configurations" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <SlidersHorizontal size={12} className="text-[#1267E5]" aria-hidden="true" /> STRUCTURED REPORT PREPARATION
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('report-preparation-and-saved-configurations', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <SlidersHorizontal size={12} className="text-[#1267E5]" aria-hidden="true" />{text('report-preparation-and-saved-configurations', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Prepare report outputs through a controlled configuration workflow.
+              <h2 {...visualField('report-preparation-and-saved-configurations', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('report-preparation-and-saved-configurations', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Review the report configuration, prepare the required output and reuse saved structures for recurring reporting requirements.
+              <p {...visualField('report-preparation-and-saved-configurations', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('report-preparation-and-saved-configurations', 'body')}
               </p>
             </div>
 
@@ -1031,20 +1031,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 10 — SPECIALIZED OPERATIONAL REPORTS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'specialized-operational-reports': (
+      <section id="specialized-operational-reports" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <BarChart3 size={12} className="text-[#1267E5]" aria-hidden="true" /> REPORTS DESIGNED AROUND OPERATIONS
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('specialized-operational-reports', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <BarChart3 size={12} className="text-[#1267E5]" aria-hidden="true" />{text('specialized-operational-reports', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Support recurring and specialized airline reporting requirements.
+              <h2 {...visualField('specialized-operational-reports', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('specialized-operational-reports', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Use configurable templates and dedicated report structures for operational information that requires a specific presentation.
+              <p {...visualField('specialized-operational-reports', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('specialized-operational-reports', 'body')}
               </p>
             </div>
 
@@ -1071,20 +1071,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 11 — CONFIGURABLE REPORT PRESENTATION */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'configurable-report-presentation': (
+      <section id="configurable-report-presentation" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <FileText size={12} className="text-[#1267E5]" aria-hidden="true" /> CONFIGURABLE REPORT PRESENTATION
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('configurable-report-presentation', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <FileText size={12} className="text-[#1267E5]" aria-hidden="true" />{text('configurable-report-presentation', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Keep report presentation aligned with operational requirements.
+              <h2 {...visualField('configurable-report-presentation', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('configurable-report-presentation', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Joya Fleet provides an English-first interface with configurable report layouts, headers and approved presentation elements.
+              <p {...visualField('configurable-report-presentation', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('configurable-report-presentation', 'body')}
               </p>
             </div>
 
@@ -1109,20 +1109,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 12 — REPORTING FOR DIFFERENT AIRLINE ROLES */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'reporting-for-different-airline-roles': (
+      <section id="reporting-for-different-airline-roles" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Users size={12} className="text-[#1267E5]" aria-hidden="true" /> ONE DATA FOUNDATION. DIFFERENT REPORTING NEEDS.
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('reporting-for-different-airline-roles', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Users size={12} className="text-[#1267E5]" aria-hidden="true" />{text('reporting-for-different-airline-roles', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Give each team the report structure relevant to its responsibilities.
+              <h2 {...visualField('reporting-for-different-airline-roles', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('reporting-for-different-airline-roles', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Joya Fleet supports configurable reporting across leadership, operations, crew, fleet and administrative requirements.
+              <p {...visualField('reporting-for-different-airline-roles', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('reporting-for-different-airline-roles', 'body')}
               </p>
             </div>
 
@@ -1133,7 +1133,7 @@ export default function ReportingAnalytics() {
                   className="bg-white/80 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">ROLE FOCUS</span>
+                    <span {...visualField('reporting-for-different-airline-roles', 'label2')} className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">{text('reporting-for-different-airline-roles', 'label2')}</span>
                     <h3 className="font-bold text-gray-900 text-lg mb-2.5">
                       {role.title}
                     </h3>
@@ -1142,7 +1142,7 @@ export default function ReportingAnalytics() {
                     </p>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-[#1267E5] tracking-wider uppercase block mb-2 font-mono">KEY OPERATIONAL AREAS</span>
+                    <span {...visualField('reporting-for-different-airline-roles', 'label3')} className="text-[10px] font-bold text-[#1267E5] tracking-wider uppercase block mb-2 font-mono">{text('reporting-for-different-airline-roles', 'label3')}</span>
                     <div className="flex flex-wrap gap-1.5">
                       {role.areas.map((area, aIdx) => (
                         <span key={aIdx} className="text-xs bg-[#1267E5]/10 text-[#1267E5] font-semibold px-2.5 py-0.5 rounded-md border border-[#1267E5]/20">
@@ -1157,20 +1157,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 13 — CONNECTED ACROSS THE PLATFORM */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'connected-across-the-platform': (
+      <section id="connected-across-the-platform" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Layers size={12} className="text-[#1267E5]" aria-hidden="true" /> CONNECTED OPERATIONAL REPORTING
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('connected-across-the-platform', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Layers size={12} className="text-[#1267E5]" aria-hidden="true" />{text('connected-across-the-platform', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Reports remain connected to the workflows that create the information.
+              <h2 {...visualField('connected-across-the-platform', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('connected-across-the-platform', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Flight schedules, operational records, crew activity and fleet information contribute to configurable reporting workflows, with integrations assessed separately.
+              <p {...visualField('connected-across-the-platform', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('connected-across-the-platform', 'body')}
               </p>
             </div>
 
@@ -1190,8 +1190,8 @@ export default function ReportingAnalytics() {
                     </p>
                   </div>
                   <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-[#1267E5] group-hover:translate-x-1 transition-transform motion-reduce:transition-none">
-                    <span>View module</span>
-                    <ArrowRight size={12} aria-hidden="true" />
+                    <span {...visualField('connected-across-the-platform', 'label2')}>{text('connected-across-the-platform', 'label2')}</span>
+                    <ArrowRight size={12} aria-hidden="true" className="rtl:rotate-180" />
                   </div>
                 </Link>
               ))}
@@ -1199,22 +1199,22 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 14 — CONFIGURED AROUND YOUR REPORTING REQUIREMENTS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'configured-around-your-reporting-requirements': (
+      <section id="configured-around-your-reporting-requirements" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
-              <div className="lg:col-span-7 flex flex-col items-start text-left">
-                <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                  <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" /> CONFIGURED FOR YOUR AIRLINE
+              <div className="lg:col-span-7 flex flex-col items-start text-start">
+                <span {...visualField('configured-around-your-reporting-requirements', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                  <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" />{text('configured-around-your-reporting-requirements', 'label')}
                 </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                  Build report structures around the information your teams require.
+                <h2 {...visualField('configured-around-your-reporting-requirements', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                  {text('configured-around-your-reporting-requirements', 'heading')}
                 </h2>
-                <p className="text-base text-gray-700 leading-relaxed mb-6">
-                  Configure relevant columns, filters, templates, layouts, output formats and access responsibilities around airline reporting workflows.
+                <p {...visualField('configured-around-your-reporting-requirements', 'body')} className="text-base text-gray-700 leading-relaxed mb-6">
+                  {text('configured-around-your-reporting-requirements', 'body')}
                 </p>
 
                 <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
@@ -1234,11 +1234,11 @@ export default function ReportingAnalytics() {
                   ))}
                 </div>
 
-                <Link
+                <Link {...visualField('configured-around-your-reporting-requirements', 'link')}
                   to="/contact?intent=customization&module=reporting-analytics"
                   className="bg-[#1267E5] hover:bg-[#0E54BD] text-white font-bold px-7 py-3 rounded-lg text-sm transition-all shadow-lg shadow-[#1267E5]/25 text-center w-full sm:w-auto motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  Discuss Your Reporting Requirements
+                  {text('configured-around-your-reporting-requirements', 'link')}
                 </Link>
               </div>
 
@@ -1247,8 +1247,8 @@ export default function ReportingAnalytics() {
                 
                 <div className="flex justify-between items-start border-b border-gray-200/80 pb-3.5">
                   <div>
-                    <span className="text-[10px] font-mono tracking-widest text-[#1267E5] block uppercase font-bold">CONFIGURABLE LAYOUTS</span>
-                    <span className="text-xs font-bold text-gray-900 font-mono tracking-tight uppercase">Configurable Report Requirements</span>
+                    <span {...visualField('configured-around-your-reporting-requirements', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] block uppercase font-bold">{text('configured-around-your-reporting-requirements', 'label2')}</span>
+                    <span {...visualField('configured-around-your-reporting-requirements', 'label3')} className="text-xs font-bold text-gray-900 font-mono tracking-tight uppercase">{text('configured-around-your-reporting-requirements', 'label3')}</span>
                   </div>
                   <Settings size={16} aria-hidden="true" className="text-[#1267E5]" />
                 </div>
@@ -1261,7 +1261,7 @@ export default function ReportingAnalytics() {
                 </div>
 
                 <div className="border-t border-gray-200/80 pt-3 text-[10px] text-[#1267E5] font-mono font-semibold">
-                  <span>CONFIGURABLE REPORTING CONTEXT</span>
+                  <span {...visualField('configured-around-your-reporting-requirements', 'label4')}>{text('configured-around-your-reporting-requirements', 'label4')}</span>
                 </div>
               </div>
 
@@ -1269,20 +1269,20 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 15 — PRODUCT VISUAL */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'product-visual': (
+      <section id="product-visual" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full text-center">
             
             <div className="max-w-3xl mx-auto mb-10 text-center">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <BarChart3 size={12} className="text-[#1267E5]" aria-hidden="true" /> SEE REPORTING IN CONTEXT
+              <span {...visualField('product-visual', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <BarChart3 size={12} className="text-[#1267E5]" aria-hidden="true" />{text('product-visual', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                One configurable workspace for report structure, filters, templates and outputs.
+              <h2 {...visualField('product-visual', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('product-visual', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
-                Review selected operational information through reusable reporting workflows configured around documented airline requirements.
+              <p {...visualField('product-visual', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
+                {text('product-visual', 'body')}
               </p>
             </div>
 
@@ -1294,20 +1294,21 @@ export default function ReportingAnalytics() {
                   <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                   <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                 </div>
-                <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                  REPORTING & ANALYTICS WORKSPACE
+                <span {...visualField('product-visual', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                  {text('product-visual', 'label2')}
                 </span>
               </div>
 
               <ProductVisualFrame
-                id={REPORTING_VISUALS.reportingWorkspace.id}
-                title={REPORTING_VISUALS.reportingWorkspace.title}
-                description={REPORTING_VISUALS.reportingWorkspace.description}
-                aspectRatio={REPORTING_VISUALS.reportingWorkspace.aspectRatio}
-                alt={REPORTING_VISUALS.reportingWorkspace.alt}
-                imageUrl={REPORTING_VISUALS.reportingWorkspace.imageUrl}
-                width={REPORTING_VISUALS.reportingWorkspace.width}
-                height={REPORTING_VISUALS.reportingWorkspace.height}
+                locale={locale}
+                id={visuals.reportingWorkspace.id}
+                title={visuals.reportingWorkspace.title}
+                description={visuals.reportingWorkspace.description}
+                aspectRatio={visuals.reportingWorkspace.aspectRatio}
+                alt={visuals.reportingWorkspace.alt}
+                binding={visualImage(visuals.reportingWorkspace)} imageUrl={visuals.reportingWorkspace.imageUrl}
+                width={visuals.reportingWorkspace.width}
+                height={visuals.reportingWorkspace.height}
               >
                 {/* Subtle decorative operational graphics without fictional elements */}
                 <div className="space-y-2 pt-2">
@@ -1320,38 +1321,46 @@ export default function ReportingAnalytics() {
 
           </div>
         </section>
-
-        {/* SECTION 16 — FINAL CTA */}
-        <section id="reporting-analytics-cta-section" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-[#071B33] to-[#040E1A] text-white border-t border-[#1267E5]/30">
+    ),
+    'reporting-analytics-cta-section': (
+      <section id="reporting-analytics-cta-section" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-[#071B33] to-[#040E1A] text-white border-t border-[#1267E5]/30">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#1267E5]/20 rounded-full blur-[120px] pointer-events-none" />
           
           <div className="px-5 sm:px-8 max-w-5xl mx-auto w-full text-center relative z-10">
-            <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/20 text-[#39BFF8] border border-[#1267E5]/40 rounded-lg text-xs font-bold uppercase tracking-widest mb-5 font-mono">
-              <Radio size={12} className="text-[#39BFF8]" aria-hidden="true" /> CONNECTED AIRLINE REPORTING & ANALYTICS
+            <span {...visualField('reporting-analytics-cta-section', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/20 text-[#39BFF8] border border-[#1267E5]/40 rounded-lg text-xs font-bold uppercase tracking-widest mb-5 font-mono">
+              <Radio size={12} className="text-[#39BFF8]" aria-hidden="true" />{text('reporting-analytics-cta-section', 'label')}
             </span>
             
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-              Build reports around the way your airline operates.
+            <h2 {...visualField('reporting-analytics-cta-section', 'heading')} className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+              {text('reporting-analytics-cta-section', 'heading')}
             </h2>
-            <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
-              See how Joya Fleet can support configurable reports, reusable templates, operational filters and structured PDF, Excel and CSV outputs.
+            <p {...visualField('reporting-analytics-cta-section', 'body')} className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
+              {text('reporting-analytics-cta-section', 'body')}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto mb-6">
-              <Link
+              <Link {...visualField('reporting-analytics-cta-section', 'link')}
                 to="/contact?intent=demo&module=reporting-analytics"
                 className="bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold px-7 py-3 rounded-lg text-sm shadow-xl shadow-[#EE1C25]/25 text-center w-full sm:w-auto whitespace-nowrap focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none"
               >
-                Request a Demo
+                {text('reporting-analytics-cta-section', 'link')}
               </Link>
             </div>
 
-            <p className="text-xs text-gray-400 font-medium tracking-wide">
-              Cloud deployment • Migration assessment • Role-based training • Support under an agreed plan
+            <p {...visualField('reporting-analytics-cta-section', 'body2')} className="text-xs text-gray-400 font-medium tracking-wide">
+              {text('reporting-analytics-cta-section', 'body2')}
             </p>
           </div>
         </section>
+    ),
+  };
+  const order = new Set([...saved.keys(), ...productContent.sections.map(({ id }) => id)]);
 
-    </div>
+  return (
+    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+        {[...order].filter((id) => Object.hasOwn(blocks, id) && saved.get(id)?.visible !== false).map((id) => (
+          <Fragment key={id}>{blocks[id]}</Fragment>
+        ))}
+      </div>
   );
 }

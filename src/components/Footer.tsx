@@ -18,7 +18,7 @@ export function Footer() {
               Joya Fleet connects flight scheduling, operations, crew management, dispatch, fleet planning and reporting through configurable cloud products.
             </p>
             <p className="text-xs text-[#52667F] mt-2 font-mono">
-              Developed in Shiraz, Iran.
+              Developed in Iran.
             </p>
           </div>
           <div>

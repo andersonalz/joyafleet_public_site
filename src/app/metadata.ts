@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { getPublication } from '../content/published';
+import { PERSIAN_PAGES } from '../content/persian';
 import { DEFAULT_LOCALE, localeAlternates, localizePath, type Locale } from '../lib/locales';
 
 const primarySiteUrl = 'https://joyafleet.com';
@@ -28,7 +30,7 @@ export function createPageMetadata({
   openGraphType = 'website',
   openGraphImage,
   locale = DEFAULT_LOCALE,
-  availableLocales = [DEFAULT_LOCALE],
+  availableLocales = [locale],
 }: {
   title: string;
   description: string;
@@ -44,7 +46,7 @@ export function createPageMetadata({
   const alternates = availableLocales.length > 1
     ? {
         canonical: localizedPath,
-        languages: localeAlternates(path, availableLocales),
+        languages: { ...localeAlternates(path, availableLocales), 'x-default': localizePath(path) },
       }
     : { canonical: localizedPath };
 
@@ -68,4 +70,11 @@ export function createPageMetadata({
       images: openGraphImage ? [openGraphImage] : undefined,
     },
   };
+}
+
+export async function createManagedPageMetadata(options: Parameters<typeof createPageMetadata>[0]) {
+  const { path, locale = DEFAULT_LOCALE } = options;
+  const otherLocale = locale === 'fa' ? 'en' : 'fa';
+  const alternate = Object.hasOwn(PERSIAN_PAGES, path) && !(await getPublication(path, otherLocale)).withdrawn;
+  return createPageMetadata({ ...options, availableLocales: alternate ? ['en', 'fa'] : [locale] });
 }

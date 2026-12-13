@@ -1,0 +1,260 @@
+import type { ContentDocument } from './site-contract';
+import { PLATFORM_WORKFLOW_COPY } from './workflow-copy';
+
+export const PLATFORM_CONTENT: ContentDocument = {
+  title: 'JoyaFleet Products | Flight Management Software for Aviation Operations',
+  description: 'Explore JoyaFleet Flight Management products for flight scheduling, flight operations, dispatch workflows, crew management, fleet visibility, reporting and aviation integrations.',
+  sections: [
+    {
+      "id": "hero",
+      "visible": true,
+      "fields": {
+        "link": "Home",
+        "label": "Products Overview",
+        "label2": " FLIGHT MANAGEMENT SOFTWARE PRODUCTS",
+        "heading": "Flight Management Software",
+        "heading2": "for Connected Flight Operations",
+        "body": "JoyaFleet connects the complete flight lifecycle through cloud-based products — from scheduling and operational coordination to crew management, dispatch workflows, flight records and reporting.",
+        "body2": "Give aviation teams a shared operational view as flights move from planning to execution and reporting.",
+        "link2": "Request a Products Demo",
+        "text": "Explore the Modules",
+        "body3": "Cloud Products • Flight Operations • Crew & Dispatch • Operational Reporting",
+        "label3": "ARCHITECTURE LAYER",
+        "label4": "JoyaFleet Connected Network",
+        "label5": "LIVE HUB",
+        "label6": "Flight Scheduling",
+        "label7": "Operations",
+        "label8": "Dispatch",
+        "label9": "Reporting & Analytics",
+        "label10": "Fleet Planning",
+        "label11": "Crew Management",
+        "label12": "JOYA",
+        "label13": "FLEET",
+        "label14": "CONNECTED OPERATIONAL WORKFLOW • ALL MODULES SYNCHRONIZED"
+      },
+      "images": {}
+    },
+    {
+      "id": "platform-architecture",
+      "visible": true,
+      "fields": {
+        "label": "CONNECTED FLIGHT LIFECYCLE",
+        "heading": "Connect every stage of the flight lifecycle.",
+        "body": "JoyaFleet connects schedules, trips, aircraft information, crew activity, dispatch workflows, flight records and reporting into a shared operational environment.",
+        "subheading": "Connected Operational Context",
+        "body2": "Keep schedule, trip, aircraft, crew and operational information connected across daily flight workflows.",
+        "subheading2": "Fewer Disconnected Processes",
+        "body3": "Reduce fragmented operational processes by connecting information across planning, dispatch and reporting activities.",
+        "subheading3": "More Consistent Visibility",
+        "body4": "Provide management and operational teams with clearer visibility into current activities and completed flight records.",
+        "label2": "AIRCRAFT WORKFLOW HUB",
+        "label3": "Connected Operational Map",
+        "label4": "Schedule",
+        "label5": "Trips",
+        "label6": "Aircraft",
+        "label7": "Crew & FTL",
+        "label8": "CENTER",
+        "label9": "JoyaFleet",
+        "label10": "Dispatch",
+        "label11": "Flight Records",
+        "label12": "Reports",
+        "label13": "Integrations",
+        "body5": "SHARED CORE SERVICES • ELIMINATING ISOLATED DATA SILOS"
+      },
+      "images": {}
+    },
+    {
+      "id": "platform-modules",
+      "visible": true,
+      "fields": {
+        "label": "CORE PRODUCTS MODULES",
+        "heading": "Built around the operational lifecycle.",
+        "body": "Each module supports a specific part of flight operations while remaining connected to the wider products.",
+        "label2": "OPERATIONAL VALUE",
+        "label3": "JoyaFleet",
+        "label4": "JOYAFLEET PRODUCT WORKSPACE",
+        "label5": "JOYAFLEET PRODUCT WORKSPACE",
+        "label6": "CONNECTED OPERATIONAL CONTEXT",
+        "platformModules.1.title": "Flight Scheduling",
+        "platformModules.1.description": "Plan recurring and ad-hoc flights with aircraft context, routes, time zones and draft-to-published scheduling workflows.",
+        "platformModules.1.points.1": "Recurring and ad-hoc flight schedules",
+        "platformModules.1.points.2": "Aircraft and route assignment",
+        "platformModules.1.points.3": "Bulk schedule updates",
+        "platformModules.1.points.4": "Draft and published planning workflows",
+        "platformModules.2.title": "Operations & Dispatch",
+        "platformModules.2.description": "Support OCC and dispatch teams with connected trip management, operational checks, dispatch workflows and flight execution records.",
+        "platformModules.2.points.1": "Multi-leg trip management",
+        "platformModules.2.points.2": "Operational checklists and records",
+        "platformModules.2.points.3": "Dispatch release workflows",
+        "platformModules.2.points.4": "Actual times, delays, fuel and journey records",
+        "platformModules.3.title": "Crew Management & FTL",
+        "platformModules.3.description": "Coordinate crew planning, assignments, qualifications, endorsements and FTL-related operational visibility.",
+        "platformModules.3.points.1": "Crew schedules and duty planning",
+        "platformModules.3.points.2": "Flight assignments",
+        "platformModules.3.points.3": "Qualifications and endorsements",
+        "platformModules.3.points.4": "FTL, duty and rest visibility",
+        "platformModules.4.title": "Fleet & Maintenance Planning",
+        "platformModules.4.description": "Maintain aircraft operational visibility through aircraft profiles, availability information, scheduled maintenance events and supporting records.",
+        "platformModules.4.points.1": "Operational aircraft profiles",
+        "platformModules.4.points.2": "Aircraft availability and status",
+        "platformModules.4.points.3": "Scheduled maintenance events",
+        "platformModules.4.points.4": "AOG periods, work orders and supporting records",
+        "platformModules.5.title": "Reporting & Analytics",
+        "platformModules.5.description": "Transform connected operational data into configurable reports for management and operational teams.",
+        "platformModules.5.points.1": "Flexible report filters",
+        "platformModules.5.points.2": "Reusable report templates",
+        "platformModules.5.points.3": "Configurable layouts",
+        "platformModules.5.points.4": "PDF, Excel and CSV exports",
+        "platformModules.6.title": "Integrations",
+        "platformModules.6.description": "Extend JoyaFleet workflows through supported aviation integrations, communication channels and scoped custom integration projects.",
+        "platformModules.6.points.1": "Skyputer and CAO IRI configurable add-ons",
+        "platformModules.6.points.2": "Configurable SMS and email channels",
+        "platformModules.6.points.3": "Weather systems through scoped custom integration",
+        "platformModules.6.points.4": "Accounting systems through scoped custom integration",
+        "visual-scheduling.title": "JoyaFleet Flight Scheduling Interface",
+        "visual-scheduling.description": "Visual schedule planning with recurring and ad-hoc flights, aircraft context, time zones and draft or published states.",
+        "visual-scheduling.alt": "Product visual reserved for the JoyaFleet flight scheduling interface",
+        "visual-operations.title": "JoyaFleet Operations & Dispatch Interface",
+        "visual-operations.description": "Operational trips, assignments, dispatch release workflows, actual times and journey records.",
+        "visual-operations.alt": "Product visual reserved for the JoyaFleet operations and dispatch interface",
+        "visual-crew.title": "JoyaFleet Crew Planning & FTL Interface",
+        "visual-crew.description": "Crew schedules, duties, qualifications, endorsements and FTL visibility.",
+        "visual-crew.alt": "Product visual reserved for the JoyaFleet crew management and FTL interface",
+        "visual-fleet.title": "JoyaFleet Fleet & Maintenance Planning Interface",
+        "visual-fleet.description": "Aircraft operational profiles, availability, scheduled maintenance, AOG periods and work orders.",
+        "visual-fleet.alt": "Product visual reserved for the JoyaFleet fleet and maintenance planning interface",
+        "visual-reporting.title": "JoyaFleet Reporting & Analytics Interface",
+        "visual-reporting.description": "Configurable report filters, reusable templates and PDF, Excel or CSV outputs.",
+        "visual-reporting.alt": "Product visual reserved for the JoyaFleet reporting and analytics interface",
+        "visual-integrations.title": "JoyaFleet Integration Architecture",
+        "visual-integrations.description": "A visual connection map for Skyputer, CAO IRI, SMS and email channels, with space for separately assessed custom integrations.",
+        "visual-integrations.alt": "Product visual reserved for the JoyaFleet integration architecture"
+      },
+      "images": {
+        "visual-scheduling": {
+          "src": "/images/flight-scheduling-interface.png",
+          "alt": "Product visual reserved for the JoyaFleet flight scheduling interface",
+          "width": 1920,
+          "height": 909
+        },
+        "visual-operations": {
+          "src": "/images/flight-watch-interface.png",
+          "alt": "Product visual reserved for the JoyaFleet operations and dispatch interface",
+          "width": 1920,
+          "height": 908
+        },
+        "visual-crew": {
+          "src": "/images/crew-planning-interface.png",
+          "alt": "Product visual reserved for the JoyaFleet crew management and FTL interface",
+          "width": 1920,
+          "height": 900
+        },
+        "visual-fleet": {
+          "src": "/images/fleet-maintenance-interface.png",
+          "alt": "Product visual reserved for the JoyaFleet fleet and maintenance planning interface",
+          "width": 1920,
+          "height": 902
+        },
+        "visual-reporting": {
+          "src": "/images/reports-interface-1920.webp",
+          "alt": "Product visual reserved for the JoyaFleet reporting and analytics interface",
+          "width": 1920,
+          "height": 910
+        }
+      }
+    },
+    {
+      "id": "workflow",
+      "visible": true,
+      "fields": {
+        ...PLATFORM_WORKFLOW_COPY,
+        "workflowStages.1.title": "Schedule",
+        "workflowStages.1.text": "Create recurring and ad-hoc flight schedules.",
+        "workflowStages.2.title": "Build the Trip",
+        "workflowStages.2.text": "Prepare operational trip and route information.",
+        "workflowStages.3.title": "Coordinate Aircraft & Crew",
+        "workflowStages.3.text": "Align aircraft availability, crew assignments and operational requirements.",
+        "workflowStages.4.title": "Dispatch",
+        "workflowStages.4.text": "Complete structured dispatch checks and release workflows.",
+        "workflowStages.5.title": "Record the Flight",
+        "workflowStages.5.text": "Capture actual times, delays, fuel information and journey records.",
+        "workflowStages.6.title": "Report",
+        "workflowStages.6.text": "Generate configurable operational reports and exports."
+      },
+      "images": {}
+    },
+    {
+      "id": "role-based-platform-experience",
+      "visible": true,
+      "fields": {
+        "label": "PRODUCTS. DIFFERENT OPERATIONAL ROLES.",
+        "heading": "Give every team the information relevant to its responsibilities.",
+        "body": "JoyaFleet supports configurable access and role-based operational workflows across management and airline departments.",
+        "label2": "OPERATIONAL ROLE",
+        "label3": "PRIMARY INTERFACE CONNECTIONS",
+        "roleGroups.1.title": "Executive Management",
+        "roleGroups.1.description": "Review operational visibility, fleet information and configurable reporting.",
+        "roleGroups.2.title": "OCC Management",
+        "roleGroups.2.description": "Monitor flight activity, operational records, dispatch workflows and daily coordination.",
+        "roleGroups.3.title": "Operations & Flight Planning",
+        "roleGroups.3.description": "Manage schedules, trips, operational details and daily flight activities.",
+        "roleGroups.4.title": "Dispatch",
+        "roleGroups.4.description": "Work with trip information, dispatch checks, release workflows and flight records.",
+        "roleGroups.5.title": "Crew Planning & Flight Crew",
+        "roleGroups.5.description": "Coordinate crew schedules, assignments, qualifications, endorsements and FTL visibility."
+      },
+      "images": {}
+    },
+    {
+      "id": "configuration-and-control",
+      "visible": true,
+      "fields": {
+        "label": "CONFIGURED AROUND YOUR OPERATION",
+        "heading": "Configured Around Your Operation",
+        "body": "Configure workflows, user access, operational settings, reports and supported integrations around your operational structure and requirements.",
+        "link": "Discuss Your Requirements",
+        "capabilityCards.1.title": "Configurable Workflows",
+        "capabilityCards.1.text": "Adapt selected operational workflows and products settings around operational requirements.",
+        "capabilityCards.2.title": "Granular Access Control",
+        "capabilityCards.2.text": "Manage users, groups and permissions according to operational responsibilities.",
+        "capabilityCards.3.title": "Flexible Reporting",
+        "capabilityCards.3.text": "Create reusable reports, filters and output templates.",
+        "capabilityCards.4.title": "Tailored Integrations",
+        "capabilityCards.4.text": "Support scoped integration projects based on requirements and available APIs."
+      },
+      "images": {}
+    },
+    {
+      "id": "platform-implementation-support",
+      "visible": true,
+      "fields": {
+        "label": "STRUCTURED PRODUCTS ADOPTION",
+        "heading": "Support your team through configuration, migration preparation, training and deployment.",
+        "body": "Our implementation process is structured around operational discovery, products configuration, data migration, role-based training and supported go-live.",
+        "body2": "Implementation timelines are tailored to the scale of the airline, migration requirements and level of customization.",
+        "link": "Request a Products Demo",
+        "supportPoints.1.title": "Operational Discovery",
+        "supportPoints.1.text": "Understand operational structure, workflows, departments and implementation priorities.",
+        "supportPoints.2.title": "Configuration & Migration",
+        "supportPoints.2.text": "Configure the products and prepare relevant operational data for structured migration.",
+        "supportPoints.3.title": "Role-Based Training",
+        "supportPoints.3.text": "Train management, operations, flight planning, dispatch, crew and system administrators.",
+        "supportPoints.4.title": "Ongoing Support",
+        "supportPoints.4.text": "Support implementation, user adoption and operational requirements according to the agreed customer support plan."
+      },
+      "images": {}
+    },
+    {
+      "id": "product-cta-section",
+      "visible": true,
+      "fields": {
+        "label": "TAILORED PRODUCT EVALUATION",
+        "heading": "See how JoyaFleet can support your flight operations.",
+        "body": "Discuss your operational workflows, current processes and requirements with the JoyaFleet team.",
+        "link": "Request a Demo",
+        "body2": "Cloud deployment • Migration assessment • Role-based training • Support under an agreed plan"
+      },
+      "images": {}
+    }
+  ],
+};

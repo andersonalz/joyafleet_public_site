@@ -3,6 +3,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from './RouterLink';
+import { PersianLanguageLink } from './PersianLanguageLink';
+import { DEFAULT_NAVIGATION, navigationBrand } from '../content/navigation';
+import type { ContentDocument, ContentLocale, MenuItem } from '../content/site-contract';
 import { 
   Menu, 
   X, 
@@ -26,13 +29,48 @@ const logoImage = {
   height: 36,
 };
 
-export function Navbar() {
+function navigationLinks(items: MenuItem[]): MenuItem[] {
+  return items.flatMap((item) => [item, ...navigationLinks(item.children ?? [])]);
+}
+
+function LocalizedSubmenu({ item, mobile = false, onNavigate }: {
+  item: MenuItem;
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
+  if (!item.children?.length) {
+    return <Link to={item.href} onClick={onNavigate} className="block rounded-lg px-3 py-2 hover:bg-white/10">{item.label}</Link>;
+  }
+  return (
+    <details className="relative">
+      <summary className="cursor-pointer rounded-lg px-3 py-2 hover:bg-white/10">{item.label}</summary>
+      <div className={mobile ? 'ms-3 border-s border-sky-200/20 ps-2'
+        : 'absolute start-0 top-full z-50 mt-2 min-w-52 rounded-xl border border-sky-200/20 bg-[#071f45] p-2 shadow-2xl'}>
+        <Link to={item.href} onClick={onNavigate} className="block rounded-lg px-3 py-2 hover:bg-white/10">{item.label}</Link>
+        {item.children.map((child) => <LocalizedSubmenu key={child.id} item={child} mobile onNavigate={onNavigate} />)}
+      </div>
+    </details>
+  );
+}
+
+export function Navbar({ locale = 'en', navigation }: { locale?: ContentLocale; navigation?: ContentDocument }) {
+  const rtl = locale === 'fa';
+  const home = rtl ? '/fa' : '/';
+  const products = rtl ? '/fa/products' : '/products';
+  const items = navigation?.navigation ?? DEFAULT_NAVIGATION.fa;
+  const productMenu = items.find((item) => item.id === 'products');
+  const updates = rtl ? items.find((item) => item.id === 'updates') : { href: '/updates', label: 'Updates' };
+  const demo = rtl ? items.find((item) => item.id === 'demo' || item.href === '/fa/contact?intent=demo')
+    : { href: '/contact?intent=demo', label: 'Request a Demo' };
+  const brand = navigationBrand(locale, navigation);
+  const customBrand = rtl && navigation?.sections.some(({ id }) => id === 'brand');
+  const closeLabel = rtl ? 'بستن منو' : 'Close navigation menu';
   const [menuOpen, setMenuOpen] = useState(false);
   const [productDropdownOpen, setProductDropdownOpen] = useState(false);
   const [mobileProductExpanded, setMobileProductExpanded] = useState(true);
   const [isLogoFlightActive, setIsLogoFlightActive] = useState(false);
   const pathname = usePathname() ?? '/';
-  const prefetch = pathname === '/' ? false : undefined;
+  const prefetch = pathname === home ? false : undefined;
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -41,7 +79,7 @@ export function Navbar() {
   const logoFlightTimeout = useRef<NodeJS.Timeout | null>(null);
   const prevMenuOpen = useRef(menuOpen);
 
-  const productModules = [
+  const englishModules = [
     {
       name: 'Products Overview',
       path: '/products',
@@ -92,7 +130,18 @@ export function Navbar() {
     },
   ];
 
-  const otherNavItems = [
+  const productModules = rtl
+    ? navigationLinks(productMenu?.children ?? []).map((item) => ({
+      name: item.label,
+      path: item.href,
+      desc: '',
+      icon: englishModules.find((module) => `/fa${module.path}` === item.href)?.icon ?? Layers,
+    }))
+    : englishModules;
+  const otherNavItems = rtl
+    ? items.filter((item) => item !== productMenu && item !== updates && item !== demo)
+      .map((item) => ({ name: item.label, path: item.href, submenu: item.children?.length ? item : undefined }))
+    : [
     { name: 'Solutions', path: '/solutions' },
     { name: 'Security', path: '/security' },
     { name: 'Mobile App', path: '/our-apps' },
@@ -217,25 +266,28 @@ export function Navbar() {
   };
 
   const isProductActive = 
-    pathname === '/products' ||
-    pathname.startsWith('/products/');
+    pathname === products || pathname.startsWith(`${products}/`);
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 bg-[#061b3a]/94 backdrop-blur-xl border-b border-sky-300/20 shadow-[0_8px_28px_rgba(1,14,36,0.34)] pointer-events-auto">
-        <Link prefetch={prefetch}
-          to="/" 
-          aria-label="Animate the Joya Fleet logo"
+      <nav aria-label={rtl ? 'منوی اصلی' : undefined} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 bg-[#061b3a]/94 backdrop-blur-xl border-b border-sky-300/20 shadow-[0_8px_28px_rgba(1,14,36,0.34)] pointer-events-auto">
+        <div className="shrink-0">{(!rtl || brand.visible) && <Link prefetch={prefetch}
+          to={home}
+          aria-label={rtl ? 'صفحهٔ اصلی جویا فلیت' : 'Animate the Joya Fleet logo'}
           className="flex items-center rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]"
           onClick={(event) => {
+            if (rtl) return;
             event.preventDefault();
             playLogoAssembly();
           }}
         >
-          <span className={`relative block h-8 w-[91px] transition-opacity duration-300 sm:h-9 sm:w-[103px] ${isLogoFlightActive ? 'opacity-0' : 'opacity-100'}`}>
+          {customBrand ? <span className="flex items-center gap-2 text-sm font-bold text-white">
+            {brand.images.logo && <img {...brand.images.logo} className="h-8 w-auto max-w-28 object-contain" />}
+            {String(brand.fields.label ?? '')}
+          </span> : <span className={`relative block h-8 w-[91px] transition-opacity duration-300 sm:h-9 sm:w-[103px] ${isLogoFlightActive ? 'opacity-0' : 'opacity-100'}`}>
             <img
               {...logoImage}
-              alt="Joya Fleet"
+              alt={rtl ? 'جویا فلیت' : 'Joya Fleet'}
               className="absolute inset-0 h-full w-auto"
             />
             <img
@@ -244,8 +296,8 @@ export function Navbar() {
               aria-hidden="true"
               className="absolute inset-0 h-full w-auto brightness-0 invert [-webkit-clip-path:inset(0_23%_0_0)] [clip-path:inset(0_23%_0_0)]"
             />
-          </span>
-        </Link>
+          </span>}
+        </Link>}</div>
 
         {isLogoFlightActive && (
           <div className="joya-launch-sequence" aria-hidden="true">
@@ -260,7 +312,7 @@ export function Navbar() {
 
         <div className="hidden xl:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-xl border border-sky-200/20 bg-white/10 px-2 py-1.5 shadow-[0_8px_20px_rgba(0,10,33,0.2)] backdrop-blur-md">
           {/* Product Dropdown */}
-          <div 
+          {(!rtl || !!productMenu?.children?.length) && <div
             ref={dropdownRef}
             className="relative"
             onMouseEnter={handleMouseEnter}
@@ -278,7 +330,7 @@ export function Navbar() {
                   : 'text-sky-100/85 hover:bg-white/10 hover:text-white'
               }`}
             >
-              <span>Products</span>
+              <span>{rtl ? productMenu?.label : 'Products'}</span>
               <ChevronDown 
                 size={14} 
                 className={`transition-transform duration-200 ${productDropdownOpen ? 'rotate-180' : ''}`} 
@@ -291,8 +343,8 @@ export function Navbar() {
                 className="absolute top-full left-1/2 z-50 mt-3 w-[380px] -translate-x-1/2 rounded-xl border border-sky-200/20 bg-[#071f45]/98 p-2.5 shadow-2xl backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 sm:w-[420px]"
               >
                 <div className="mb-1 flex items-center justify-between border-b border-sky-100/15 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-sky-100/70">
-                  <span>Products</span>
-                  <span className="font-mono text-[10px] font-normal text-sky-100/55">7 Sections</span>
+                  <span>{rtl ? productMenu?.label : 'Products'}</span>
+                  <span className="font-mono text-[10px] font-normal text-sky-100/55">{rtl ? `${new Intl.NumberFormat('fa').format(productModules.length)} بخش` : '7 Sections'}</span>
                 </div>
 
                 <div className="flex flex-col gap-0.5">
@@ -300,7 +352,7 @@ export function Navbar() {
                     const Icon = item.icon;
                     const isActive = 
                       pathname === item.path ||
-                      item.path === '/products' && pathname === '/products';
+                      item.path === products && pathname === products;
 
                     return (
                       <Link prefetch={prefetch}
@@ -320,14 +372,14 @@ export function Navbar() {
                         }`}>
                           <Icon size={16} aria-hidden="true" />
                         </div>
-                        <div className="flex flex-col text-left">
+                        <div className="flex flex-col text-start">
                           <span className="text-xs font-bold tracking-tight leading-snug flex items-center gap-1.5">
                             {item.name}
-                            {item.path === '/products' && (
+                            {item.path === products && (
                               <span className={`text-[9px] font-mono uppercase px-1.5 py-0.2 rounded ${
                                 isActive ? 'bg-white/20 text-white' : 'bg-sky-300/15 text-sky-200'
                               }`}>
-                                Overview
+                                {rtl ? 'معرفی' : 'Overview'}
                               </span>
                             )}
                           </span>
@@ -343,10 +395,17 @@ export function Navbar() {
                 </div>
               </div>
             )}
-          </div>
+          </div>}
+          {rtl && productMenu && !productMenu.children?.length &&
+            <LocalizedSubmenu item={productMenu} />}
 
           {/* Other Nav Items */}
           {otherNavItems.map((item) => {
+            if ('submenu' in item && item.submenu) {
+              return <div key={item.submenu.id} className="text-sm font-semibold text-sky-100/85">
+                <LocalizedSubmenu item={item.submenu} />
+              </div>;
+            }
             const isActive = pathname === item.path;
             return (
               <Link prefetch={prefetch}
@@ -366,24 +425,25 @@ export function Navbar() {
         </div>
 
         <div className="hidden xl:flex items-center gap-2.5">
-          <Link prefetch={prefetch}
-            to="/updates"
+          {updates && <Link prefetch={prefetch}
+            to={updates.href}
             className={`text-sm font-semibold px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
-              pathname.startsWith('/updates')
+              pathname.startsWith(updates.href)
                 ? 'bg-white/20 text-white shadow-xs'
                 : 'border border-sky-200/20 bg-white/10 text-sky-50 hover:bg-white/15 hover:text-white'
             }`}
           >
             <Sparkles size={14} className="text-[#39BFF8]" />
-            <span>Updates</span>
-          </Link>
+            <span>{updates.label}</span>
+          </Link>}
 
-          <Link prefetch={prefetch}
-            to="/contact?intent=demo" 
+          <PersianLanguageLink locale={locale} className="rounded-lg px-2 py-2 text-sm font-semibold text-sky-50 hover:bg-white/15" />
+          {demo && <Link prefetch={prefetch}
+            to={demo.href}
             className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-sm font-semibold px-5 py-2 rounded-lg flex items-center gap-2 border border-[#EE1C25] transition-all pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"
           >
-            Request a Demo
-          </Link>
+            {demo.label}
+          </Link>}
         </div>
 
         <button
@@ -391,7 +451,7 @@ export function Navbar() {
           type="button"
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation-menu"
-          aria-label="Toggle navigation menu"
+          aria-label={rtl ? 'باز و بسته کردن منو' : 'Toggle navigation menu'}
           className="xl:hidden rounded-lg p-1.5 text-sky-50 transition-colors hover:bg-white/10 pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]"
           onClick={() => setMenuOpen(!menuOpen)}
         >
@@ -403,49 +463,49 @@ export function Navbar() {
         <>
           <button
             type="button"
-            aria-label="Close navigation menu"
+            aria-label={closeLabel}
             className="fixed inset-0 z-40 bg-[#020e22]/65 backdrop-blur-[2px] xl:hidden"
             onClick={() => setMenuOpen(false)}
           />
           <div
             ref={mobileMenuRef}
             id="mobile-navigation-menu"
-            className="fixed inset-y-0 right-0 z-[60] flex w-[min(23rem,calc(100vw-2rem))] flex-col gap-2 overflow-y-auto border-l border-sky-200/20 bg-[#061b3a]/98 px-5 py-6 shadow-[-16px_0_36px_rgba(0,10,33,0.4)] backdrop-blur-xl animate-in slide-in-from-right duration-200 pointer-events-auto xl:hidden"
+            className="fixed inset-y-0 end-0 z-[60] flex w-[min(23rem,calc(100vw-2rem))] flex-col gap-2 overflow-y-auto border-s border-sky-200/20 bg-[#061b3a]/98 px-5 py-6 shadow-[-16px_0_36px_rgba(0,10,33,0.4)] backdrop-blur-xl animate-in ltr:slide-in-from-right rtl:slide-in-from-left duration-200 pointer-events-auto xl:hidden"
           >
           <div className="mb-2 flex items-center justify-between border-b border-sky-100/15 pb-4">
-            <span className="text-sm font-bold uppercase tracking-[0.16em] text-sky-100">Navigation</span>
+            <span className="text-sm font-bold uppercase tracking-[0.16em] text-sky-100">{rtl ? 'منوی اصلی' : 'Navigation'}</span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              aria-label="Close navigation menu"
+              aria-label={closeLabel}
               className="rounded-lg p-1.5 text-sky-50 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200"
             >
               <X size={20} aria-hidden="true" />
             </button>
           </div>
           <Link prefetch={prefetch}
-            to="/"
+            to={home}
             onClick={() => setMenuOpen(false)}
-            aria-current={pathname === '/' ? 'page' : undefined}
-            className={`border-b border-sky-100/15 py-3 text-left text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a] ${
-              pathname === '/'
-                ? 'border-l-2 border-sky-300 pl-2 font-bold text-white'
+            aria-current={pathname === home ? 'page' : undefined}
+            className={`border-b border-sky-100/15 py-3 text-start text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a] ${
+              pathname === home
+                ? 'border-s-2 border-sky-300 ps-2 font-bold text-white'
                 : 'text-sky-100/75 hover:text-white'
             }`}
           >
-            Home
+            {rtl ? 'صفحهٔ اصلی' : 'Home'}
           </Link>
           {/* Mobile Product Accordion */}
-          <div className="border-b border-sky-100/15 pb-2">
+          {(!rtl || !!productMenu?.children?.length) && <div className="border-b border-sky-100/15 pb-2">
             <button
               type="button"
               onClick={() => setMobileProductExpanded(!mobileProductExpanded)}
               className="flex w-full items-center justify-between py-2.5 text-base font-bold text-white focus-visible:outline-none"
             >
               <span className="flex items-center gap-2">
-                <span>Products</span>
+                <span>{rtl ? productMenu?.label : 'Products'}</span>
                 <span className="rounded-md bg-sky-300/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-200">
-                  7 Modules
+                  {rtl ? `${new Intl.NumberFormat('fa').format(productModules.length)} ماژول` : '7 Modules'}
                 </span>
               </span>
               <ChevronDown 
@@ -455,12 +515,12 @@ export function Navbar() {
             </button>
 
             {mobileProductExpanded && (
-              <div className="my-1 ml-1 mt-1 flex flex-col gap-1 border-l-2 border-sky-200/20 pl-3">
+              <div className="my-1 ms-1 mt-1 flex flex-col gap-1 border-s-2 border-sky-200/20 ps-3">
                 {productModules.map((item) => {
                   const Icon = item.icon;
                   const isActive = 
                     pathname === item.path ||
-                    item.path === '/products' && pathname === '/products';
+                    item.path === products && pathname === products;
                   return (
                     <Link prefetch={prefetch}
                       key={item.name}
@@ -479,10 +539,17 @@ export function Navbar() {
                 })}
               </div>
             )}
-          </div>
+          </div>}
+          {rtl && productMenu && !productMenu.children?.length &&
+            <LocalizedSubmenu item={productMenu} mobile onNavigate={() => setMenuOpen(false)} />}
 
           {/* Other Nav Items */}
           {otherNavItems.map((item) => {
+            if ('submenu' in item && item.submenu) {
+              return <div key={item.submenu.id} className="border-b border-sky-100/15 text-base font-semibold text-sky-100/85">
+                <LocalizedSubmenu item={item.submenu} mobile onNavigate={() => setMenuOpen(false)} />
+              </div>;
+            }
             const isActive = pathname === item.path;
             return (
               <Link prefetch={prefetch}
@@ -490,9 +557,9 @@ export function Navbar() {
                 to={item.path}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`border-b border-sky-100/15 py-3 text-left text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a] ${
+                className={`border-b border-sky-100/15 py-3 text-start text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a] ${
                   isActive 
-                    ? 'border-l-2 border-sky-300 pl-2 font-bold text-white'
+                    ? 'border-s-2 border-sky-300 ps-2 font-bold text-white'
                     : 'text-sky-100/75 hover:text-white'
                 }`}
               >
@@ -501,32 +568,34 @@ export function Navbar() {
             );
           })}
 
-          <Link prefetch={prefetch}
-            to="/updates"
+          {updates && <Link prefetch={prefetch}
+            to={updates.href}
             onClick={() => setMenuOpen(false)}
-            aria-current={pathname.startsWith('/updates') ? 'page' : undefined}
-            className={`flex items-center justify-between border-b border-sky-100/15 py-3 text-left text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a] ${
-              pathname.startsWith('/updates')
-                ? 'border-l-2 border-sky-300 pl-2 font-bold text-white'
+            aria-current={pathname.startsWith(updates.href) ? 'page' : undefined}
+            className={`flex items-center justify-between border-b border-sky-100/15 py-3 text-start text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a] ${
+              pathname.startsWith(updates.href)
+                ? 'border-s-2 border-sky-300 ps-2 font-bold text-white'
                 : 'text-sky-100/75 hover:text-white'
             }`}
           >
             <span className="flex items-center gap-2">
               <Sparkles size={16} className="text-[#39BFF8]" />
-              <span>Updates</span>
+              <span>{updates.label}</span>
             </span>
             <span className="rounded-md bg-sky-300/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-sky-200">
-              New Releases
+              {rtl ? 'نسخه‌های تازه' : 'New Releases'}
             </span>
-          </Link>
+          </Link>}
 
-          <Link prefetch={prefetch}
-            to="/contact?intent=demo" 
+          <PersianLanguageLink locale={locale} onClick={() => setMenuOpen(false)}
+            className="rounded-lg px-4 py-3 text-sm font-semibold text-sky-50 hover:bg-white/15" />
+          {demo && <Link prefetch={prefetch}
+            to={demo.href}
             onClick={() => setMenuOpen(false)} 
             className="mt-4 bg-[#EE1C25] hover:bg-[#D4151D] text-white text-sm font-semibold py-3 rounded-lg flex items-center justify-center border border-[#EE1C25] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"
           >
-            Request a Demo
-          </Link>
+            {demo.label}
+          </Link>}
           </div>
         </>
       )}

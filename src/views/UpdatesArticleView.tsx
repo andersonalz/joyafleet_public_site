@@ -3,14 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { visualField } from '../content/visual-binding';
+import NextLink from 'next/link';
 import Link from '../components/RouterLink';
 import { HeroBackground } from '../components/HeroBackground';
 import { UpdateShareAction } from '../components/UpdateShareAction';
 import { Calendar, ExternalLink, ArrowLeft, CheckCircle2, Settings as SettingsIcon, UserCheck, CalendarRange, Layers, Terminal, ChevronRight } from 'lucide-react';
-import { RELEASE_UPDATES } from '../content/updates';
+import { RELEASE_UPDATES, type UpdateRelease } from '../content/updates';
 
-export function UpdatesArticleView({ slug }: { slug: string }) {
-  const updateDetail = RELEASE_UPDATES.find((update) => update.slug === slug || update.id === slug);
+export function UpdatesArticleView({ slug, release, releases = RELEASE_UPDATES, alternate, locale = 'en' }: {
+  slug: string;
+  release?: UpdateRelease;
+  releases?: UpdateRelease[];
+  alternate?: string;
+  locale?: 'en' | 'fa';
+}) {
+  const fa = locale === 'fa';
+  const updateDetail = release ?? releases.find((update) => update.slug === slug || update.id === slug);
   const getSectionIcon = (key: string) => {
     switch (key.toUpperCase()) {
       case 'SETTINGS': return <SettingsIcon className="text-blue-500" size={20} />;
@@ -26,23 +35,23 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
               <Terminal size={32} />
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-950 mb-3">
-              Release Update Not Found
+              {fa ? 'نسخه پیدا نشد' : 'Release Update Not Found'}
             </h1>
             <p className="text-sm sm:text-base text-gray-600 mb-8 max-w-md">
-              The requested version release notes could not be found.
+              {fa ? 'یادداشت انتشار نسخهٔ درخواستی پیدا نشد.' : 'The requested version release notes could not be found.'}
             </p>
             <Link
               to="/updates"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gray-950 text-white font-bold text-sm hover:bg-gray-800 transition-colors"
             >
-              <ArrowLeft size={16} />
-              <span>Return to All System Updates</span>
+              <ArrowLeft size={16} className="rtl:rotate-180" />
+              <span>{fa ? 'بازگشت به همهٔ به‌روزرسانی‌ها' : 'Return to All System Updates'}</span>
             </Link>
           </div>
         );
       }
 
-      const otherReleases = RELEASE_UPDATES.filter(u => u.id !== updateDetail.id);
+      const otherReleases = releases.filter(u => u.id !== updateDetail.id);
 
       return (
         <div className="w-full pointer-events-auto bg-transparent min-h-screen pt-28 sm:pt-36 pb-24 relative isolate">
@@ -56,8 +65,9 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-gray-200 text-gray-800 hover:text-gray-950 hover:bg-white text-xs sm:text-sm font-bold transition-all shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
               >
                 <ArrowLeft size={16} />
-                <span>Back to All System Updates</span>
+                <span>{fa ? 'همهٔ به‌روزرسانی‌ها' : 'Back to All System Updates'}</span>
               </Link>
+              {alternate && <NextLink href={alternate} hrefLang={fa ? 'en' : 'fa'} lang={fa ? 'en' : 'fa'} className="font-semibold text-blue-800 underline">{fa ? 'English' : 'فارسی'}</NextLink>}
 
               {/* EXTERNAL LINK TO JOYA WIKI */}
               <a
@@ -66,7 +76,7 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/90 text-gray-950 font-extrabold text-xs sm:text-sm hover:bg-amber-300 transition-all shadow-xs"
               >
-                <span>View on JoyaWiki</span>
+                <span>{fa ? 'مشاهده در جویاویکی' : 'View on JoyaWiki'}</span>
                 <ExternalLink size={14} />
               </a>
             </div>
@@ -95,18 +105,18 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                     </span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                  <h1 {...visualField('$document', 'title')} className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-6 leading-tight">
                     {updateDetail.title}
                   </h1>
 
-                  <p className="text-sm sm:text-lg text-gray-300 leading-relaxed mb-8">
+                  <p {...visualField('$document', 'description')} className="text-sm sm:text-lg text-gray-300 leading-relaxed mb-8">
                     {updateDetail.summary}
                   </p>
 
                   {/* ACTION BAR & EXTERNAL LINK */}
                   <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-6">
                     <div className="flex items-center gap-2 text-xs text-gray-400 font-mono">
-                      <span>Official Release Documentation</span>
+                      <span>{fa ? 'مستندات رسمی انتشار' : 'Official Release Documentation'}</span>
                       <span>•</span>
                       <a
                         href="https://joyawiki.com"
@@ -118,7 +128,7 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                       </a>
                     </div>
 
-                    <UpdateShareAction />
+                    <UpdateShareAction locale={locale} />
                   </div>
                 </div>
               </div>
@@ -128,15 +138,15 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                 <div className="border-b border-gray-200 pb-4 mb-8">
                   <h2 className="text-xl sm:text-2xl font-extrabold text-gray-950 tracking-tight flex items-center gap-2">
                     <Terminal className="text-amber-500" size={24} />
-                    <span>Module Functional Release Notes</span>
+                    <span>{fa ? 'تغییرات ماژول‌ها' : 'Module Functional Release Notes'}</span>
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                    Comprehensive technical overview of changes introduced in version {updateDetail.version}.
+                    {fa ? <>مرور تغییرات فنی نسخهٔ <bdi>{updateDetail.version}</bdi></> : <>Comprehensive technical overview of changes introduced in version {updateDetail.version}.</>}
                   </p>
                 </div>
 
                 {updateDetail.sections.map((section, idx) => (
-                  <div key={idx} className="bg-gray-50/90 rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-2xs">
+                  <div key={section.sectionId ?? idx} id={section.sectionId} data-visual-section="" className="bg-gray-50/90 rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-2xs">
 
                     {/* HEADER (SETTINGS / ADMIN / SCHEDULE) */}
                     <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-200">
@@ -145,25 +155,29 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                       </div>
                       <div>
                         <span className="text-[10px] font-mono font-extrabold tracking-widest text-amber-600 uppercase block">
-                          Module Release Section
+                          {fa ? 'بخش ماژول' : 'Module Release Section'}
                         </span>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-gray-950 tracking-tight">
+                        <h3 {...(section.sectionId && visualField(section.sectionId, 'heading'))} className="text-xl sm:text-2xl font-extrabold text-gray-950 tracking-tight">
                           {section.title}
                         </h3>
                       </div>
                     </div>
 
                     {/* EXPLANATION PARAGRAPH */}
-                    <p className="text-sm sm:text-base text-gray-800 leading-relaxed font-sans font-medium mb-6">
+                    <p {...(section.sectionId && visualField(section.sectionId, 'body'))} className="text-sm sm:text-base text-gray-800 leading-relaxed font-sans font-medium mb-6">
                       {section.explanation}
                     </p>
+                    {section.images?.map((image) => (
+                      <img key={image.fieldKey ?? image.src} {...(section.sectionId && image.fieldKey && visualField(section.sectionId, image.fieldKey))} src={image.src} alt={image.alt} width={image.width} height={image.height}
+                        loading="lazy" decoding="async" className="mb-6 h-auto max-w-full rounded-xl" />
+                    ))}
 
                     {/* BULLET POINTS */}
                     <div className="space-y-3">
                       <span className="text-xs font-bold uppercase tracking-wider text-gray-500 block">
-                        Key Highlights & Enhancements:
+                        {fa ? 'تغییرات و بهبودهای اصلی' : 'Key Highlights & Enhancements:'}
                       </span>
-                      <ul className="grid grid-cols-1 gap-2.5">
+                      <ul {...(section.sectionId && visualField(section.sectionId, 'bulletPoints'))} className="grid grid-cols-1 gap-2.5">
                         {section.bulletPoints.map((bp, bpIdx) => (
                           <li key={bpIdx} className="flex items-start gap-3 bg-white p-3.5 rounded-2xl border border-gray-200/80 text-xs sm:text-sm text-gray-900 font-semibold shadow-2xs">
                             <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
@@ -181,13 +195,13 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                   <div>
                     <div className="flex items-center gap-2 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
                       <ExternalLink size={14} />
-                      <span>JoyaWiki Documentation Integration</span>
+                      <span>{fa ? 'مستندات جویاویکی' : 'JoyaWiki Documentation Integration'}</span>
                     </div>
                     <h4 className="text-lg font-bold text-white mb-1">
-                      Need technical API specs or step-by-step admin guides?
+                      {fa ? 'به مشخصات API یا راهنمای مدیریت نیاز دارید؟' : 'Need technical API specs or step-by-step admin guides?'}
                     </h4>
                     <p className="text-xs sm:text-sm text-gray-400">
-                      Access complete API endpoints, integration schemas, and user guide manuals on JoyaWiki.
+                      {fa ? 'رابط‌های API، الگوهای یکپارچه‌سازی و راهنمای کاربران را در جویاویکی بخوانید.' : 'Access complete API endpoints, integration schemas, and user guide manuals on JoyaWiki.'}
                     </p>
                   </div>
 
@@ -197,7 +211,7 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                     rel="noopener noreferrer"
                     className="px-6 py-3 rounded-full bg-amber-400 text-gray-950 font-extrabold text-xs sm:text-sm hover:bg-amber-300 transition-colors whitespace-nowrap shadow-md flex items-center gap-2"
                   >
-                    <span>Open JoyaWiki</span>
+                    <span>{fa ? 'رفتن به جویاویکی' : 'Open JoyaWiki'}</span>
                     <ExternalLink size={14} />
                   </a>
                 </div>
@@ -209,7 +223,7 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
             {otherReleases.length > 0 && (
               <div>
                 <h3 className="text-2xl font-extrabold text-gray-950 tracking-tight mb-8">
-                  Explore Other Version Updates
+                  {fa ? 'یادداشت سایر نسخه‌ها' : 'Explore Other Version Updates'}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {otherReleases.map((item) => (
@@ -236,8 +250,8 @@ export function UpdatesArticleView({ slug }: { slug: string }) {
                       </div>
 
                       <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-gray-900">
-                        <span>View Version Notes</span>
-                        <ChevronRight size={16} className="text-amber-600 group-hover:translate-x-1 transition-transform" />
+                        <span>{fa ? 'خواندن یادداشت نسخه' : 'View Version Notes'}</span>
+                        <ChevronRight size={16} className="text-amber-600 transition-transform ltr:group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                       </div>
                     </Link>
                   ))}

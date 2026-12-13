@@ -1,5 +1,8 @@
+import { visualField } from '../content/visual-binding';
 import { ArrowRight, Radio } from 'lucide-react';
 import Link from './RouterLink';
+import { HOME_HERO, sectionText } from '../content/home';
+import type { ContentSection } from '../content/site-contract';
 
 const regionalLinks = [
   // One central continent node connects directly to every regional country node.
@@ -50,21 +53,29 @@ const regionalNodes = [
   { x: 1505, y: 522, r: 1.3, depth: 'far' },
 ];
 
-export function AviationHero() {
+export function AviationHero({ section, fallback = HOME_HERO, rtl = false, preview = false }: {
+  section?: ContentSection;
+  fallback?: ContentSection;
+  rtl?: boolean;
+  preview?: boolean;
+}) {
+  const text = (field: string) => sectionText(section, field, fallback);
+  const image = section?.images.background ?? fallback.images.background;
+  const originalImage = image.src === HOME_HERO.images.background.src;
   return (
     <section id="hero" className="relative isolate overflow-hidden bg-[#061b3a] pb-14 pt-28 text-white sm:pb-16 sm:pt-32 lg:min-h-[780px] lg:pb-20 lg:pt-36">
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-16 sm:top-[76px]">
+      <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 top-16 sm:top-[76px] ${rtl ? '-scale-x-100' : ''}`}>
         {/* This fixed-ratio stage keeps the bitmap and SVG in the exact same coordinate system. */}
         <div className="absolute inset-x-0 top-0 aspect-[1916/821]">
-          <img
-            src="/images/hero-aviation-operations-ultrawide-1536.webp"
-            srcSet="/images/hero-aviation-operations-ultrawide-640.webp 640w, /images/hero-aviation-operations-ultrawide-828.webp 828w, /images/hero-aviation-operations-ultrawide-1280.webp 1280w, /images/hero-aviation-operations-ultrawide-1536.webp 1536w, /images/hero-aviation-operations-ultrawide-1916.webp 1916w"
+          <img {...visualField('hero', 'background')}
+            src={image.src}
+            srcSet={originalImage ? "/images/hero-aviation-operations-ultrawide-640.webp 640w, /images/hero-aviation-operations-ultrawide-828.webp 828w, /images/hero-aviation-operations-ultrawide-1280.webp 1280w, /images/hero-aviation-operations-ultrawide-1536.webp 1536w, /images/hero-aviation-operations-ultrawide-1916.webp 1916w" : undefined}
             sizes="100vw"
-            alt=""
-            width={1916}
-            height={821}
-            loading="eager"
-            fetchPriority="high"
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading={preview ? 'lazy' : 'eager'}
+            fetchPriority={preview ? undefined : 'high'}
             className="absolute inset-0 size-full object-contain"
           />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,20,48,0.98)_0%,rgba(3,20,48,0.9)_34%,rgba(3,20,48,0.35)_58%,transparent_78%)]" />
@@ -133,31 +144,31 @@ export function AviationHero() {
         <div
           className="relative z-10 my-auto max-w-[610px] lg:max-w-[min(48%,610px)] lg:pb-7"
         >
-          <div className="mb-7 hidden items-center gap-2 rounded-lg border border-sky-300/35 bg-sky-500/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-300 shadow-[0_0_24px_rgba(34,174,255,0.12)] xl:inline-flex xl:text-xs">
-            <Radio size={14} aria-hidden="true" /> Cloud-based flight operations products
+          <div {...visualField("hero", 'eyebrow')} className="mb-7 hidden items-center gap-2 rounded-lg border border-sky-300/35 bg-sky-500/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-300 shadow-[0_0_24px_rgba(34,174,255,0.12)] xl:inline-flex xl:text-xs">
+            <Radio size={14} aria-hidden="true" /> {text('eyebrow')}
           </div>
           <h1 className="max-w-[650px] text-[clamp(2.4rem,5.05vw,4.4rem)] font-bold leading-[1.05] tracking-[-0.045em] text-white">
-            Fleet &amp; Crew Management Software
-            <span className="mt-2 block bg-gradient-to-r from-[#169df5] via-[#43bcff] to-[#8cdfff] bg-clip-text text-transparent">
-              Built for Modern Flight Operations
+            <span {...visualField('hero', 'heading')}>{text('heading')}</span>
+            <span {...visualField('hero', 'subtitle')} className="mt-2 block bg-gradient-to-r from-[#169df5] via-[#43bcff] to-[#8cdfff] bg-clip-text text-transparent">
+              {text('subtitle')}
             </span>
           </h1>
-          <p className="mt-7 max-w-[580px] text-lg leading-8 text-slate-100 sm:text-xl sm:leading-9">
-            JoyaFleet connects dispatch, crew coordination, scheduling, compliance, flight operations and reporting through connected aviation products.
+          <p {...visualField("hero", rtl ? 'body' : 'description')} className="mt-7 max-w-[580px] text-lg leading-8 text-slate-100 sm:text-xl sm:leading-9">
+            {text(rtl ? 'body' : 'description')}
           </p>
-          <p className="mt-4 max-w-[550px] text-sm leading-6 text-sky-100/75 sm:text-base">
-            Give your operations team greater visibility, smarter workflows and dependable control across the complete fleet lifecycle.
+          <p {...visualField("hero", rtl ? 'supporting' : 'body')} className="mt-4 max-w-[550px] text-sm leading-6 text-sky-100/75 sm:text-base">
+            {text(rtl ? 'supporting' : 'body')}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link to="/contact?intent=demo" className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#f21f2b] px-7 text-base font-bold text-white shadow-[0_12px_26px_rgba(222,20,32,0.32)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5 hover:bg-[#d91622] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
-              Request a Demo
+            <Link {...visualField("hero", rtl ? 'actionLabel' : 'demo')} to={rtl ? '/fa/contact?intent=demo' : '/contact?intent=demo'} className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#f21f2b] px-7 text-base font-bold text-white shadow-[0_12px_26px_rgba(222,20,32,0.32)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5 hover:bg-[#d91622] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
+              {text(rtl ? 'actionLabel' : 'demo')}
             </Link>
-            <Link to="/products" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-7 text-base font-bold text-[#10233f] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
-              Explore Products <ArrowRight size={18} aria-hidden="true" />
+            <Link {...visualField("hero", 'products')} to={rtl ? '/fa/products' : '/products'} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-7 text-base font-bold text-[#10233f] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
+              {text('products')} <ArrowRight size={18} aria-hidden="true" className={rtl ? 'rotate-180' : undefined} />
             </Link>
           </div>
           <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-sky-100/20 pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-sky-100/75 sm:gap-x-4 sm:text-[11px]">
-            {['Fleet Operations', 'Crew Management', 'Dispatch', 'Compliance', 'Reporting'].map((item, index) => (
+            {text('topics').split('|').map((item) => item.trim()).filter(Boolean).map((item, index) => (
               <span key={item} className="flex items-center gap-3">
                 {index > 0 && <span className="size-1 rounded-full bg-sky-300" />}
                 {item}

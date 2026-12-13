@@ -1,13 +1,17 @@
 "use client";
 
+import { visualField } from '../content/visual-binding';
+import type { ContentSection } from '../content/site-contract';
+import { RELEASE_LIST_COPY, indexText } from '../content/index-copy';
 import { useState } from 'react';
 import Link from './RouterLink';
-import { RELEASE_UPDATES } from '../content/updates';
+import type { UpdateRelease } from '../content/updates';
 import { Sparkles, Calendar, Search, ExternalLink, ArrowRight } from 'lucide-react';
 
-export function UpdatesOverviewClient() {
+export function UpdatesOverviewClient({ releases, section }: { releases: UpdateRelease[]; section?: ContentSection }) {
+  const copy = (key: string) => indexText(section, RELEASE_LIST_COPY, key);
   const [searchQuery, setSearchQuery] = useState('');
-  const filteredUpdates = RELEASE_UPDATES.filter((item) => {
+  const filteredUpdates = releases.filter((item) => {
     const query = searchQuery.toLowerCase();
     return searchQuery === '' || item.title.toLowerCase().includes(query) || item.version.toLowerCase().includes(query) || item.summary.toLowerCase().includes(query) || item.sections.some((section) => section.title.toLowerCase().includes(query) || section.explanation.toLowerCase().includes(query) || section.bulletPoints.some((point) => point.toLowerCase().includes(query)));
   });
@@ -15,17 +19,17 @@ export function UpdatesOverviewClient() {
         <div className="bg-white/80 backdrop-blur-xl p-4 sm:p-6 rounded-[28px] border border-gray-200/90 shadow-sm mb-12 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs font-bold text-gray-700 uppercase tracking-wider">
             <Sparkles size={16} className="text-amber-500" />
-            <span>Showing Official Software Releases</span>
+            <span {...visualField("releases", 'listCaption')}>{copy('listCaption')}</span>
           </div>
 
           <div className="relative w-full sm:w-80">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
+            <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input {...visualField("releases", 'searchPlaceholder')}
               type="text"
-              placeholder="Search release version (e.g., JOYA-222, leon-221)..."
+              placeholder={copy('searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-full text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 transition-all"
+              className="w-full ps-10 pe-4 py-2.5 bg-white border border-gray-200 rounded-full text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 transition-all"
             />
           </div>
         </div>
@@ -67,7 +71,7 @@ export function UpdatesOverviewClient() {
                       key={sIdx}
                       className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-700 border border-gray-200/60"
                     >
-                      {sec.key}
+                      {sec.key || sec.title}
                     </span>
                   ))}
                 </div>
@@ -85,12 +89,12 @@ export function UpdatesOverviewClient() {
                     }}
                     className="text-[11px] font-mono text-gray-500 hover:text-amber-600 flex items-center gap-1 cursor-pointer focus:outline-none"
                   >
-                    <span>joyawiki</span>
+                    <span {...visualField("releases", 'wikiLabel')}>{copy('wikiLabel')}</span>
                     <ExternalLink size={10} />
                   </button>
 
                   <span className="inline-flex items-center gap-1 text-xs font-extrabold text-gray-950 group-hover:text-amber-600 transition-colors">
-                    <span>Full Release Notes</span>
+                    <span {...visualField("releases", 'releaseAction')}>{copy('releaseAction')}</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
@@ -104,13 +108,13 @@ export function UpdatesOverviewClient() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-mono font-bold uppercase mb-4 border border-amber-400/30">
               <ExternalLink size={14} />
-              <span>Official Knowledge Base</span>
+              <span {...visualField("releases", 'wikiEyebrow')}>{copy('wikiEyebrow')}</span>
             </div>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-              Access the Complete JoyaWiki Portal
+            <h3 {...visualField("releases", 'wikiHeading')} className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+              {copy('wikiHeading')}
             </h3>
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-              Detailed software architecture documents, API integration guides, database schema definitions, and regulatory compliance whitepapers are maintained on our official wiki.
+            <p {...visualField("releases", 'wikiBody')} className="text-sm sm:text-base text-gray-300 leading-relaxed">
+              {copy('wikiBody')}
             </p>
           </div>
 
@@ -120,7 +124,7 @@ export function UpdatesOverviewClient() {
             rel="noopener noreferrer"
             className="px-8 py-4 rounded-full bg-amber-400 text-gray-950 font-extrabold text-sm hover:bg-amber-300 transition-colors whitespace-nowrap shadow-md flex items-center gap-2 shrink-0"
           >
-            <span>Visit joyawiki.com</span>
+            <span {...visualField("releases", 'wikiAction')}>{copy('wikiAction')}</span>
             <ExternalLink size={16} />
           </a>
         </div>

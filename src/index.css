@@ -9,6 +9,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Vazirmatn;
+  src: url('/fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --deep-navy: #071B33;
   --joya-navy: #002D70;
@@ -79,6 +87,22 @@ body {
   padding: 0;
   overflow-x: clip;
   overflow-x: hidden;
+}
+
+[lang="fa"] {
+  --font-sans: Vazirmatn, Tahoma, "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-sans);
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+[lang="fa"] :is([class*="tracking-"], [class*="uppercase"]) {
+  letter-spacing: normal;
+}
+
+[lang="fa"] #hero h1 {
+  line-height: 1.24;
+  text-wrap: balance;
 }
 
 *, *::before, *::after {

@@ -1,3 +1,9 @@
+import { visualField, visualMember, visualImage, visualFields } from '../content/visual-binding';
+import { productUi } from '../content/product-ui';
+import { Fragment, type ReactNode as ProductBlock } from 'react';
+import { PRODUCT_CONTENT as productContent } from '../content/product-pages/operations-dispatch';
+import { productVisuals, productText, productImage } from '../content/product-copy';
+import type { ContentDocument } from '../content/site-contract';
 import Link from '../components/RouterLink';
 import Image from 'next/image';
 import { HeroBackground } from '../components/HeroBackground';
@@ -13,6 +19,8 @@ import {
 
 // Workflow visual placeholder definition
 interface ProductVisual {
+  width?: number;
+  height?: number;
   id: string;
   title: string;
   description: string;
@@ -136,386 +144,389 @@ interface ConfigCard {
   text: string;
 }
 
-export default function OperationsDispatch() {
+export default function OperationsDispatch({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
+  const ui = (value: string) => productUi(value, locale);
+  const saved = new Map(document.sections.map((section) => [section.id, section]));
+  const visuals = productVisuals(OPERATIONS_VISUALS, saved.get('operations-workflow-visual'), productContent.sections.find((section) => section.id === 'operations-workflow-visual'));
+  const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
+  const image = (id: string, key: string) => productImage(saved.get(id), productContent, id, key);
   // Challenge Cards (Section 2)
   const valueCards: ValueCard[] = [
     {
-      title: "Connected Trip Information",
-      text: "Keep route, aircraft, crew and operational flight information available within the same trip workflow."
-    },
+      title: text('the-operational-challenge', 'valueCards.1.title'),
+      text: text('the-operational-challenge', 'valueCards.1.text')
+    , ...visualFields({ "title": ['the-operational-challenge', 'valueCards.1.title'], "text": ['the-operational-challenge', 'valueCards.1.text'] }), },
     {
-      title: "Structured Operational Coordination",
-      text: "Support clearer handovers between planning, operations, dispatch and flight crew."
-    },
+      title: text('the-operational-challenge', 'valueCards.2.title'),
+      text: text('the-operational-challenge', 'valueCards.2.text')
+    , ...visualFields({ "title": ['the-operational-challenge', 'valueCards.2.title'], "text": ['the-operational-challenge', 'valueCards.2.text'] }), },
     {
-      title: "Connected Operational Records",
-      text: "Maintain flight activity, actual times, delays, fuel information and journey records in connected operational history."
-    }
+      title: text('the-operational-challenge', 'valueCards.3.title'),
+      text: text('the-operational-challenge', 'valueCards.3.text')
+    , ...visualFields({ "title": ['the-operational-challenge', 'valueCards.3.title'], "text": ['the-operational-challenge', 'valueCards.3.text'] }), }
   ];
 
   // Trip Management Capability Blocks (Section 3)
   const tripCapabilities: CapabilityBlock[] = [
     {
-      title: "Single-Leg and Multi-Leg Trips",
-      description: "Organize operational flying activity across individual flights or connected multi-leg trip structures.",
+      title: text('trip-management', 'tripCapabilities.1.title'),
+      description: text('trip-management', 'tripCapabilities.1.description'),
       points: [
-        "Single-leg operations",
-        "Multi-leg trips",
-        "Connected flight records",
-        "Operational status"
+        text('trip-management', 'tripCapabilities.1.points.1'),
+        text('trip-management', 'tripCapabilities.1.points.2'),
+        text('trip-management', 'tripCapabilities.1.points.3'),
+        text('trip-management', 'tripCapabilities.1.points.4')
       ],
-      visual: OPERATIONS_VISUALS.tripmgmt1
-    },
+      visual: visuals.tripmgmt1
+    , ...visualFields({ "title": ['trip-management', 'tripCapabilities.1.title'], "description": ['trip-management', 'tripCapabilities.1.description'] , "points.0": ['trip-management', 'tripCapabilities.1.points.1'], "points.1": ['trip-management', 'tripCapabilities.1.points.2'], "points.2": ['trip-management', 'tripCapabilities.1.points.3'], "points.3": ['trip-management', 'tripCapabilities.1.points.4'] }), },
     {
-      title: "Aircraft and Crew Coordination",
-      description: "Keep assigned aircraft and crew information connected to the relevant operational flight record.",
+      title: text('trip-management', 'tripCapabilities.2.title'),
+      description: text('trip-management', 'tripCapabilities.2.description'),
       points: [
-        "Aircraft assignment",
-        "Crew assignment",
-        "Aircraft information",
-        "Operational crew records"
+        text('trip-management', 'tripCapabilities.2.points.1'),
+        text('trip-management', 'tripCapabilities.2.points.2'),
+        text('trip-management', 'tripCapabilities.2.points.3'),
+        text('trip-management', 'tripCapabilities.2.points.4')
       ],
-      visual: OPERATIONS_VISUALS.tripmgmt2
-    },
+      visual: visuals.tripmgmt2
+    , ...visualFields({ "title": ['trip-management', 'tripCapabilities.2.title'], "description": ['trip-management', 'tripCapabilities.2.description'] , "points.0": ['trip-management', 'tripCapabilities.2.points.1'], "points.1": ['trip-management', 'tripCapabilities.2.points.2'], "points.2": ['trip-management', 'tripCapabilities.2.points.3'], "points.3": ['trip-management', 'tripCapabilities.2.points.4'] }), },
     {
-      title: "Route and Operational Information",
-      description: "Maintain departure, destination, alternate-airport, flight-rule and operational information within the connected trip workflow.",
+      title: text('trip-management', 'tripCapabilities.3.title'),
+      description: text('trip-management', 'tripCapabilities.3.description'),
       points: [
-        "Departure airport",
-        "Destination airport",
-        "Alternate airports",
-        "Flight rules"
+        text('trip-management', 'tripCapabilities.3.points.1'),
+        text('trip-management', 'tripCapabilities.3.points.2'),
+        text('trip-management', 'tripCapabilities.3.points.3'),
+        text('trip-management', 'tripCapabilities.3.points.4')
       ],
-      visual: OPERATIONS_VISUALS.tripmgmt3
-    },
+      visual: visuals.tripmgmt3
+    , ...visualFields({ "title": ['trip-management', 'tripCapabilities.3.title'], "description": ['trip-management', 'tripCapabilities.3.description'] , "points.0": ['trip-management', 'tripCapabilities.3.points.1'], "points.1": ['trip-management', 'tripCapabilities.3.points.2'], "points.2": ['trip-management', 'tripCapabilities.3.points.3'], "points.3": ['trip-management', 'tripCapabilities.3.points.4'] }), },
     {
-      title: "Notes, Tags and Supporting Records",
-      description: "Organize relevant operational context through trip tags, notes, attachments and supporting flight information.",
+      title: text('trip-management', 'tripCapabilities.4.title'),
+      description: text('trip-management', 'tripCapabilities.4.description'),
       points: [
-        "Operational notes",
-        "Trip tags",
-        "Attachments",
-        "Supporting records"
+        text('trip-management', 'tripCapabilities.4.points.1'),
+        text('trip-management', 'tripCapabilities.4.points.2'),
+        text('trip-management', 'tripCapabilities.4.points.3'),
+        text('trip-management', 'tripCapabilities.4.points.4')
       ],
-      visual: OPERATIONS_VISUALS.tripmgmt4
-    }
+      visual: visuals.tripmgmt4
+    , ...visualFields({ "title": ['trip-management', 'tripCapabilities.4.title'], "description": ['trip-management', 'tripCapabilities.4.description'] , "points.0": ['trip-management', 'tripCapabilities.4.points.1'], "points.1": ['trip-management', 'tripCapabilities.4.points.2'], "points.2": ['trip-management', 'tripCapabilities.4.points.3'], "points.3": ['trip-management', 'tripCapabilities.4.points.4'] }), }
   ];
 
   // Operational Context Groups (Section 4)
   const operationalGroups: OperationalGroup[] = [
     {
-      title: "Flight Information",
-      description: "Maintain relevant operational flight status, route information and execution records within the trip.",
+      title: text('operational-information-in-one-workflow', 'operationalGroups.1.title'),
+      description: text('operational-information-in-one-workflow', 'operationalGroups.1.description'),
       points: [
-        "Flight status",
-        "Flight rules",
-        "Operational timeline",
-        "Flight records"
+        text('operational-information-in-one-workflow', 'operationalGroups.1.points.1'),
+        text('operational-information-in-one-workflow', 'operationalGroups.1.points.2'),
+        text('operational-information-in-one-workflow', 'operationalGroups.1.points.3'),
+        text('operational-information-in-one-workflow', 'operationalGroups.1.points.4')
       ]
-    },
+    , ...visualFields({ "title": ['operational-information-in-one-workflow', 'operationalGroups.1.title'], "description": ['operational-information-in-one-workflow', 'operationalGroups.1.description'] , "points.0": ['operational-information-in-one-workflow', 'operationalGroups.1.points.1'], "points.1": ['operational-information-in-one-workflow', 'operationalGroups.1.points.2'], "points.2": ['operational-information-in-one-workflow', 'operationalGroups.1.points.3'], "points.3": ['operational-information-in-one-workflow', 'operationalGroups.1.points.4'] }), },
     {
-      title: "Aircraft and Crew Information",
-      description: "Keep relevant aircraft, crew and qualification information connected to the operational flight record.",
+      title: text('operational-information-in-one-workflow', 'operationalGroups.2.title'),
+      description: text('operational-information-in-one-workflow', 'operationalGroups.2.description'),
       points: [
-        "Aircraft assignments",
-        "Crew assignments",
-        "Qualifications and endorsements"
+        text('operational-information-in-one-workflow', 'operationalGroups.2.points.1'),
+        text('operational-information-in-one-workflow', 'operationalGroups.2.points.2'),
+        text('operational-information-in-one-workflow', 'operationalGroups.2.points.3')
       ]
-    },
+    , ...visualFields({ "title": ['operational-information-in-one-workflow', 'operationalGroups.2.title'], "description": ['operational-information-in-one-workflow', 'operationalGroups.2.description'] , "points.0": ['operational-information-in-one-workflow', 'operationalGroups.2.points.1'], "points.1": ['operational-information-in-one-workflow', 'operationalGroups.2.points.2'], "points.2": ['operational-information-in-one-workflow', 'operationalGroups.2.points.3'] }), },
     {
-      title: "Delay Information",
-      description: "Capture relevant delay classifications and duration as part of the completed operational record.",
+      title: text('operational-information-in-one-workflow', 'operationalGroups.3.title'),
+      description: text('operational-information-in-one-workflow', 'operationalGroups.3.description'),
       points: [
-        "Delay codes",
-        "Delay duration",
-        "Operational notes"
+        text('operational-information-in-one-workflow', 'operationalGroups.3.points.1'),
+        text('operational-information-in-one-workflow', 'operationalGroups.3.points.2'),
+        text('operational-information-in-one-workflow', 'operationalGroups.3.points.3')
       ]
-    },
+    , ...visualFields({ "title": ['operational-information-in-one-workflow', 'operationalGroups.3.title'], "description": ['operational-information-in-one-workflow', 'operationalGroups.3.description'] , "points.0": ['operational-information-in-one-workflow', 'operationalGroups.3.points.1'], "points.1": ['operational-information-in-one-workflow', 'operationalGroups.3.points.2'], "points.2": ['operational-information-in-one-workflow', 'operationalGroups.3.points.3'] }), },
     {
-      title: "Documents and Attachments",
-      description: "Keep supporting operational documents and attachments connected with the relevant trip and flight activity.",
+      title: text('operational-information-in-one-workflow', 'operationalGroups.4.title'),
+      description: text('operational-information-in-one-workflow', 'operationalGroups.4.description'),
       points: [
-        "Attachments",
-        "Operational records",
-        "Supporting documents"
+        text('operational-information-in-one-workflow', 'operationalGroups.4.points.1'),
+        text('operational-information-in-one-workflow', 'operationalGroups.4.points.2'),
+        text('operational-information-in-one-workflow', 'operationalGroups.4.points.3')
       ]
-    }
+    , ...visualFields({ "title": ['operational-information-in-one-workflow', 'operationalGroups.4.title'], "description": ['operational-information-in-one-workflow', 'operationalGroups.4.description'] , "points.0": ['operational-information-in-one-workflow', 'operationalGroups.4.points.1'], "points.1": ['operational-information-in-one-workflow', 'operationalGroups.4.points.2'], "points.2": ['operational-information-in-one-workflow', 'operationalGroups.4.points.3'] }), }
   ];
 
   // Dispatch Release Stages (Section 5)
   const dispatchStages: DispatchStage[] = [
     {
       number: "01",
-      title: "Prepare",
-      text: "Create and review the operational release record with relevant flight information and configured checks.",
-      statusLabel: "DRAFT",
+      title: text('structured-dispatch-release', 'dispatchStages.1.title'),
+      text: text('structured-dispatch-release', 'dispatchStages.1.text'),
+      statusLabel: text('structured-dispatch-release', 'dispatchStages.1.statusLabel'),
       statusBg: "bg-gray-100 border-gray-300 text-gray-700",
       statusText: "Drafting Release"
-    },
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchStages.1.title'], "text": ['structured-dispatch-release', 'dispatchStages.1.text'], "statusLabel": ['structured-dispatch-release', 'dispatchStages.1.statusLabel'] }), },
     {
       number: "02",
-      title: "Dispatch",
-      text: "Complete dispatcher responsibilities and record relevant operational information.",
-      statusLabel: "DISPATCHED",
+      title: text('structured-dispatch-release', 'dispatchStages.2.title'),
+      text: text('structured-dispatch-release', 'dispatchStages.2.text'),
+      statusLabel: text('structured-dispatch-release', 'dispatchStages.2.statusLabel'),
       statusBg: "bg-amber-50 border-amber-300 text-amber-700",
       statusText: "Ready for Crew"
-    },
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchStages.2.title'], "text": ['structured-dispatch-release', 'dispatchStages.2.text'], "statusLabel": ['structured-dispatch-release', 'dispatchStages.2.statusLabel'] }), },
     {
       number: "03",
-      title: "Review & Release",
-      text: "Support accountable review and approval by authorized operational roles and flight crew.",
-      statusLabel: "RELEASED",
+      title: text('structured-dispatch-release', 'dispatchStages.3.title'),
+      text: text('structured-dispatch-release', 'dispatchStages.3.text'),
+      statusLabel: text('structured-dispatch-release', 'dispatchStages.3.statusLabel'),
       statusBg: "bg-emerald-50 border-emerald-300 text-emerald-700",
       statusText: "Approved Release"
-    },
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchStages.3.title'], "text": ['structured-dispatch-release', 'dispatchStages.3.text'], "statusLabel": ['structured-dispatch-release', 'dispatchStages.3.statusLabel'] }), },
     {
       number: "04",
-      title: "Return for Review",
-      text: "Record a rejection reason when information requires additional operational review.",
-      statusLabel: "REJECTED",
+      title: text('structured-dispatch-release', 'dispatchStages.4.title'),
+      text: text('structured-dispatch-release', 'dispatchStages.4.text'),
+      statusLabel: text('structured-dispatch-release', 'dispatchStages.4.statusLabel'),
       statusBg: "bg-rose-50 border-rose-300 text-rose-700",
       statusText: "Needs Attention"
-    }
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchStages.4.title'], "text": ['structured-dispatch-release', 'dispatchStages.4.text'], "statusLabel": ['structured-dispatch-release', 'dispatchStages.4.statusLabel'] }), }
   ];
 
   // Dispatch Capabilities (Section 5)
   const dispatchCapabilities: DispatchCapability[] = [
     {
-      title: "Configurable Checks",
-      text: "Configure dispatch checklist requirements around operator procedures."
-    },
+      title: text('structured-dispatch-release', 'dispatchCapabilities.1.title'),
+      text: text('structured-dispatch-release', 'dispatchCapabilities.1.text')
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchCapabilities.1.title'], "text": ['structured-dispatch-release', 'dispatchCapabilities.1.text'] }), },
     {
-      title: "Accountable Approvals",
-      text: "Maintain dispatcher and captain approval information with relevant timestamps."
-    },
+      title: text('structured-dispatch-release', 'dispatchCapabilities.2.title'),
+      text: text('structured-dispatch-release', 'dispatchCapabilities.2.text')
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchCapabilities.2.title'], "text": ['structured-dispatch-release', 'dispatchCapabilities.2.text'] }), },
     {
-      title: "Operational Sign-Off",
-      text: "Support dispatcher and captain signatures within the release workflow."
-    },
+      title: text('structured-dispatch-release', 'dispatchCapabilities.3.title'),
+      text: text('structured-dispatch-release', 'dispatchCapabilities.3.text')
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchCapabilities.3.title'], "text": ['structured-dispatch-release', 'dispatchCapabilities.3.text'] }), },
     {
-      title: "Release Documentation",
-      text: "Generate a structured Dispatch Release record for operational access and documentation."
-    }
+      title: text('structured-dispatch-release', 'dispatchCapabilities.4.title'),
+      text: text('structured-dispatch-release', 'dispatchCapabilities.4.text')
+    , ...visualFields({ "title": ['structured-dispatch-release', 'dispatchCapabilities.4.title'], "text": ['structured-dispatch-release', 'dispatchCapabilities.4.text'] }), }
   ];
 
   // Execution Stages (Section 6)
   const executionStages: ExecutionStage[] = [
     {
       number: "01",
-      title: "Operational Status",
-      text: "Maintain the relevant flight status throughout the operational lifecycle."
-    },
+      title: text('from-dispatch-to-flight-execution', 'executionStages.1.title'),
+      text: text('from-dispatch-to-flight-execution', 'executionStages.1.text')
+    , ...visualFields({ "title": ['from-dispatch-to-flight-execution', 'executionStages.1.title'], "text": ['from-dispatch-to-flight-execution', 'executionStages.1.text'] }), },
     {
       number: "02",
-      title: "Ground Movement",
-      text: "Capture block-off, door and other relevant operational ground-event times."
-    },
+      title: text('from-dispatch-to-flight-execution', 'executionStages.2.title'),
+      text: text('from-dispatch-to-flight-execution', 'executionStages.2.text')
+    , ...visualFields({ "title": ['from-dispatch-to-flight-execution', 'executionStages.2.title'], "text": ['from-dispatch-to-flight-execution', 'executionStages.2.text'] }), },
     {
       number: "03",
-      title: "Flight Activity",
-      text: "Record take-off, landing and relevant execution information."
-    },
+      title: text('from-dispatch-to-flight-execution', 'executionStages.3.title'),
+      text: text('from-dispatch-to-flight-execution', 'executionStages.3.text')
+    , ...visualFields({ "title": ['from-dispatch-to-flight-execution', 'executionStages.3.title'], "text": ['from-dispatch-to-flight-execution', 'executionStages.3.text'] }), },
     {
       number: "04",
-      title: "Fuel & Delay Records",
-      text: "Maintain relevant fuel information, delay classifications and supporting operational context."
-    },
+      title: text('from-dispatch-to-flight-execution', 'executionStages.4.title'),
+      text: text('from-dispatch-to-flight-execution', 'executionStages.4.text')
+    , ...visualFields({ "title": ['from-dispatch-to-flight-execution', 'executionStages.4.title'], "text": ['from-dispatch-to-flight-execution', 'executionStages.4.text'] }), },
     {
       number: "05",
-      title: "Journey Completion",
-      text: "Complete the journey record and retain operational information for history and reporting."
-    }
+      title: text('from-dispatch-to-flight-execution', 'executionStages.5.title'),
+      text: text('from-dispatch-to-flight-execution', 'executionStages.5.text')
+    , ...visualFields({ "title": ['from-dispatch-to-flight-execution', 'executionStages.5.title'], "text": ['from-dispatch-to-flight-execution', 'executionStages.5.text'] }), }
   ];
 
   // Actual Times, Fuel, and Journey Cards (Section 7)
   const largeRecordCards: LargeRecordCard[] = [
     {
-      title: "Actual Flight Times",
-      description: "Record relevant operational events including block-off, take-off, landing, block-on and door activity.",
+      title: text('actual-times-fuel-and-journey-records', 'largeRecordCards.1.title'),
+      description: text('actual-times-fuel-and-journey-records', 'largeRecordCards.1.description'),
       points: [
-        "Block off",
-        "Take off",
-        "Landing",
-        "Block on",
-        "Door events"
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.1'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.2'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.3'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.4'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.5')
       ]
-    },
+    , ...visualFields({ "title": ['actual-times-fuel-and-journey-records', 'largeRecordCards.1.title'], "description": ['actual-times-fuel-and-journey-records', 'largeRecordCards.1.description'] , "points.0": ['actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.1'], "points.1": ['actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.2'], "points.2": ['actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.3'], "points.3": ['actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.4'], "points.4": ['actual-times-fuel-and-journey-records', 'largeRecordCards.1.points.5'] }), },
     {
-      title: "Fuel Records",
-      description: "Maintain relevant fuel uplift, ramp fuel, fuel-used and remaining-fuel information within the operational record.",
+      title: text('actual-times-fuel-and-journey-records', 'largeRecordCards.2.title'),
+      description: text('actual-times-fuel-and-journey-records', 'largeRecordCards.2.description'),
       points: [
-        "Fuel uplift",
-        "Ramp fuel",
-        "Fuel used",
-        "Remaining fuel"
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.1'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.2'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.3'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.4')
       ]
-    },
+    , ...visualFields({ "title": ['actual-times-fuel-and-journey-records', 'largeRecordCards.2.title'], "description": ['actual-times-fuel-and-journey-records', 'largeRecordCards.2.description'] , "points.0": ['actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.1'], "points.1": ['actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.2'], "points.2": ['actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.3'], "points.3": ['actual-times-fuel-and-journey-records', 'largeRecordCards.2.points.4'] }), },
     {
-      title: "Delays and Diversions",
-      description: "Document relevant delay information, operational reasons and diversion activity as part of the completed flight record.",
+      title: text('actual-times-fuel-and-journey-records', 'largeRecordCards.3.title'),
+      description: text('actual-times-fuel-and-journey-records', 'largeRecordCards.3.description'),
       points: [
-        "Delay codes",
-        "Delay duration",
-        "Diversion records",
-        "Operational notes"
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.1'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.2'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.3'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.4')
       ]
-    },
+    , ...visualFields({ "title": ['actual-times-fuel-and-journey-records', 'largeRecordCards.3.title'], "description": ['actual-times-fuel-and-journey-records', 'largeRecordCards.3.description'] , "points.0": ['actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.1'], "points.1": ['actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.2'], "points.2": ['actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.3'], "points.3": ['actual-times-fuel-and-journey-records', 'largeRecordCards.3.points.4'] }), },
     {
-      title: "Journey Logs",
-      description: "Complete and retain journey information as part of the connected operational history.",
+      title: text('actual-times-fuel-and-journey-records', 'largeRecordCards.4.title'),
+      description: text('actual-times-fuel-and-journey-records', 'largeRecordCards.4.description'),
       points: [
-        "Journey records",
-        "Operational history",
-        "Supporting information",
-        "Report-ready data"
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.1'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.2'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.3'),
+        text('actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.4')
       ]
-    }
+    , ...visualFields({ "title": ['actual-times-fuel-and-journey-records', 'largeRecordCards.4.title'], "description": ['actual-times-fuel-and-journey-records', 'largeRecordCards.4.description'] , "points.0": ['actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.1'], "points.1": ['actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.2'], "points.2": ['actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.3'], "points.3": ['actual-times-fuel-and-journey-records', 'largeRecordCards.4.points.4'] }), }
   ];
 
   // Operational Traceability Cards (Section 8)
   const traceabilityCards: TraceabilityCard[] = [
     {
-      title: "Timeline View",
-      text: "Review operational activity within a connected time-based presentation."
-    },
+      title: text('operational-history-and-visibility', 'traceabilityCards.1.title'),
+      text: text('operational-history-and-visibility', 'traceabilityCards.1.text')
+    , ...visualFields({ "title": ['operational-history-and-visibility', 'traceabilityCards.1.title'], "text": ['operational-history-and-visibility', 'traceabilityCards.1.text'] }), },
     {
-      title: "Table View",
-      text: "Work with structured operational records and relevant flight information."
-    },
+      title: text('operational-history-and-visibility', 'traceabilityCards.2.title'),
+      text: text('operational-history-and-visibility', 'traceabilityCards.2.text')
+    , ...visualFields({ "title": ['operational-history-and-visibility', 'traceabilityCards.2.title'], "text": ['operational-history-and-visibility', 'traceabilityCards.2.text'] }), },
     {
-      title: "Calendar View",
-      text: "Review operational activity across relevant dates and planning periods."
-    },
+      title: text('operational-history-and-visibility', 'traceabilityCards.3.title'),
+      text: text('operational-history-and-visibility', 'traceabilityCards.3.text')
+    , ...visualFields({ "title": ['operational-history-and-visibility', 'traceabilityCards.3.title'], "text": ['operational-history-and-visibility', 'traceabilityCards.3.text'] }), },
     {
-      title: "Trip & Flight History",
-      text: "Maintain visibility into relevant operational changes and historical records."
-    }
+      title: text('operational-history-and-visibility', 'traceabilityCards.4.title'),
+      text: text('operational-history-and-visibility', 'traceabilityCards.4.text')
+    , ...visualFields({ "title": ['operational-history-and-visibility', 'traceabilityCards.4.title'], "text": ['operational-history-and-visibility', 'traceabilityCards.4.text'] }), }
   ];
 
   // Role Cards (Section 9)
   const roleCards: RoleCard[] = [
     {
-      title: "Executive Management",
-      description: "Maintain clearer oversight through connected operational activity, fleet information and configurable reporting.",
+      title: text('role-based-operations', 'roleCards.1.title'),
+      description: text('role-based-operations', 'roleCards.1.description'),
       points: [
-        "Operational visibility",
-        "Fleet activity",
-        "Reports"
+        text('role-based-operations', 'roleCards.1.points.1'),
+        text('role-based-operations', 'roleCards.1.points.2'),
+        text('role-based-operations', 'roleCards.1.points.3')
       ]
-    },
+    , ...visualFields({ "title": ['role-based-operations', 'roleCards.1.title'], "description": ['role-based-operations', 'roleCards.1.description'] , "points.0": ['role-based-operations', 'roleCards.1.points.1'], "points.1": ['role-based-operations', 'roleCards.1.points.2'], "points.2": ['role-based-operations', 'roleCards.1.points.3'] }), },
     {
-      title: "Operations Teams",
-      description: "Coordinate trips, aircraft, crews, operational records and daily flight activity.",
+      title: text('role-based-operations', 'roleCards.2.title'),
+      description: text('role-based-operations', 'roleCards.2.description'),
       points: [
-        "Trip management",
-        "Flight status",
-        "Operational records"
+        text('role-based-operations', 'roleCards.2.points.1'),
+        text('role-based-operations', 'roleCards.2.points.2'),
+        text('role-based-operations', 'roleCards.2.points.3')
       ]
-    },
+    , ...visualFields({ "title": ['role-based-operations', 'roleCards.2.title'], "description": ['role-based-operations', 'roleCards.2.description'] , "points.0": ['role-based-operations', 'roleCards.2.points.1'], "points.1": ['role-based-operations', 'roleCards.2.points.2'], "points.2": ['role-based-operations', 'roleCards.2.points.3'] }), },
     {
-      title: "Dispatch",
-      description: "Work with flight information, configurable checks, dispatch release activities and accountable operational records.",
+      title: text('role-based-operations', 'roleCards.3.title'),
+      description: text('role-based-operations', 'roleCards.3.description'),
       points: [
-        "Dispatch checklists",
-        "Release workflow",
-        "Operational documentation"
+        text('role-based-operations', 'roleCards.3.points.1'),
+        text('role-based-operations', 'roleCards.3.points.2'),
+        text('role-based-operations', 'roleCards.3.points.3')
       ]
-    },
+    , ...visualFields({ "title": ['role-based-operations', 'roleCards.3.title'], "description": ['role-based-operations', 'roleCards.3.description'] , "points.0": ['role-based-operations', 'roleCards.3.points.1'], "points.1": ['role-based-operations', 'roleCards.3.points.2'], "points.2": ['role-based-operations', 'roleCards.3.points.3'] }), },
     {
-      title: "Flight Crew",
-      description: "Access relevant schedules, flight information, dispatch releases and required operational records.",
+      title: text('role-based-operations', 'roleCards.4.title'),
+      description: text('role-based-operations', 'roleCards.4.description'),
       points: [
-        "Flight information",
-        "Dispatch Release",
-        "Journey records"
+        text('role-based-operations', 'roleCards.4.points.1'),
+        text('role-based-operations', 'roleCards.4.points.2'),
+        text('role-based-operations', 'roleCards.4.points.3')
       ]
-    }
+    , ...visualFields({ "title": ['role-based-operations', 'roleCards.4.title'], "description": ['role-based-operations', 'roleCards.4.description'] , "points.0": ['role-based-operations', 'roleCards.4.points.1'], "points.1": ['role-based-operations', 'roleCards.4.points.2'], "points.2": ['role-based-operations', 'roleCards.4.points.3'] }), }
   ];
 
   // Connected Module Links (Section 10)
   const connectedModules: ConnectedModule[] = [
     {
-      title: "Flight Scheduling",
-      text: "Move approved schedules into connected operational trips.",
+      title: text('connected-to-the-platform', 'connectedModules.1.title'),
+      text: text('connected-to-the-platform', 'connectedModules.1.text'),
       path: "/products/flight-scheduling"
-    },
+    , ...visualFields({ "title": ['connected-to-the-platform', 'connectedModules.1.title'], "text": ['connected-to-the-platform', 'connectedModules.1.text'] }), },
     {
-      title: "Crew Management & FTL",
-      text: "Coordinate crew assignments, duties, qualifications and flight-time limitations.",
+      title: text('connected-to-the-platform', 'connectedModules.2.title'),
+      text: text('connected-to-the-platform', 'connectedModules.2.text'),
       path: "/products/crew-management-ftl"
-    },
+    , ...visualFields({ "title": ['connected-to-the-platform', 'connectedModules.2.title'], "text": ['connected-to-the-platform', 'connectedModules.2.text'] }), },
     {
-      title: "Fleet & Maintenance Planning",
-      text: "Keep aircraft availability and maintenance activity visible alongside operations.",
+      title: text('connected-to-the-platform', 'connectedModules.3.title'),
+      text: text('connected-to-the-platform', 'connectedModules.3.text'),
       path: "/products/fleet-maintenance"
-    },
+    , ...visualFields({ "title": ['connected-to-the-platform', 'connectedModules.3.title'], "text": ['connected-to-the-platform', 'connectedModules.3.text'] }), },
     {
-      title: "Reporting & Analytics",
-      text: "Use completed operational records in configurable reports and exports.",
+      title: text('connected-to-the-platform', 'connectedModules.4.title'),
+      text: text('connected-to-the-platform', 'connectedModules.4.text'),
       path: "/products/reporting-analytics"
-    },
+    , ...visualFields({ "title": ['connected-to-the-platform', 'connectedModules.4.title'], "text": ['connected-to-the-platform', 'connectedModules.4.text'] }), },
     {
-      title: "Integrations",
-      text: "Extend selected operational workflows through configured add-ons and separately assessed connections.",
+      title: text('connected-to-the-platform', 'connectedModules.5.title'),
+      text: text('connected-to-the-platform', 'connectedModules.5.text'),
       path: "/products/integrations"
-    }
+    , ...visualFields({ "title": ['connected-to-the-platform', 'connectedModules.5.title'], "text": ['connected-to-the-platform', 'connectedModules.5.text'] }), }
   ];
 
   // Customization Cards (Section 11)
   const configCards: ConfigCard[] = [
     {
-      title: "Configurable Operational Workflows",
-      text: "Adapt selected operational processes and settings around department requirements."
-    },
+      title: text('configured-around-your-operation', 'configCards.1.title'),
+      text: text('configured-around-your-operation', 'configCards.1.text')
+    , ...visualFields({ "title": ['configured-around-your-operation', 'configCards.1.title'], "text": ['configured-around-your-operation', 'configCards.1.text'] }), },
     {
-      title: "Dispatch Configuration",
-      text: "Configure relevant checklist, release and operational requirements around operator procedures."
-    },
+      title: text('configured-around-your-operation', 'configCards.2.title'),
+      text: text('configured-around-your-operation', 'configCards.2.text')
+    , ...visualFields({ "title": ['configured-around-your-operation', 'configCards.2.title'], "text": ['configured-around-your-operation', 'configCards.2.text'] }), },
     {
-      title: "Granular Access",
-      text: "Organize operational responsibilities through users, groups and permissions."
-    },
+      title: text('configured-around-your-operation', 'configCards.3.title'),
+      text: text('configured-around-your-operation', 'configCards.3.text')
+    , ...visualFields({ "title": ['configured-around-your-operation', 'configCards.3.title'], "text": ['configured-around-your-operation', 'configCards.3.text'] }), },
     {
-      title: "Tailored Connections",
-      text: "Evaluate additional integrations around specific operational requirements."
-    }
+      title: text('configured-around-your-operation', 'configCards.4.title'),
+      text: text('configured-around-your-operation', 'configCards.4.text')
+    , ...visualFields({ "title": ['configured-around-your-operation', 'configCards.4.title'], "text": ['configured-around-your-operation', 'configCards.4.text'] }), }
   ];
 
-  return (
-  <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
-      
-      {/* SECTION 1 — HERO */}
+  const blocks: Record<string, ProductBlock> = {
+    'hero': (
       <section id="hero" className="m-0 flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] pb-16 pt-24 text-white sm:pb-20 sm:pt-28 md:pt-32">
         <HeroBackground />
         <div className="relative z-10 w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
             <div data-aos="fade-right" data-aos-duration="800" className="lg:col-span-5 xl:col-span-5">
-              <nav aria-label="Breadcrumb" className="mb-5 inline-flex items-center gap-2 rounded-lg border border-[#38BDF8]/30 bg-[#1267E5]/20 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-200 shadow-2xs backdrop-blur-md">
-                <Link to="/products" className="rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">Products</Link>
-                <ChevronRight size={10} className="shrink-0 text-blue-300" aria-hidden="true" />
-                <span className="font-bold text-[#38BDF8]" aria-current="page">Operations & Dispatch</span>
+              <nav aria-label={ui("Breadcrumb")} className="mb-5 inline-flex items-center gap-2 rounded-lg border border-[#38BDF8]/30 bg-[#1267E5]/20 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-200 shadow-2xs backdrop-blur-md">
+                <Link {...visualField('hero', 'link')} to="/products" className="rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">{text('hero', 'link')}</Link>
+                <ChevronRight size={10} className="rtl:rotate-180 shrink-0 text-blue-300" aria-hidden="true" />
+                <span {...visualField('hero', 'label')} className="font-bold text-[#38BDF8]" aria-current="page">{text('hero', 'label')}</span>
               </nav>
-              <span className="inline-flex items-center gap-2 rounded-lg border border-sky-300/30 bg-sky-300/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#39BFF8]">
-                <Radio size={12} aria-hidden="true" /> OPERATIONS & DISPATCH MODULE
+              <span {...visualField('hero', 'label2')} className="inline-flex items-center gap-2 rounded-lg border border-sky-300/30 bg-sky-300/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#39BFF8]">
+                <Radio size={12} aria-hidden="true" />{text('hero', 'label2')}
               </span>
-              <h1 className="mt-5 max-w-xl text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl xl:text-7xl">
-                Flight Operations & Dispatch Software
+              <h1 {...visualField('hero', 'heading')} className="mt-5 max-w-xl text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl xl:text-7xl">
+                {text('hero', 'heading')}
               </h1>
-              <p className="mt-3 max-w-xl text-3xl font-bold leading-[1.05] tracking-tight text-[#38B2F6] sm:text-4xl xl:text-5xl">
-                From Trip Preparation to Completed Flight Records
+              <p {...visualField('hero', 'body')} className="mt-3 max-w-xl text-3xl font-bold leading-[1.05] tracking-tight text-[#38B2F6] sm:text-4xl xl:text-5xl">
+                {text('hero', 'body')}
               </p>
-              <p className="mt-7 max-w-xl text-base leading-relaxed text-sky-50 sm:text-lg">
-                Connect trip management, operational coordination, dispatch activities, flight execution data and journey records within one aviation operations workflow.
+              <p {...visualField('hero', 'body2')} className="mt-7 max-w-xl text-base leading-relaxed text-sky-50 sm:text-lg">
+                {text('hero', 'body2')}
               </p>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-sky-100/75 sm:text-base">
-                JoyaFleet helps operations and dispatch teams maintain a structured operational view from preparation through completion.
+              <p {...visualField('hero', 'body3')} className="mt-4 max-w-lg text-sm leading-relaxed text-sky-100/75 sm:text-base">
+                {text('hero', 'body3')}
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link to="/contact?intent=demo&module=operations-dispatch" className="rounded-lg bg-[#EE1C25] px-7 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-[#EE1C25]/30 transition-colors hover:bg-[#D4151D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                  Request an Operations Demo
+                <Link {...visualField('hero', 'link2')} to="/contact?intent=demo&module=operations-dispatch" className="rounded-lg bg-[#EE1C25] px-7 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-[#EE1C25]/30 transition-colors hover:bg-[#D4151D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  {text('hero', 'link2')}
                 </Link>
-                <Link to="/products" className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/80 bg-white px-7 py-3.5 text-sm font-bold text-[#071E3D] shadow-lg transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                  Explore Products <ArrowRight size={16} aria-hidden="true" />
+                <Link {...visualField('hero', 'link3')} to="/products" className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-100/80 bg-white px-7 py-3.5 text-sm font-bold text-[#071E3D] shadow-lg transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  {text('hero', 'link3')}<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
                 </Link>
               </div>
             </div>
@@ -535,11 +546,11 @@ export default function OperationsDispatch() {
               <div className="relative overflow-hidden rounded-2xl border border-[#57C5FF]/85 bg-[#071E3D] p-1 shadow-[0_0_0_2px_rgba(57,191,248,.18),0_0_42px_rgba(18,103,229,.7)]">
                 <div className="pointer-events-none absolute inset-0 animate-pulse bg-[#39BFF8]/10 blur-xl" aria-hidden="true" />
                 <div className="relative overflow-hidden rounded-xl bg-white">
-                  <Image
-                    src="/images/operations-dispatch-interface.png"
-                    alt="JoyaFleet operations and dispatch workspace"
-                    width={1918}
-                    height={1100}
+                  <Image {...visualField('hero', 'operations-dispatch-interface')}
+                    src={image('hero', 'operations-dispatch-interface').src}
+                    alt={image('hero', 'operations-dispatch-interface').alt}
+                    width={image('hero', 'operations-dispatch-interface').width}
+                    height={image('hero', 'operations-dispatch-interface').height}
                     sizes="(max-width: 1024px) calc(100vw - 2rem), 58vw"
                     className="block h-auto w-full"
                     priority
@@ -550,27 +561,27 @@ export default function OperationsDispatch() {
           </div>
         </div>
       </section>
-
-      {/* SECTION 2 — THE OPERATIONAL CHALLENGE */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'the-operational-challenge': (
+      <section id="the-operational-challenge" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-              ONE OPERATIONAL PICTURE
+            <span {...visualField('the-operational-challenge', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              {text('the-operational-challenge', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Connect critical flight information across operational teams.
+            <h2 {...visualField('the-operational-challenge', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('the-operational-challenge', 'heading')}
             </h2>
-            <p className="text-lg text-gray-800 font-medium leading-relaxed mb-4">
-              Trip details, aircraft information, crew activity, dispatch workflows, actual flight times, fuel records and journey information contribute to the complete operational picture.
+            <p {...visualField('the-operational-challenge', 'body')} className="text-lg text-gray-800 font-medium leading-relaxed mb-4">
+              {text('the-operational-challenge', 'body')}
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              JoyaFleet connects relevant operational information through structured workflows that support coordination from preparation through completed flight records.
+            <p {...visualField('the-operational-challenge', 'body2')} className="text-sm text-gray-600 leading-relaxed">
+              {text('the-operational-challenge', 'body2')}
             </p>
           </div>
 
@@ -581,17 +592,17 @@ export default function OperationsDispatch() {
                 data-aos="fade-up"
                 data-aos-duration="650"
                 data-aos-delay={idx * 100}
-                className="bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-left flex flex-col justify-between"
+                className="bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-start flex flex-col justify-between"
               >
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-[#1267E5]/10 flex items-center justify-center text-[#1267E5] mb-6 font-bold font-mono text-xs border border-[#1267E5]/20">
-                    0{idx + 1}
+                    <span {...visualField('the-operational-challenge', 'text')}>{text('the-operational-challenge', 'text')}</span>{idx + 1}
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">{card.title}</h3>
-                  <p className="text-xs text-gray-600 leading-relaxed">{card.text}</p>
+                  <h3 {...visualMember(card, "title")} className="text-lg font-bold text-gray-900 mb-3">{card.title}</h3>
+                  <p {...visualMember(card, "text")} className="text-xs text-gray-600 leading-relaxed">{card.text}</p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#1267E5]/10 text-[10px] font-semibold text-[#1267E5] uppercase tracking-wider font-mono">
-                  Operational Core
+                <div {...visualField('the-operational-challenge', 'text2')} className="mt-6 pt-4 border-t border-[#1267E5]/10 text-[10px] font-semibold text-[#1267E5] uppercase tracking-wider font-mono">
+                  {text('the-operational-challenge', 'text2')}
                 </div>
               </div>
             ))}
@@ -599,24 +610,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 3 — TRIP MANAGEMENT */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'trip-management': (
+      <section id="trip-management" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-20 text-left"
+            className="max-w-3xl mb-20 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-              CONNECTED TRIP OPERATIONS
+            <span {...visualField('trip-management', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              {text('trip-management', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Manage operational trips with connected flight context.
+            <h2 {...visualField('trip-management', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('trip-management', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Manage single-leg and multi-leg trips with connected route, aircraft, crew and operational flight information.
+            <p {...visualField('trip-management', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('trip-management', 'body')}
             </p>
           </div>
 
@@ -632,12 +643,12 @@ export default function OperationsDispatch() {
                   <div 
                     data-aos={isEven ? "fade-right" : "fade-left"}
                     data-aos-duration="750"
-                    className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'} text-left space-y-6 bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/20 shadow-xs`}
+                    className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'} text-start space-y-6 bg-white/80 backdrop-blur-md p-8 rounded-2xl border border-[#1267E5]/20 shadow-xs`}
                   >
-                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                    <h3 {...visualMember(cap, "title")} className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
                       {cap.title}
                     </h3>
-                    <p className="text-base text-gray-700 leading-relaxed">
+                    <p {...visualMember(cap, "description")} className="text-base text-gray-700 leading-relaxed">
                       {cap.description}
                     </p>
 
@@ -647,13 +658,13 @@ export default function OperationsDispatch() {
                           <div className="w-5 h-5 rounded-md bg-[#1267E5]/10 flex items-center justify-center shrink-0">
                             <Check size={13} className="text-[#1267E5]" aria-hidden="true" />
                           </div>
-                          <span>{point}</span>
+                          <span {...visualMember(cap, "points." + pIdx)}>{point}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="px-4 py-2.5 bg-white/80 border-l-2 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r shadow-2xs">
-                      Keep operational information connected
+                    <div {...visualField('trip-management', 'text')} className="px-4 py-2.5 bg-white/80 border-s-2 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r shadow-2xs">
+                      {text('trip-management', 'text')}
                     </div>
                   </div>
 
@@ -670,16 +681,19 @@ export default function OperationsDispatch() {
                           <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                           <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                         </div>
-                        <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                          JoyaFleet
+                        <span {...visualField('trip-management', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                          {text('trip-management', 'label2')}
                         </span>
                       </div>
 
                       {cap.visual.imageUrl ? (
-                        <img 
+                        <img {...visualImage(cap.visual)}
                           id={cap.visual.id}
-                          src={cap.visual.imageUrl} 
-                          alt={cap.visual.alt} 
+                          src={cap.visual.imageUrl}
+                          width={cap.visual.width}
+                          height={cap.visual.height}
+                          loading="lazy"
+                          alt={cap.visual.alt}
                           className="w-full h-auto object-cover rounded-xl aspect-[16/10] border border-gray-200 shadow-xs" 
                           referrerPolicy="no-referrer" 
                         />
@@ -689,18 +703,18 @@ export default function OperationsDispatch() {
                           
                           <div className="z-10 flex justify-between items-start">
                             <div>
-                              <span className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-semibold">TRIP LIFECYCLE</span>
-                              <h4 className="text-xs font-bold text-white tracking-wide uppercase font-mono">
+                              <span {...visualField('trip-management', 'label3')} className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-semibold">{text('trip-management', 'label3')}</span>
+                              <h4 {...visualMember(cap.visual, "title")} className="text-xs font-bold text-white tracking-wide uppercase font-mono">
                                 {cap.visual.title}
                               </h4>
                             </div>
-                            <span className="text-[8px] font-mono border border-[#1267E5]/40 px-1.5 py-0.5 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
-                              JoyaFleet
+                            <span {...visualField('trip-management', 'label4')} className="text-[8px] font-mono border border-[#1267E5]/40 px-1.5 py-0.5 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
+                              {text('trip-management', 'label4')}
                             </span>
                           </div>
 
                           <div className="my-4 flex-1 flex flex-col justify-center space-y-3 z-10">
-                            <p className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
+                            <p {...visualMember(cap.visual, "description")} className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
                               {cap.visual.description}
                             </p>
                             <div className="space-y-1.5 pt-2">
@@ -710,8 +724,8 @@ export default function OperationsDispatch() {
                           </div>
 
                           <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[9px] text-gray-400 font-mono z-10">
-                            <span className="text-[#39BFF8]">JOYAFLEET OPERATIONAL WORKFLOW</span>
-                            <span>JOYAFLEET CONTROLS</span>
+                            <span {...visualField('trip-management', 'label5')} className="text-[#39BFF8]">{text('trip-management', 'label5')}</span>
+                            <span {...visualField('trip-management', 'label6')}>{text('trip-management', 'label6')}</span>
                           </div>
                         </div>
                       )}
@@ -725,24 +739,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 4 — OPERATIONAL INFORMATION IN ONE WORKFLOW */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'operational-information-in-one-workflow': (
+      <section id="operational-information-in-one-workflow" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-              OPERATIONAL CONTEXT
+            <span {...visualField('operational-information-in-one-workflow', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              {text('operational-information-in-one-workflow', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Maintain connected operational information throughout the flight lifecycle.
+            <h2 {...visualField('operational-information-in-one-workflow', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('operational-information-in-one-workflow', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              JoyaFleet supports connected operational records including flight activity, aircraft and crew assignments, qualifications, delays, fuel information and supporting documentation.
+            <p {...visualField('operational-information-in-one-workflow', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('operational-information-in-one-workflow', 'body')}
             </p>
           </div>
 
@@ -757,17 +771,17 @@ export default function OperationsDispatch() {
                   data-aos="fade-right"
                   data-aos-duration="650"
                   data-aos-delay={idx * 100}
-                  className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-left"
+                  className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-start"
                 >
-                  <h3 className="font-bold text-gray-900 text-base mb-2">
+                  <h3 {...visualMember(group, "title")} className="font-bold text-gray-900 text-base mb-2">
                     {group.title}
                   </h3>
-                  <p className="text-xs text-gray-600 leading-relaxed mb-4">
+                  <p {...visualMember(group, "description")} className="text-xs text-gray-600 leading-relaxed mb-4">
                     {group.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {group.points.map((pt, pIdx) => (
-                      <span key={pIdx} className="bg-white text-gray-800 text-[10px] font-semibold px-2.5 py-1 rounded border border-[#1267E5]/20 shadow-2xs">
+                      <span key={pIdx} {...visualMember(group, "points." + pIdx)} className="bg-white text-gray-800 text-[10px] font-semibold px-2.5 py-1 rounded border border-[#1267E5]/20 shadow-2xs">
                         {pt}
                       </span>
                     ))}
@@ -787,22 +801,22 @@ export default function OperationsDispatch() {
               
               <div className="relative z-10">
                 <div className="flex justify-between items-center border-b border-white/10 pb-4 mb-8">
-                  <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] uppercase">
-                    INFORMATION ARCHITECTURE
+                  <span {...visualField('operational-information-in-one-workflow', 'label2')} className="text-[10px] font-mono tracking-widest text-[#39BFF8] uppercase">
+                    {text('operational-information-in-one-workflow', 'label2')}
                   </span>
-                  <span className="text-[9px] font-mono text-[#39BFF8] bg-[#1267E5]/30 px-2.5 py-0.5 rounded border border-[#39BFF8]/30 uppercase font-semibold">
-                    Connected Record Map
+                  <span {...visualField('operational-information-in-one-workflow', 'label3')} className="text-[9px] font-mono text-[#39BFF8] bg-[#1267E5]/30 px-2.5 py-0.5 rounded border border-[#39BFF8]/30 uppercase font-semibold">
+                    {text('operational-information-in-one-workflow', 'label3')}
                   </span>
                 </div>
 
                 <div className="space-y-6">
                   <div className="p-4 bg-[#1267E5]/15 border border-[#39BFF8]/30 rounded-xl space-y-2 backdrop-blur-xs">
-                    <span className="text-[9px] font-mono text-[#39BFF8] block uppercase font-semibold">Unified Trip Root</span>
-                    <p className="text-xs font-semibold text-white">Trip Operational Record File</p>
+                    <span {...visualField('operational-information-in-one-workflow', 'label4')} className="text-[9px] font-mono text-[#39BFF8] block uppercase font-semibold">{text('operational-information-in-one-workflow', 'label4')}</span>
+                    <p {...visualField('operational-information-in-one-workflow', 'body2')} className="text-xs font-semibold text-white">{text('operational-information-in-one-workflow', 'body2')}</p>
                     <div className="h-[1px] bg-white/10 my-2" />
                     <div className="grid grid-cols-2 gap-2 text-[10px] text-gray-300 font-mono">
-                      <div>• Single-leg status</div>
-                      <div>• Multi-leg programs</div>
+                      <div {...visualField('operational-information-in-one-workflow', 'text')}>{text('operational-information-in-one-workflow', 'text')}</div>
+                      <div {...visualField('operational-information-in-one-workflow', 'text2')}>{text('operational-information-in-one-workflow', 'text2')}</div>
                     </div>
                   </div>
 
@@ -811,21 +825,21 @@ export default function OperationsDispatch() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="p-3.5 bg-[#1267E5]/10 border border-[#1267E5]/30 rounded-lg text-left">
-                      <span className="text-[8px] font-mono text-[#39BFF8] block uppercase">Execution Data</span>
-                      <p className="text-[11px] font-bold text-white mt-1">Flight Status & Actual Times</p>
+                    <div className="p-3.5 bg-[#1267E5]/10 border border-[#1267E5]/30 rounded-lg text-start">
+                      <span {...visualField('operational-information-in-one-workflow', 'label5')} className="text-[8px] font-mono text-[#39BFF8] block uppercase">{text('operational-information-in-one-workflow', 'label5')}</span>
+                      <p {...visualField('operational-information-in-one-workflow', 'body3')} className="text-[11px] font-bold text-white mt-1">{text('operational-information-in-one-workflow', 'body3')}</p>
                     </div>
-                    <div className="p-3.5 bg-[#1267E5]/10 border border-[#1267E5]/30 rounded-lg text-left">
-                      <span className="text-[8px] font-mono text-[#39BFF8] block uppercase">Release Records</span>
-                      <p className="text-[11px] font-bold text-white mt-1">Checklists & Approvals</p>
+                    <div className="p-3.5 bg-[#1267E5]/10 border border-[#1267E5]/30 rounded-lg text-start">
+                      <span {...visualField('operational-information-in-one-workflow', 'label6')} className="text-[8px] font-mono text-[#39BFF8] block uppercase">{text('operational-information-in-one-workflow', 'label6')}</span>
+                      <p {...visualField('operational-information-in-one-workflow', 'body4')} className="text-[11px] font-bold text-white mt-1">{text('operational-information-in-one-workflow', 'body4')}</p>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div className="border-t border-white/10 pt-6 mt-8 flex justify-between items-end text-[10px] text-gray-300 font-mono relative z-10">
-                <span className="text-[#39BFF8]">Connected operational handovers</span>
-                <span className="text-gray-400">JoyaFleet Architecture</span>
+                <span {...visualField('operational-information-in-one-workflow', 'label7')} className="text-[#39BFF8]">{text('operational-information-in-one-workflow', 'label7')}</span>
+                <span {...visualField('operational-information-in-one-workflow', 'label8')} className="text-gray-400">{text('operational-information-in-one-workflow', 'label8')}</span>
               </div>
             </div>
 
@@ -833,24 +847,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 5 — STRUCTURED DISPATCH RELEASE */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'structured-dispatch-release': (
+      <section id="structured-dispatch-release" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-              STRUCTURED DISPATCH WORKFLOWS
+            <span {...visualField('structured-dispatch-release', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              {text('structured-dispatch-release', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Manage structured dispatch release workflows.
+            <h2 {...visualField('structured-dispatch-release', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('structured-dispatch-release', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Coordinate dispatch preparation, configured checks, operational review and release activities through a structured workflow.
+            <p {...visualField('structured-dispatch-release', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('structured-dispatch-release', 'body')}
             </p>
           </div>
 
@@ -862,28 +876,28 @@ export default function OperationsDispatch() {
                 data-aos="fade-up"
                 data-aos-duration="650"
                 data-aos-delay={idx * 100}
-                className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between text-left"
+                className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs flex flex-col justify-between text-start"
               >
                 <div>
                   <div className="flex justify-between items-start mb-6">
                     <span className="text-2xl font-extrabold text-[#1267E5] font-mono">
                       {stage.number}
                     </span>
-                    <span className={`text-[9px] font-mono border px-2 py-0.5 rounded uppercase ${stage.statusBg}`}>
+                    <span {...visualMember(stage, "statusLabel")} className={`text-[9px] font-mono border px-2 py-0.5 rounded uppercase ${stage.statusBg}`}>
                       {stage.statusLabel}
                     </span>
                   </div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-2">
+                  <h3 {...visualMember(stage, "title")} className="font-bold text-gray-900 text-lg mb-2">
                     {stage.title}
                   </h3>
-                  <p className="text-xs text-gray-600 leading-relaxed">
+                  <p {...visualMember(stage, "text")} className="text-xs text-gray-600 leading-relaxed">
                     {stage.text}
                   </p>
                 </div>
                 
                 <div className="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-500 font-mono uppercase">
-                  <span>State:</span>
-                  <span className="font-semibold text-gray-700">{stage.statusText}</span>
+                  <span {...visualField('structured-dispatch-release', 'label2')}>{text('structured-dispatch-release', 'label2')}</span>
+                  <span className="font-semibold text-gray-700">{ui(stage.statusText)}</span>
                 </div>
               </div>
             ))}
@@ -894,8 +908,8 @@ export default function OperationsDispatch() {
             data-aos-duration="600"
             className="bg-white/80 border border-[#1267E5]/20 p-6 rounded-2xl max-w-4xl mx-auto text-center mb-20 shadow-xs backdrop-blur-sm"
           >
-            <p className="text-xs sm:text-sm text-gray-700 leading-relaxed italic font-medium">
-              Dispatch workflows can include configurable checklists, accountable approvals, timestamps, signatures, fuel information and a structured release record.
+            <p {...visualField('structured-dispatch-release', 'body2')} className="text-xs sm:text-sm text-gray-700 leading-relaxed italic font-medium">
+              {text('structured-dispatch-release', 'body2')}
             </p>
           </div>
 
@@ -907,14 +921,14 @@ export default function OperationsDispatch() {
               data-aos-duration="750"
               className="lg:col-span-6 space-y-4"
             >
-              <h3 className="text-2xl font-bold text-gray-900 tracking-tight mb-6 text-left">
-                Support accountable release workflows
+              <h3 {...visualField('structured-dispatch-release', 'subheading')} className="text-2xl font-bold text-gray-900 tracking-tight mb-6 text-start">
+                {text('structured-dispatch-release', 'subheading')}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {dispatchCapabilities.map((cap, idx) => (
-                  <div key={idx} className="bg-white/80 backdrop-blur-md p-5 rounded-xl border border-[#1267E5]/15 text-left space-y-2 shadow-xs">
-                    <h4 className="font-bold text-sm text-gray-900">{cap.title}</h4>
-                    <p className="text-xs text-gray-600 leading-normal">{cap.text}</p>
+                  <div key={idx} className="bg-white/80 backdrop-blur-md p-5 rounded-xl border border-[#1267E5]/15 text-start space-y-2 shadow-xs">
+                    <h4 {...visualMember(cap, "title")} className="font-bold text-sm text-gray-900">{cap.title}</h4>
+                    <p {...visualMember(cap, "text")} className="text-xs text-gray-600 leading-normal">{cap.text}</p>
                   </div>
                 ))}
               </div>
@@ -933,15 +947,18 @@ export default function OperationsDispatch() {
                     <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                     <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                    JoyaFleet
+                  <span {...visualField('structured-dispatch-release', 'label3')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                    {text('structured-dispatch-release', 'label3')}
                   </span>
                 </div>
 
-                {OPERATIONS_VISUALS.dispatchWorkspace.imageUrl ? (
-                  <img 
-                    src={OPERATIONS_VISUALS.dispatchWorkspace.imageUrl} 
-                    alt={OPERATIONS_VISUALS.dispatchWorkspace.alt} 
+                {visuals.dispatchWorkspace.imageUrl ? (
+                  <img {...visualImage(visuals.dispatchWorkspace)}
+                    src={visuals.dispatchWorkspace.imageUrl}
+                    width={visuals.dispatchWorkspace.width}
+                    height={visuals.dispatchWorkspace.height}
+                    loading="lazy"
+                    alt={visuals.dispatchWorkspace.alt}
                     className="w-full h-auto object-cover rounded-xl aspect-[16/9] border border-gray-200 shadow-xs" 
                     referrerPolicy="no-referrer" 
                   />
@@ -951,19 +968,19 @@ export default function OperationsDispatch() {
                     
                     <div className="z-10 flex justify-between items-start">
                       <div>
-                        <span className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-semibold">RELEASE CONTROL</span>
-                        <h4 className="text-xs font-bold text-white tracking-wide uppercase font-mono">
-                          {OPERATIONS_VISUALS.dispatchWorkspace.title}
+                        <span {...visualField('structured-dispatch-release', 'label4')} className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-semibold">{text('structured-dispatch-release', 'label4')}</span>
+                        <h4 {...visualMember(visuals.dispatchWorkspace, "title")} className="text-xs font-bold text-white tracking-wide uppercase font-mono">
+                          {visuals.dispatchWorkspace.title}
                         </h4>
                       </div>
-                      <span className="text-[8px] font-mono border border-[#1267E5]/40 px-1.5 py-0.5 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
-                        JoyaFleet
+                      <span {...visualField('structured-dispatch-release', 'label5')} className="text-[8px] font-mono border border-[#1267E5]/40 px-1.5 py-0.5 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
+                        {text('structured-dispatch-release', 'label5')}
                       </span>
                     </div>
 
                     <div className="my-4 flex-1 flex flex-col justify-center space-y-3 z-10">
-                      <p className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
-                        {OPERATIONS_VISUALS.dispatchWorkspace.description}
+                      <p {...visualMember(visuals.dispatchWorkspace, "description")} className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
+                        {visuals.dispatchWorkspace.description}
                       </p>
                       <div className="space-y-1.5 pt-2">
                         <div className="h-1.5 w-10/12 bg-[#1267E5]/30 rounded" />
@@ -972,8 +989,8 @@ export default function OperationsDispatch() {
                     </div>
 
                     <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[9px] text-gray-400 font-mono z-10">
-                      <span className="text-[#39BFF8]">JOYAFLEET OPERATIONAL WORKFLOW</span>
-                      <span>JOYAFLEET RELEASE SYSTEM</span>
+                      <span {...visualField('structured-dispatch-release', 'label6')} className="text-[#39BFF8]">{text('structured-dispatch-release', 'label6')}</span>
+                      <span {...visualField('structured-dispatch-release', 'label7')}>{text('structured-dispatch-release', 'label7')}</span>
                     </div>
                   </div>
                 )}
@@ -984,9 +1001,9 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 6 — FROM DISPATCH TO FLIGHT EXECUTION */}
-      <section className="py-20 sm:py-28 bg-[#071B33] text-white border-t border-b border-[#1267E5]/30 relative overflow-hidden">
+    ),
+    'from-dispatch-to-flight-execution': (
+      <section id="from-dispatch-to-flight-execution" className="py-20 sm:py-28 bg-[#071B33] text-white border-t border-b border-[#1267E5]/30 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-96 h-96 bg-[#1267E5]/20 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#39BFF8]/15 rounded-full blur-[100px] pointer-events-none" />
         
@@ -995,16 +1012,16 @@ export default function OperationsDispatch() {
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/20 text-[#39BFF8] border border-[#1267E5]/30 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              FLIGHT EXECUTION RECORDS
+            <span {...visualField('from-dispatch-to-flight-execution', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/20 text-[#39BFF8] border border-[#1267E5]/30 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              {text('from-dispatch-to-flight-execution', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6">
-              Capture flight execution records through the operational lifecycle.
+            <h2 {...visualField('from-dispatch-to-flight-execution', 'heading')} className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6">
+              {text('from-dispatch-to-flight-execution', 'heading')}
             </h2>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-              Record relevant operational events including actual timings, fuel information, delays and journey details.
+            <p {...visualField('from-dispatch-to-flight-execution', 'body')} className="text-base sm:text-lg text-gray-300 leading-relaxed">
+              {text('from-dispatch-to-flight-execution', 'body')}
             </p>
           </div>
 
@@ -1012,7 +1029,7 @@ export default function OperationsDispatch() {
           <DispatchExecutionSelector stages={executionStages} />
 
           {/* Mobile vertical representation */}
-          <div className="block md:hidden space-y-6 relative mb-12 text-left">
+          <div className="block md:hidden space-y-6 relative mb-12 text-start">
             {executionStages.map((stage, idx) => (
               <div 
                 key={idx} 
@@ -1020,11 +1037,11 @@ export default function OperationsDispatch() {
               >
                 <div className="flex gap-3.5 items-center mb-2">
                   <span className="w-6 h-6 rounded-full bg-[#1267E5] text-white flex items-center justify-center font-bold text-xs border border-[#39BFF8]/40">
-                    0{idx + 1}
+                    <span {...visualField('from-dispatch-to-flight-execution', 'label2')}>{text('from-dispatch-to-flight-execution', 'label2')}</span>{idx + 1}
                   </span>
-                  <h3 className="text-sm font-bold text-white">{stage.title}</h3>
+                  <h3 {...visualMember(stage, "title")} className="text-sm font-bold text-white">{stage.title}</h3>
                 </div>
-                <p className="text-xs text-gray-300 leading-relaxed pl-9">
+                <p {...visualMember(stage, "text")} className="text-xs text-gray-300 leading-relaxed ps-9">
                   {stage.text}
                 </p>
               </div>
@@ -1033,24 +1050,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 7 — ACTUAL TIMES, FUEL, AND JOURNEY RECORDS */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'actual-times-fuel-and-journey-records': (
+      <section id="actual-times-fuel-and-journey-records" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              CONNECTED FLIGHT RECORDS
+            <span {...visualField('actual-times-fuel-and-journey-records', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              {text('actual-times-fuel-and-journey-records', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Capture the operational details that complete the journey.
+            <h2 {...visualField('actual-times-fuel-and-journey-records', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('actual-times-fuel-and-journey-records', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Maintain actual flight-event times, fuel information, delays, diversions and journey records within connected operational history.
+            <p {...visualField('actual-times-fuel-and-journey-records', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('actual-times-fuel-and-journey-records', 'body')}
             </p>
           </div>
 
@@ -1064,19 +1081,19 @@ export default function OperationsDispatch() {
                   data-aos="fade-up"
                   data-aos-duration="650"
                   data-aos-delay={idx * 100}
-                  className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-left flex flex-col justify-between"
+                  className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-start flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-2">
+                    <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-base mb-2">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed mb-4">
+                    <p {...visualMember(card, "description")} className="text-xs text-gray-600 leading-relaxed mb-4">
                       {card.description}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {card.points.map((pt, pIdx) => (
-                      <span key={pIdx} className="bg-white text-gray-800 text-[9px] font-semibold px-2 py-0.5 rounded border border-[#1267E5]/20 shadow-2xs">
+                      <span key={pIdx} {...visualMember(card, "points." + pIdx)} className="bg-white text-gray-800 text-[9px] font-semibold px-2 py-0.5 rounded border border-[#1267E5]/20 shadow-2xs">
                         {pt}
                       </span>
                     ))}
@@ -1098,15 +1115,18 @@ export default function OperationsDispatch() {
                     <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                     <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                    JoyaFleet
+                  <span {...visualField('actual-times-fuel-and-journey-records', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                    {text('actual-times-fuel-and-journey-records', 'label2')}
                   </span>
                 </div>
 
-                {OPERATIONS_VISUALS.journeyRecords.imageUrl ? (
-                  <img 
-                    src={OPERATIONS_VISUALS.journeyRecords.imageUrl} 
-                    alt={OPERATIONS_VISUALS.journeyRecords.alt} 
+                {visuals.journeyRecords.imageUrl ? (
+                  <img {...visualImage(visuals.journeyRecords)}
+                    src={visuals.journeyRecords.imageUrl}
+                    width={visuals.journeyRecords.width}
+                    height={visuals.journeyRecords.height}
+                    loading="lazy"
+                    alt={visuals.journeyRecords.alt}
                     className="w-full h-auto object-cover rounded-xl aspect-[16/10] border border-gray-200 shadow-xs" 
                     referrerPolicy="no-referrer" 
                   />
@@ -1116,19 +1136,19 @@ export default function OperationsDispatch() {
                     
                     <div className="z-10 flex justify-between items-start">
                       <div>
-                        <span className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-semibold">COMPLETED RECORD</span>
-                        <h4 className="text-xs font-bold text-white tracking-wide uppercase font-mono">
-                          {OPERATIONS_VISUALS.journeyRecords.title}
+                        <span {...visualField('actual-times-fuel-and-journey-records', 'label3')} className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-semibold">{text('actual-times-fuel-and-journey-records', 'label3')}</span>
+                        <h4 {...visualMember(visuals.journeyRecords, "title")} className="text-xs font-bold text-white tracking-wide uppercase font-mono">
+                          {visuals.journeyRecords.title}
                         </h4>
                       </div>
-                      <span className="text-[8px] font-mono border border-[#1267E5]/40 px-1.5 py-0.5 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
-                        JoyaFleet
+                      <span {...visualField('actual-times-fuel-and-journey-records', 'label4')} className="text-[8px] font-mono border border-[#1267E5]/40 px-1.5 py-0.5 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
+                        {text('actual-times-fuel-and-journey-records', 'label4')}
                       </span>
                     </div>
 
                     <div className="my-4 flex-1 flex flex-col justify-center space-y-3 z-10">
-                      <p className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
-                        {OPERATIONS_VISUALS.journeyRecords.description}
+                      <p {...visualMember(visuals.journeyRecords, "description")} className="text-[11px] text-gray-300 font-medium leading-relaxed max-w-sm">
+                        {visuals.journeyRecords.description}
                       </p>
                       <div className="space-y-1.5 pt-2">
                         <div className="h-1.5 w-11/12 bg-[#1267E5]/30 rounded" />
@@ -1137,8 +1157,8 @@ export default function OperationsDispatch() {
                     </div>
 
                     <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[9px] text-gray-400 font-mono z-10">
-                      <span className="text-[#39BFF8]">JOYAFLEET OPERATIONAL WORKFLOW</span>
-                      <span>JOYAFLEET HISTORY</span>
+                      <span {...visualField('actual-times-fuel-and-journey-records', 'label5')} className="text-[#39BFF8]">{text('actual-times-fuel-and-journey-records', 'label5')}</span>
+                      <span {...visualField('actual-times-fuel-and-journey-records', 'label6')}>{text('actual-times-fuel-and-journey-records', 'label6')}</span>
                     </div>
                   </div>
                 )}
@@ -1149,24 +1169,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 8 — OPERATIONAL HISTORY AND VISIBILITY */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'operational-history-and-visibility': (
+      <section id="operational-history-and-visibility" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              OPERATIONAL TRACEABILITY
+            <span {...visualField('operational-history-and-visibility', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              {text('operational-history-and-visibility', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Review the operation from current activity to completed records.
+            <h2 {...visualField('operational-history-and-visibility', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('operational-history-and-visibility', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Review operational activity through timeline, table, calendar, and history views.
+            <p {...visualField('operational-history-and-visibility', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('operational-history-and-visibility', 'body')}
             </p>
           </div>
 
@@ -1177,17 +1197,17 @@ export default function OperationsDispatch() {
                 data-aos="fade-up"
                 data-aos-duration="650"
                 data-aos-delay={idx * 100}
-                className="bg-white/80 backdrop-blur-md p-6 rounded-xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-left flex flex-col justify-between"
+                className="bg-white/80 backdrop-blur-md p-6 rounded-xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-start flex flex-col justify-between"
               >
                 <div>
                   <div className="w-8 h-8 rounded-lg bg-[#1267E5] text-white flex items-center justify-center text-xs font-mono font-bold mb-4 shadow-sm">
-                    0{idx + 1}
+                    <span {...visualField('operational-history-and-visibility', 'text')}>{text('operational-history-and-visibility', 'text')}</span>{idx + 1}
                   </div>
-                  <h3 className="font-bold text-gray-900 text-base mb-2">{card.title}</h3>
-                  <p className="text-xs text-gray-600 leading-relaxed">{card.text}</p>
+                  <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-base mb-2">{card.title}</h3>
+                  <p {...visualMember(card, "text")} className="text-xs text-gray-600 leading-relaxed">{card.text}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-gray-100 text-[10px] text-[#1267E5] font-mono font-semibold">
-                  Connected visibility
+                <div {...visualField('operational-history-and-visibility', 'text2')} className="mt-4 pt-3 border-t border-gray-100 text-[10px] text-[#1267E5] font-mono font-semibold">
+                  {text('operational-history-and-visibility', 'text2')}
                 </div>
               </div>
             ))}
@@ -1195,24 +1215,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 9 — ROLE-BASED OPERATIONS */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'role-based-operations': (
+      <section id="role-based-operations" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              ONE OPERATION. CLEAR RESPONSIBILITIES.
+            <span {...visualField('role-based-operations', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              {text('role-based-operations', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Provide operational teams with role-based access to relevant flight information.
+            <h2 {...visualField('role-based-operations', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('role-based-operations', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              JoyaFleet supports configurable access and connected operational workflows across management, operations, dispatch and flight crew.
+            <p {...visualField('role-based-operations', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('role-based-operations', 'body')}
             </p>
           </div>
 
@@ -1223,23 +1243,23 @@ export default function OperationsDispatch() {
                 data-aos="fade-up"
                 data-aos-duration="650"
                 data-aos-delay={idx * 100}
-                className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-left flex flex-col justify-between"
+                className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-start flex flex-col justify-between"
               >
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-3">
+                  <h3 {...visualMember(role, "title")} className="font-bold text-gray-900 text-lg mb-3">
                     {role.title}
                   </h3>
-                  <p className="text-xs text-gray-600 leading-relaxed mb-6">
+                  <p {...visualMember(role, "description")} className="text-xs text-gray-600 leading-relaxed mb-6">
                     {role.description}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[9px] font-mono tracking-wider text-[#1267E5] block uppercase mb-2 font-semibold">RELEVANT AREAS</span>
+                  <span {...visualField('role-based-operations', 'label2')} className="text-[9px] font-mono tracking-wider text-[#1267E5] block uppercase mb-2 font-semibold">{text('role-based-operations', 'label2')}</span>
                   <div className="space-y-1.5">
                     {role.points.map((pt, pIdx) => (
                       <div key={pIdx} className="flex gap-2 items-center text-[11px] text-gray-800 font-medium">
                         <Check size={12} className="text-[#1267E5] shrink-0" aria-hidden="true" />
-                        <span>{pt}</span>
+                        <span {...visualMember(role, "points." + pIdx)}>{pt}</span>
                       </div>
                     ))}
                   </div>
@@ -1250,24 +1270,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 10 — CONNECTED TO THE PLATFORM */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'connected-to-the-platform': (
+      <section id="connected-to-the-platform" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              CONNECTED ACROSS PRODUCTS
+            <span {...visualField('connected-to-the-platform', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              {text('connected-to-the-platform', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Connect operations with the wider JoyaFleet products.
+            <h2 {...visualField('connected-to-the-platform', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('connected-to-the-platform', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Approved schedules transition into operational trips while aircraft, crew and completed flight records remain connected across JoyaFleet products.
+            <p {...visualField('connected-to-the-platform', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('connected-to-the-platform', 'body')}
             </p>
           </div>
 
@@ -1279,19 +1299,19 @@ export default function OperationsDispatch() {
                 data-aos="fade-up"
                 data-aos-duration="650"
                 data-aos-delay={idx * 80}
-                className="bg-white/80 backdrop-blur-md p-6 rounded-xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-left flex flex-col justify-between group transition-all focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:outline-none"
+                className="bg-white/80 backdrop-blur-md p-6 rounded-xl border border-[#1267E5]/15 hover:border-[#1267E5] shadow-xs text-start flex flex-col justify-between group transition-all focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:outline-none"
               >
                 <div>
-                  <h3 className="font-bold text-gray-900 text-sm group-hover:text-[#1267E5] transition-colors mb-2">
+                  <h3 {...visualMember(mod, "title")} className="font-bold text-gray-900 text-sm group-hover:text-[#1267E5] transition-colors mb-2">
                     {mod.title}
                   </h3>
-                  <p className="text-[11px] text-gray-600 leading-relaxed mb-4">
+                  <p {...visualMember(mod, "text")} className="text-[11px] text-gray-600 leading-relaxed mb-4">
                     {mod.text}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#1267E5] mt-2">
-                  <span>View Module</span>
-                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  <span {...visualField('connected-to-the-platform', 'label2')}>{text('connected-to-the-platform', 'label2')}</span>
+                  <ArrowRight size={12} className="rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </div>
               </Link>
             ))}
@@ -1299,24 +1319,24 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 11 — CONFIGURED AROUND YOUR OPERATION */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'configured-around-your-operation': (
+      <section id="configured-around-your-operation" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left"
+            className="max-w-3xl mb-16 text-start"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              CONFIGURED FOR YOUR AIRLINE
+            <span {...visualField('configured-around-your-operation', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              {text('configured-around-your-operation', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Support the operational workflows your teams require.
+            <h2 {...visualField('configured-around-your-operation', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('configured-around-your-operation', 'heading')}
             </h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Configure selected operational settings, dispatch requirements, access responsibilities and report outputs, while assessing integrations against documented requirements.
+            <p {...visualField('configured-around-your-operation', 'body')} className="text-lg text-gray-700 leading-relaxed">
+              {text('configured-around-your-operation', 'body')}
             </p>
           </div>
 
@@ -1327,12 +1347,12 @@ export default function OperationsDispatch() {
                 data-aos="fade-up"
                 data-aos-duration="650"
                 data-aos-delay={idx * 100}
-                className="bg-white/80 backdrop-blur-md p-6 rounded-xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-left"
+                className="bg-white/80 backdrop-blur-md p-6 rounded-xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 transition-all shadow-xs text-start"
               >
-                <h3 className="font-bold text-gray-900 text-base mb-2">
+                <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-base mb-2">
                   {card.title}
                 </h3>
-                <p className="text-xs text-gray-600 leading-relaxed">
+                <p {...visualMember(card, "text")} className="text-xs text-gray-600 leading-relaxed">
                   {card.text}
                 </p>
               </div>
@@ -1344,35 +1364,35 @@ export default function OperationsDispatch() {
             data-aos-duration="600"
             className="text-center pt-4"
           >
-            <Link
+            <Link {...visualField('configured-around-your-operation', 'link')}
               to="/contact?intent=customization&module=operations-dispatch"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#1267E5] hover:bg-[#0E54BD] text-white font-bold rounded-lg transition-colors text-sm sm:text-base shadow-lg shadow-[#1267E5]/25 focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              Discuss Your Operations Requirements
-              <ArrowRight size={16} aria-hidden="true" />
+              {text('configured-around-your-operation', 'link')}
+              <ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
             </Link>
           </div>
 
         </div>
       </section>
-
-      {/* SECTION 12 — OPERATIONS WORKFLOW VISUAL */}
-      <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'operations-workflow-visual': (
+      <section id="operations-workflow-visual" className="py-20 sm:py-28 relative isolate">
         <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
           
           <div 
             data-aos="fade-up"
             data-aos-duration="700"
-            className="max-w-3xl mb-16 text-left mx-auto text-center"
+            className="max-w-3xl mb-16 text-start mx-auto text-center"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-              SEE THE OPERATION IN CONTEXT
+            <span {...visualField('operations-workflow-visual', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+              {text('operations-workflow-visual', 'label')}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-              Operations & Dispatch Workflow Overview
+            <h2 {...visualField('operations-workflow-visual', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+              {text('operations-workflow-visual', 'heading')}
             </h2>
-            <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-              Workflow representation of trip management, dispatch activities, operational records and completed flight information.
+            <p {...visualField('operations-workflow-visual', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+              {text('operations-workflow-visual', 'body')}
             </p>
           </div>
 
@@ -1389,16 +1409,19 @@ export default function OperationsDispatch() {
                   <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                   <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                 </div>
-                <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                  JoyaFleet
+                <span {...visualField('operations-workflow-visual', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                  {text('operations-workflow-visual', 'label2')}
                 </span>
               </div>
 
-              {OPERATIONS_VISUALS.operationsWorkspace.imageUrl ? (
-                <img 
-                  id={OPERATIONS_VISUALS.operationsWorkspace.id}
-                  src={OPERATIONS_VISUALS.operationsWorkspace.imageUrl} 
-                  alt={OPERATIONS_VISUALS.operationsWorkspace.alt} 
+              {visuals.operationsWorkspace.imageUrl ? (
+                <img {...visualImage(visuals.operationsWorkspace)}
+                  id={visuals.operationsWorkspace.id}
+                  src={visuals.operationsWorkspace.imageUrl}
+                  width={visuals.operationsWorkspace.width}
+                  height={visuals.operationsWorkspace.height}
+                  loading="lazy"
+                  alt={visuals.operationsWorkspace.alt}
                   className="w-full h-auto object-cover rounded-xl aspect-[16/9] border border-gray-200 shadow-xs" 
                   referrerPolicy="no-referrer" 
                 />
@@ -1408,21 +1431,21 @@ export default function OperationsDispatch() {
                   
                   <div className="z-10 flex justify-between items-start">
                     <div>
-                      <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] bg-[#1267E5]/20 px-2.5 py-0.5 rounded border border-[#39BFF8]/30 uppercase block w-fit mb-2 font-semibold">
-                        CONNECTED OPERATIONS WORKFLOW
+                      <span {...visualField('operations-workflow-visual', 'label3')} className="text-[10px] font-mono tracking-widest text-[#39BFF8] bg-[#1267E5]/20 px-2.5 py-0.5 rounded border border-[#39BFF8]/30 uppercase block w-fit mb-2 font-semibold">
+                        {text('operations-workflow-visual', 'label3')}
                       </span>
-                      <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight uppercase font-mono">
-                        {OPERATIONS_VISUALS.operationsWorkspace.title}
+                      <h3 {...visualMember(visuals.operationsWorkspace, "title")} className="text-lg sm:text-2xl font-bold text-white tracking-tight uppercase font-mono">
+                        {visuals.operationsWorkspace.title}
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono border border-[#1267E5]/40 px-2 py-1 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
-                      JoyaFleet
+                    <span {...visualField('operations-workflow-visual', 'label4')} className="text-[10px] font-mono border border-[#1267E5]/40 px-2 py-1 rounded text-[#39BFF8] bg-[#1267E5]/20 uppercase">
+                      {text('operations-workflow-visual', 'label4')}
                     </span>
                   </div>
 
-                  <div className="my-6 flex-1 flex flex-col justify-center space-y-4 z-10 text-left">
-                    <p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed max-w-xl">
-                      {OPERATIONS_VISUALS.operationsWorkspace.description}
+                  <div className="my-6 flex-1 flex flex-col justify-center space-y-4 z-10 text-start">
+                    <p {...visualMember(visuals.operationsWorkspace, "description")} className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed max-w-xl">
+                      {visuals.operationsWorkspace.description}
                     </p>
                     <div className="space-y-2 pt-2 max-w-md">
                       <div className="h-2 w-full bg-[#1267E5]/30 rounded" />
@@ -1432,8 +1455,8 @@ export default function OperationsDispatch() {
                   </div>
 
                   <div className="border-t border-white/10 pt-4 flex justify-between items-center text-[10px] text-gray-400 font-mono z-10">
-                    <span className="text-[#39BFF8]">JOYAFLEET WORKFLOW VISUAL</span>
-                    <span>JOYAFLEET OPERATIONS OVERVIEW</span>
+                    <span {...visualField('operations-workflow-visual', 'label5')} className="text-[#39BFF8]">{text('operations-workflow-visual', 'label5')}</span>
+                    <span {...visualField('operations-workflow-visual', 'label6')}>{text('operations-workflow-visual', 'label6')}</span>
                   </div>
                 </div>
               )}
@@ -1442,8 +1465,8 @@ export default function OperationsDispatch() {
 
         </div>
       </section>
-
-      {/* SECTION 13 — FINAL CTA WITH AVIATION THEME */}
+    ),
+    'operations-dispatch-cta-section': (
       <section id="operations-dispatch-cta-section" className="py-20 sm:py-28 relative isolate overflow-hidden">
         <div className="px-5 sm:px-8 max-w-5xl mx-auto w-full">
           <div className="aviation-cta-bg relative overflow-hidden rounded-3xl p-8 sm:p-14 text-white border border-[#1267E5]/30 shadow-2xl text-center">
@@ -1452,34 +1475,42 @@ export default function OperationsDispatch() {
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#1267E5]/25 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 max-w-3xl mx-auto">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/30 text-[#39BFF8] border border-[#1267E5]/40 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 font-mono">
-                <Sparkles size={12} className="text-[#39BFF8]" aria-hidden="true" /> CONNECTED FLIGHT OPERATIONS
+              <span {...visualField('operations-dispatch-cta-section', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/30 text-[#39BFF8] border border-[#1267E5]/40 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 font-mono">
+                <Sparkles size={12} className="text-[#39BFF8]" aria-hidden="true" />{text('operations-dispatch-cta-section', 'label')}
               </span>
 
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 leading-tight">
-                Connect flight planning, dispatch and operational execution.
+              <h2 {...visualField('operations-dispatch-cta-section', 'heading')} className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 leading-tight">
+                {text('operations-dispatch-cta-section', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed mb-10">
-                See how JoyaFleet can support trip management, dispatch workflows, flight records and operational coordination.
+              <p {...visualField('operations-dispatch-cta-section', 'body')} className="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed mb-10">
+                {text('operations-dispatch-cta-section', 'body')}
               </p>
 
               <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 w-full sm:max-w-md mx-auto mb-8">
-                <Link
+                <Link {...visualField('operations-dispatch-cta-section', 'link')}
                   to="/contact?intent=demo&module=operations-dispatch"
                   className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-8 py-3.5 rounded-lg text-sm sm:text-base shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none"
                 >
-                  Request a Demo
+                  {text('operations-dispatch-cta-section', 'link')}
                 </Link>
               </div>
 
-              <p className="text-xs text-gray-300 font-medium tracking-wide">
-                Cloud deployment • Migration assessment • Role-based training • Support under an agreed plan
+              <p {...visualField('operations-dispatch-cta-section', 'body2')} className="text-xs text-gray-300 font-medium tracking-wide">
+                {text('operations-dispatch-cta-section', 'body2')}
               </p>
             </div>
           </div>
         </div>
       </section>
+    ),
+  };
+  const order = new Set([...saved.keys(), ...productContent.sections.map(({ id }) => id)]);
 
-    </div>
+  return (
+  <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+        {[...order].filter((id) => Object.hasOwn(blocks, id) && saved.get(id)?.visible !== false).map((id) => (
+          <Fragment key={id}>{blocks[id]}</Fragment>
+        ))}
+      </div>
   );
 }

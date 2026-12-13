@@ -5,13 +5,15 @@ import { AuthorInitials } from '../components/AuthorInitials';
  */
 
 import Link from '../components/RouterLink';
+import NextLink from 'next/link';
 import { HeroBackground } from '../components/HeroBackground';
 import { BlogArticleActions } from '../components/BlogArticleActions';
 import { BookOpen, Clock, Calendar, Sparkles, CheckCircle2, ShieldCheck, BarChart3, ArrowRight, ArrowLeft } from 'lucide-react';
-import { BLOG_POSTS } from '../content/blog';
+import { BLOG_POSTS, type BlogPost } from '../content/blog';
 
-export function BlogArticleView({ slug }: { slug: string }) {
-  const article = BLOG_POSTS.find((post) => post.slug === slug || post.id === slug);
+export function BlogArticleView({ slug, article: edited, alternate, related = BLOG_POSTS, locale = 'en' }: { slug: string; article?: BlogPost; alternate?: string; related?: BlogPost[]; locale?: 'en' | 'fa' }) {
+  const fa = locale === 'fa';
+  const article = edited ?? BLOG_POSTS.find((post) => post.slug === slug || post.id === slug);
       if (!article) {
         return (
           <div className="w-full min-h-[70vh] flex flex-col items-center justify-center px-5 pt-32 pb-24 text-center pointer-events-auto relative isolate">
@@ -19,23 +21,23 @@ export function BlogArticleView({ slug }: { slug: string }) {
               <BookOpen size={32} />
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold text-[#10233F] mb-3">
-              Article Not Found
+              {fa ? 'مقاله پیدا نشد' : 'Article Not Found'}
             </h1>
             <p className="text-sm sm:text-base text-gray-600 mb-8 max-w-md">
-              The requested journal article could not be located or may have been moved.
+              {fa ? 'مقالهٔ درخواستی پیدا نشد.' : 'The requested journal article could not be located or may have been moved.'}
             </p>
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#002D70] hover:bg-[#071B33] text-white font-bold text-sm transition-all shadow-md shadow-[#002D70]/20"
             >
-              <ArrowLeft size={16} />
-              <span>Return to All Articles</span>
+              <ArrowLeft size={16} className="rtl:rotate-180" />
+              <span>{fa ? 'بازگشت به مقاله‌ها' : 'Return to All Articles'}</span>
             </Link>
           </div>
         );
       }
 
-      const otherArticles = BLOG_POSTS.filter(p => p.id !== article.id);
+      const otherArticles = related.filter(p => p.id !== article.id);
 
       return (
         <div className="w-full pointer-events-auto bg-transparent min-h-screen pt-28 sm:pt-36 pb-24 relative isolate">
@@ -43,14 +45,15 @@ export function BlogArticleView({ slug }: { slug: string }) {
           <div className="px-5 sm:px-8 max-w-5xl mx-auto w-full">
 
             {/* BACK BUTTON NAVIGATION */}
-            <div className="mb-8">
+            <div className="mb-8 flex flex-wrap items-center gap-5">
               <Link
                 to="/blog"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-[#1267E5]/20 text-[#002D70] hover:text-[#071B33] hover:bg-white text-xs sm:text-sm font-bold transition-all shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]"
               >
-                <ArrowLeft size={16} />
-                <span>Back to Journal Articles</span>
+                <ArrowLeft size={16} className="rtl:rotate-180" />
+                <span>{fa ? 'بازگشت به بلاگ' : 'Back to Journal Articles'}</span>
               </Link>
+              {alternate && <NextLink href={alternate} hrefLang={fa ? 'en' : 'fa'} lang={fa ? 'en' : 'fa'} className="font-semibold text-blue-800 underline">{fa ? 'English' : 'فارسی'}</NextLink>}
             </div>
 
             {/* MAIN ARTICLE CARD */}
@@ -108,7 +111,7 @@ export function BlogArticleView({ slug }: { slug: string }) {
                   <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-blue-50/90 border border-[#1267E5]/25 shadow-xs">
                     <div className="flex items-center gap-2 mb-3 text-[#002D70] font-extrabold text-xs uppercase tracking-wider">
                       <Sparkles size={16} className="text-[#1267E5]" />
-                      <span>Executive Summary for Airline Leadership</span>
+                      <span>{fa ? 'خلاصهٔ مدیریتی' : 'Executive Summary for Airline Leadership'}</span>
                     </div>
                     <p className="text-base sm:text-lg text-gray-900 leading-relaxed font-sans font-medium">
                       {article.content.executiveSummary}
@@ -142,10 +145,10 @@ export function BlogArticleView({ slug }: { slug: string }) {
                         </blockquote>
                       )}
 
-                      {section.bulletPoints && (
+                      {!!section.bulletPoints?.length && (
                         <div className="mt-6 pt-6 border-t border-slate-200">
                           <span className="text-xs font-bold uppercase tracking-wider text-[#002D70] mb-3 block">
-                            Key Capabilities in Joya Fleet:
+                            {fa ? 'قابلیت‌های اصلی جویا فلیت' : 'Key Capabilities in Joya Fleet:'}
                           </span>
                           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {section.bulletPoints.map((bp, bpIdx) => (
@@ -157,6 +160,10 @@ export function BlogArticleView({ slug }: { slug: string }) {
                           </ul>
                         </div>
                       )}
+                      {section.images?.map((image) => (
+                        <img key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height}
+                          loading="lazy" decoding="async" className="mt-6 h-auto max-w-full rounded-xl" />
+                      ))}
                     </div>
                   ))}
                 </div>
@@ -167,7 +174,7 @@ export function BlogArticleView({ slug }: { slug: string }) {
                     <div className="w-8 h-8 rounded-lg bg-[#EE1C25] text-white flex items-center justify-center shadow-xs">
                       <BarChart3 size={18} />
                     </div>
-                    <span>Key Executive Takeaways</span>
+                    <span>{fa ? 'نکته‌های کلیدی' : 'Key Executive Takeaways'}</span>
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {article.content.takeaways.map((takeaway, tIdx) => (
@@ -187,17 +194,17 @@ export function BlogArticleView({ slug }: { slug: string }) {
                 <div className="mt-12 pt-8 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-6">
                   <div>
                     <h4 className="text-lg font-bold text-[#10233F] mb-1">
-                      Ready to modernize your airline operations?
+                      {fa ? 'امکانات جویا فلیت را در یک دموی عملیاتی ببینید.' : 'Ready to modernize your airline operations?'}
                     </h4>
                     <p className="text-xs sm:text-sm text-gray-600">
-                      Schedule a live interactive workflow demonstration with our aviation engineering team.
+                      {fa ? 'برای نمایش گردش کار مورد نیازتان با تیم مهندسی هوانوردی ما هماهنگ کنید.' : 'Schedule a live interactive workflow demonstration with our aviation engineering team.'}
                     </p>
                   </div>
                   <Link
                     to="/contact?intent=demo"
                     className="px-8 py-4 rounded-xl bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-[#EE1C25]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25]"
                   >
-                    Request a Demo
+                    {fa ? 'درخواست دمو' : 'Request a Demo'}
                   </Link>
                 </div>
 
@@ -208,7 +215,7 @@ export function BlogArticleView({ slug }: { slug: string }) {
             {otherArticles.length > 0 && (
               <div className="mt-16">
                 <h3 className="text-2xl font-extrabold text-[#10233F] tracking-tight mb-8">
-                  Explore Other Journal Articles
+                  {fa ? 'مقاله‌های دیگر' : 'Explore Other Journal Articles'}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {otherArticles.map((post) => (
@@ -238,7 +245,7 @@ export function BlogArticleView({ slug }: { slug: string }) {
                       <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#002D70]">
                         <span className="font-mono text-gray-500 text-[11px]">{post.date}</span>
                         <span className="flex items-center gap-1 text-[#EE1C25] group-hover:translate-x-1 transition-transform">
-                          Read Article <ArrowRight size={14} />
+                          {fa ? 'خواندن مقاله' : 'Read Article'} <ArrowRight size={14} className="rtl:rotate-180" />
                         </span>
                       </div>
                     </Link>

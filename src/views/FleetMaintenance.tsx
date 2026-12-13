@@ -1,3 +1,9 @@
+import { visualField, visualMember, visualFields, visualImage, visualImageCopy } from '../content/visual-binding';
+import { productUi } from '../content/product-ui';
+import { Fragment, type ReactNode as ProductBlock } from 'react';
+import { PRODUCT_CONTENT as productContent } from '../content/product-pages/fleet-maintenance';
+import { productVisuals, productText } from '../content/product-copy';
+import type { ContentDocument } from '../content/site-contract';
 import React from 'react';
 import Image from 'next/image';
 import Link from '../components/RouterLink';
@@ -32,6 +38,8 @@ interface ProductVisual {
 }
 
 interface ProductVisualFrameProps {
+  binding?: ReturnType<typeof visualImage>;
+  locale?: 'en' | 'fa';
   id: string;
   title: string;
   description: string;
@@ -44,6 +52,7 @@ interface ProductVisualFrameProps {
 }
 
 export function ProductVisualFrame({
+  binding,
   id,
   title,
   description,
@@ -52,17 +61,20 @@ export function ProductVisualFrame({
   imageUrl,
   width,
   height,
-  children
+  children,
+  locale = 'en',
 }: ProductVisualFrameProps) {
+  const ui = (value: string) => productUi(value, locale);
   const aspectClass = aspectRatio === "16:9" ? "aspect-[16/9]" : "aspect-[16/10]";
 
   if (imageUrl?.startsWith('/')) {
-    return <Image id={id} src={imageUrl} alt={alt} width={width ?? 1200} height={height ?? 750} sizes="(max-width: 1024px) calc(100vw - 4rem), 58vw" className={`h-auto w-full object-cover rounded-xl border border-gray-200/80 shadow-md ${aspectClass}`} />;
+    return <Image {...binding} id={id} src={imageUrl} alt={alt} width={width ?? 1200} height={height ?? 750} sizes="(max-width: 1024px) calc(100vw - 4rem), 58vw" className={`h-auto w-full object-cover rounded-xl border border-gray-200/80 shadow-md ${aspectClass}`} />;
   }
 
   if (imageUrl) {
     return (
       <img
+        {...binding}
         id={id}
         src={imageUrl}
         alt={alt}
@@ -75,6 +87,8 @@ export function ProductVisualFrame({
   return (
     <div
       id={id}
+      {...binding}
+      data-visual-kind={binding ? "image" : undefined}
       role="img"
       aria-label={alt}
       className={`relative w-full overflow-hidden rounded-xl border border-[#1267E5]/30 bg-gradient-to-b from-[#071B33] to-[#0A2240] p-6 flex flex-col justify-between text-white shadow-inner ${aspectClass}`}
@@ -82,16 +96,14 @@ export function ProductVisualFrame({
       <div className="absolute inset-0 bg-radial-gradient from-[#1267E5]/20 to-transparent pointer-events-none" />
       
       <div className="z-10">
-        <span className="text-[11px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-1 font-semibold">
-          JOYA FLEET PRODUCT WORKSPACE
-        </span>
-        <h4 className="text-xs font-bold text-white tracking-wide uppercase font-mono">
+        <span className="text-[11px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-1 font-semibold">{ui("JOYA FLEET PRODUCT WORKSPACE")}</span>
+        <h4 {...visualImageCopy(binding, 'title')} className="text-xs font-bold text-white tracking-wide uppercase font-mono">
           {title}
         </h4>
       </div>
 
       <div className="my-4 flex-1 flex flex-col justify-center space-y-3 z-10">
-        <p className="text-[11px] text-gray-200 font-medium leading-relaxed max-w-sm">
+        <p {...visualImageCopy(binding, 'description')} className="text-[11px] text-gray-200 font-medium leading-relaxed max-w-sm">
           {description}
         </p>
         {children ? (
@@ -105,8 +117,8 @@ export function ProductVisualFrame({
       </div>
 
       <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[10px] text-[#39BFF8] font-mono z-10">
-        <span>JOYA FLEET PRODUCT WORKSPACE</span>
-        <span>CONNECTED FLEET PLANNING CONTEXT</span>
+        <span>{ui("JOYA FLEET PRODUCT WORKSPACE")}</span>
+        <span>{ui("CONNECTED FLEET PLANNING CONTEXT")}</span>
       </div>
     </div>
   );
@@ -189,324 +201,326 @@ interface ConnectedModule {
   destination: string;
 }
 
-export default function FleetMaintenance() {
+export default function FleetMaintenance({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
+  const ui = (value: string) => productUi(value, locale);
+  const saved = new Map(document.sections.map((section) => [section.id, section]));
+  const visuals = productVisuals(FLEET_MAINTENANCE_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'));
+  const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
   // Section 2 Data
   const challengeCards: ValueCard[] = [
     {
-      title: "Connected Aircraft Information",
-      text: "Keep operational aircraft data, home-base information, status and relevant planning settings within one structured fleet record.",
+      title: text('the-fleet-planning-challenge', 'challengeCards.1.title'),
+      text: text('the-fleet-planning-challenge', 'challengeCards.1.text'),
       icon: <Plane size={20} className="text-gray-950" />
-    },
+    , ...visualFields({ "title": ['the-fleet-planning-challenge', 'challengeCards.1.title'], "text": ['the-fleet-planning-challenge', 'challengeCards.1.text'] }), },
     {
-      title: "Availability in Context",
-      text: "Review relevant planned flights, aircraft status, scheduled maintenance and AOG periods when coordinating fleet use.",
+      title: text('the-fleet-planning-challenge', 'challengeCards.2.title'),
+      text: text('the-fleet-planning-challenge', 'challengeCards.2.text'),
       icon: <Layers size={20} className="text-gray-950" />
-    },
+    , ...visualFields({ "title": ['the-fleet-planning-challenge', 'challengeCards.2.title'], "text": ['the-fleet-planning-challenge', 'challengeCards.2.text'] }), },
     {
-      title: "Maintenance Visible to Operations",
-      text: "Keep scheduled maintenance and AOG periods visible alongside operational planning.",
+      title: text('the-fleet-planning-challenge', 'challengeCards.3.title'),
+      text: text('the-fleet-planning-challenge', 'challengeCards.3.text'),
       icon: <Wrench size={20} className="text-gray-950" />
-    }
+    , ...visualFields({ "title": ['the-fleet-planning-challenge', 'challengeCards.3.title'], "text": ['the-fleet-planning-challenge', 'challengeCards.3.text'] }), }
   ];
 
   // Section 3 Data
   const capabilities: CapabilityBlock[] = [
     {
-      title: "Aircraft Identity & Structure",
-      description: "Maintain relevant aircraft identity, type, home-base and fleet information within one operational profile.",
+      title: text('operational-aircraft-profiles', 'capabilities.1.title'),
+      description: text('operational-aircraft-profiles', 'capabilities.1.description'),
       points: [
-        "Registration information",
-        "Aircraft type",
-        "Serial number",
-        "Primary home base"
+        text('operational-aircraft-profiles', 'capabilities.1.points.1'),
+        text('operational-aircraft-profiles', 'capabilities.1.points.2'),
+        text('operational-aircraft-profiles', 'capabilities.1.points.3'),
+        text('operational-aircraft-profiles', 'capabilities.1.points.4')
       ],
-      visual: FLEET_MAINTENANCE_VISUALS.identity
-    },
+      visual: visuals.identity
+    , ...visualFields({ "title": ['operational-aircraft-profiles', 'capabilities.1.title'], "description": ['operational-aircraft-profiles', 'capabilities.1.description'] , "points.0": ['operational-aircraft-profiles', 'capabilities.1.points.1'], "points.1": ['operational-aircraft-profiles', 'capabilities.1.points.2'], "points.2": ['operational-aircraft-profiles', 'capabilities.1.points.3'], "points.3": ['operational-aircraft-profiles', 'capabilities.1.points.4'] }), },
     {
-      title: "Operational Aircraft Information",
-      description: "Maintain selected aircraft characteristics and operational reference information within the aircraft profile.",
+      title: text('operational-aircraft-profiles', 'capabilities.2.title'),
+      description: text('operational-aircraft-profiles', 'capabilities.2.description'),
       points: [
-        "Operational characteristics",
-        "Configured aircraft information",
-        "Supporting reference data",
-        "Fleet classification"
+        text('operational-aircraft-profiles', 'capabilities.2.points.1'),
+        text('operational-aircraft-profiles', 'capabilities.2.points.2'),
+        text('operational-aircraft-profiles', 'capabilities.2.points.3'),
+        text('operational-aircraft-profiles', 'capabilities.2.points.4')
       ],
-      visual: FLEET_MAINTENANCE_VISUALS.capacity
-    },
+      visual: visuals.capacity
+    , ...visualFields({ "title": ['operational-aircraft-profiles', 'capabilities.2.title'], "description": ['operational-aircraft-profiles', 'capabilities.2.description'] , "points.0": ['operational-aircraft-profiles', 'capabilities.2.points.1'], "points.1": ['operational-aircraft-profiles', 'capabilities.2.points.2'], "points.2": ['operational-aircraft-profiles', 'capabilities.2.points.3'], "points.3": ['operational-aircraft-profiles', 'capabilities.2.points.4'] }), },
     {
-      title: "Aircraft Planning Context",
-      description: "Keep relevant aircraft information available for scheduling and operational coordination.",
+      title: text('operational-aircraft-profiles', 'capabilities.3.title'),
+      description: text('operational-aircraft-profiles', 'capabilities.3.description'),
       points: [
-        "Aircraft availability context",
-        "Operational status",
-        "Schedule relationships",
-        "Supporting aircraft records"
+        text('operational-aircraft-profiles', 'capabilities.3.points.1'),
+        text('operational-aircraft-profiles', 'capabilities.3.points.2'),
+        text('operational-aircraft-profiles', 'capabilities.3.points.3'),
+        text('operational-aircraft-profiles', 'capabilities.3.points.4')
       ],
-      visual: FLEET_MAINTENANCE_VISUALS.performance
-    },
+      visual: visuals.performance
+    , ...visualFields({ "title": ['operational-aircraft-profiles', 'capabilities.3.title'], "description": ['operational-aircraft-profiles', 'capabilities.3.description'] , "points.0": ['operational-aircraft-profiles', 'capabilities.3.points.1'], "points.1": ['operational-aircraft-profiles', 'capabilities.3.points.2'], "points.2": ['operational-aircraft-profiles', 'capabilities.3.points.3'], "points.3": ['operational-aircraft-profiles', 'capabilities.3.points.4'] }), },
     {
-      title: "Operational Defaults",
-      description: "Configure selected aircraft planning defaults around documented airline procedures.",
+      title: text('operational-aircraft-profiles', 'capabilities.4.title'),
+      description: text('operational-aircraft-profiles', 'capabilities.4.description'),
       points: [
-        "Default crew context",
-        "Flight-rule settings",
-        "Ground-time settings",
-        "Operational configuration"
+        text('operational-aircraft-profiles', 'capabilities.4.points.1'),
+        text('operational-aircraft-profiles', 'capabilities.4.points.2'),
+        text('operational-aircraft-profiles', 'capabilities.4.points.3'),
+        text('operational-aircraft-profiles', 'capabilities.4.points.4')
       ],
-      visual: FLEET_MAINTENANCE_VISUALS.defaults
-    }
+      visual: visuals.defaults
+    , ...visualFields({ "title": ['operational-aircraft-profiles', 'capabilities.4.title'], "description": ['operational-aircraft-profiles', 'capabilities.4.description'] , "points.0": ['operational-aircraft-profiles', 'capabilities.4.points.1'], "points.1": ['operational-aircraft-profiles', 'capabilities.4.points.2'], "points.2": ['operational-aircraft-profiles', 'capabilities.4.points.3'], "points.3": ['operational-aircraft-profiles', 'capabilities.4.points.4'] }), }
   ];
 
   // Section 4 Data
   const availabilityCards: ActivityCard[] = [
     {
-      title: "Aircraft Status",
-      text: "Keep relevant operational aircraft status visible during planning."
-    },
+      title: text('aircraft-availability-in-context', 'availabilityCards.1.title'),
+      text: text('aircraft-availability-in-context', 'availabilityCards.1.text')
+    , ...visualFields({ "title": ['aircraft-availability-in-context', 'availabilityCards.1.title'], "text": ['aircraft-availability-in-context', 'availabilityCards.1.text'] }), },
     {
-      title: "Planned Flight Activity",
-      text: "Review planned flights connected to the selected aircraft."
-    },
+      title: text('aircraft-availability-in-context', 'availabilityCards.2.title'),
+      text: text('aircraft-availability-in-context', 'availabilityCards.2.text')
+    , ...visualFields({ "title": ['aircraft-availability-in-context', 'availabilityCards.2.title'], "text": ['aircraft-availability-in-context', 'availabilityCards.2.text'] }), },
     {
-      title: "Maintenance Context",
-      text: "Review scheduled maintenance and AOG periods alongside the flying program."
-    },
+      title: text('aircraft-availability-in-context', 'availabilityCards.3.title'),
+      text: text('aircraft-availability-in-context', 'availabilityCards.3.text')
+    , ...visualFields({ "title": ['aircraft-availability-in-context', 'availabilityCards.3.title'], "text": ['aircraft-availability-in-context', 'availabilityCards.3.text'] }), },
     {
-      title: "Home-Base Context",
-      text: "Keep relevant home-base information available during fleet coordination."
-    }
+      title: text('aircraft-availability-in-context', 'availabilityCards.4.title'),
+      text: text('aircraft-availability-in-context', 'availabilityCards.4.text')
+    , ...visualFields({ "title": ['aircraft-availability-in-context', 'availabilityCards.4.title'], "text": ['aircraft-availability-in-context', 'availabilityCards.4.text'] }), }
   ];
 
   // Section 5 Data - Maintenance Planning Capabilities
   const maintenanceCapabilities = [
     {
-      title: "Scheduled Maintenance Activity",
-      description: "Record and review planned maintenance periods connected to the affected aircraft.",
-      labels: ["Planned start", "Planned end", "Aircraft", "Planning status"]
-    },
+      title: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.1.title'),
+      description: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.1.description'),
+      labels: [ui("Planned start"), ui("Planned end"), ui("Aircraft"), ui("Planning status")]
+    , ...visualFields({ "title": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.1.title'], "description": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.1.description'] }), },
     {
-      title: "Work Orders",
-      description: "Maintain work-order status, notes and supporting records within the maintenance-planning workflow.",
-      labels: ["Work-order information", "Open status", "Completed status", "Supporting notes"]
-    },
+      title: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.2.title'),
+      description: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.2.description'),
+      labels: [ui("Work-order information"), ui("Open status"), ui("Completed status"), ui("Supporting notes")]
+    , ...visualFields({ "title": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.2.title'], "description": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.2.description'] }), },
     {
-      title: "Maintenance Context",
-      description: "Keep relevant maintenance location and planning information connected to the activity when configured.",
-      labels: ["Maintenance location", "Planning information", "Aircraft context", "Supporting records"]
-    },
+      title: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.3.title'),
+      description: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.3.description'),
+      labels: [ui("Maintenance location"), ui("Planning information"), ui("Aircraft context"), ui("Supporting records")]
+    , ...visualFields({ "title": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.3.title'], "description": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.3.description'] }), },
     {
-      title: "Notes and Attachments",
-      description: "Maintain relevant notes, tags and attachments alongside the maintenance record.",
-      labels: ["Notes", "Tags", "Attachments", "Supporting documents"]
-    }
+      title: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.4.title'),
+      description: text('maintenance-planning-alongside-operations', 'maintenanceCapabilities.4.description'),
+      labels: [ui("Notes"), ui("Tags"), ui("Attachments"), ui("Supporting documents")]
+    , ...visualFields({ "title": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.4.title'], "description": ['maintenance-planning-alongside-operations', 'maintenanceCapabilities.4.description'] }), }
   ];
 
   // Section 6 Data - AOG
   const aogItems = [
     {
-      title: "Aircraft Impact",
-      text: "Connect the AOG period to the relevant aircraft and operational planning context."
-    },
+      title: text('aog-visibility', 'aogItems.1.title'),
+      text: text('aog-visibility', 'aogItems.1.text')
+    , ...visualFields({ "title": ['aog-visibility', 'aogItems.1.title'], "text": ['aog-visibility', 'aogItems.1.text'] }), },
     {
-      title: "Time Visibility",
-      text: "Maintain relevant start and end information for the aircraft-on-ground period."
-    },
+      title: text('aog-visibility', 'aogItems.2.title'),
+      text: text('aog-visibility', 'aogItems.2.text')
+    , ...visualFields({ "title": ['aog-visibility', 'aogItems.2.title'], "text": ['aog-visibility', 'aogItems.2.text'] }), },
     {
-      title: "Operational Awareness",
-      text: "Keep relevant AOG information available to planning and operations teams."
-    }
+      title: text('aog-visibility', 'aogItems.3.title'),
+      text: text('aog-visibility', 'aogItems.3.text')
+    , ...visualFields({ "title": ['aog-visibility', 'aogItems.3.title'], "text": ['aog-visibility', 'aogItems.3.text'] }), }
   ];
 
   // Section 7 Data - Maintenance status and limits
   const limitCards = [
     {
-      title: "Planning Status",
-      text: "Review relevant planned, open and completed maintenance activity."
-    },
+      title: text('maintenance-status-and-limit-context', 'limitCards.1.title'),
+      text: text('maintenance-status-and-limit-context', 'limitCards.1.text')
+    , ...visualFields({ "title": ['maintenance-status-and-limit-context', 'limitCards.1.title'], "text": ['maintenance-status-and-limit-context', 'limitCards.1.text'] }), },
     {
-      title: "Aircraft Relationship",
-      text: "Keep maintenance activity connected to the affected aircraft."
-    },
+      title: text('maintenance-status-and-limit-context', 'limitCards.2.title'),
+      text: text('maintenance-status-and-limit-context', 'limitCards.2.text')
+    , ...visualFields({ "title": ['maintenance-status-and-limit-context', 'limitCards.2.title'], "text": ['maintenance-status-and-limit-context', 'limitCards.2.text'] }), },
     {
-      title: "Schedule Context",
-      text: "Review how scheduled maintenance periods relate to planned flying activity."
-    },
+      title: text('maintenance-status-and-limit-context', 'limitCards.3.title'),
+      text: text('maintenance-status-and-limit-context', 'limitCards.3.text')
+    , ...visualFields({ "title": ['maintenance-status-and-limit-context', 'limitCards.3.title'], "text": ['maintenance-status-and-limit-context', 'limitCards.3.text'] }), },
     {
-      title: "Supporting Records",
-      text: "Keep relevant work orders, notes and attachments available within the planning record."
-    }
+      title: text('maintenance-status-and-limit-context', 'limitCards.4.title'),
+      text: text('maintenance-status-and-limit-context', 'limitCards.4.text')
+    , ...visualFields({ "title": ['maintenance-status-and-limit-context', 'limitCards.4.title'], "text": ['maintenance-status-and-limit-context', 'limitCards.4.text'] }), }
   ];
 
   // Section 8 Data - Stages
   const workflowStages: WorkflowStage[] = [
     {
       step: "01",
-      title: "Aircraft Profile",
-      text: "Maintain relevant operational aircraft information and configured defaults."
-    },
+      title: text('connected-to-flight-planning', 'workflowStages.1.title'),
+      text: text('connected-to-flight-planning', 'workflowStages.1.text')
+    , ...visualFields({ "title": ['connected-to-flight-planning', 'workflowStages.1.title'], "text": ['connected-to-flight-planning', 'workflowStages.1.text'] }), },
     {
       step: "02",
-      title: "Availability Context",
-      text: "Review relevant flight, status and scheduled maintenance information."
-    },
+      title: text('connected-to-flight-planning', 'workflowStages.2.title'),
+      text: text('connected-to-flight-planning', 'workflowStages.2.text')
+    , ...visualFields({ "title": ['connected-to-flight-planning', 'workflowStages.2.title'], "text": ['connected-to-flight-planning', 'workflowStages.2.text'] }), },
     {
       step: "03",
-      title: "Flight Scheduling",
-      text: "Coordinate planned flying activity around available operational context."
-    },
+      title: text('connected-to-flight-planning', 'workflowStages.3.title'),
+      text: text('connected-to-flight-planning', 'workflowStages.3.text')
+    , ...visualFields({ "title": ['connected-to-flight-planning', 'workflowStages.3.title'], "text": ['connected-to-flight-planning', 'workflowStages.3.text'] }), },
     {
       step: "04",
-      title: "Maintenance Activity",
-      text: "Keep scheduled maintenance and AOG periods visible alongside planning."
-    },
+      title: text('connected-to-flight-planning', 'workflowStages.4.title'),
+      text: text('connected-to-flight-planning', 'workflowStages.4.text')
+    , ...visualFields({ "title": ['connected-to-flight-planning', 'workflowStages.4.title'], "text": ['connected-to-flight-planning', 'workflowStages.4.text'] }), },
     {
       step: "05",
-      title: "Operations & Reporting",
-      text: "Use connected aircraft and operational information in daily workflows and configurable reports."
-    }
+      title: text('connected-to-flight-planning', 'workflowStages.5.title'),
+      text: text('connected-to-flight-planning', 'workflowStages.5.text')
+    , ...visualFields({ "title": ['connected-to-flight-planning', 'workflowStages.5.title'], "text": ['connected-to-flight-planning', 'workflowStages.5.text'] }), }
   ];
 
   // Section 9 Data - Role-based
   const roleCards: RoleCard[] = [
     {
-      title: "Executive Management",
-      description: "Maintain clearer oversight of fleet structure, operational status and relevant reporting information.",
-      areas: ["Fleet visibility", "Aircraft status", "Reports"]
-    },
+      title: text('fleet-visibility-for-different-roles', 'roleCards.1.title'),
+      description: text('fleet-visibility-for-different-roles', 'roleCards.1.description'),
+      areas: [ui("Fleet visibility"), ui("Aircraft status"), ui("Reports")]
+    , ...visualFields({ "title": ['fleet-visibility-for-different-roles', 'roleCards.1.title'], "description": ['fleet-visibility-for-different-roles', 'roleCards.1.description'] }), },
     {
-      title: "Flight Planning",
-      description: "Review aircraft information, operational defaults and availability context during schedule planning.",
-      areas: ["Aircraft assignment", "Availability context", "Flight scheduling"]
-    },
+      title: text('fleet-visibility-for-different-roles', 'roleCards.2.title'),
+      description: text('fleet-visibility-for-different-roles', 'roleCards.2.description'),
+      areas: [ui("Aircraft assignment"), ui("Availability context"), ui("Flight scheduling")]
+    , ...visualFields({ "title": ['fleet-visibility-for-different-roles', 'roleCards.2.title'], "description": ['fleet-visibility-for-different-roles', 'roleCards.2.description'] }), },
     {
-      title: "Operations & Dispatch",
-      description: "Keep relevant aircraft status, operational information and maintenance activity connected to daily flight operations.",
-      areas: ["Aircraft status", "Operational records", "Maintenance visibility"]
-    },
+      title: text('fleet-visibility-for-different-roles', 'roleCards.3.title'),
+      description: text('fleet-visibility-for-different-roles', 'roleCards.3.description'),
+      areas: [ui("Aircraft status"), ui("Operational records"), ui("Maintenance visibility")]
+    , ...visualFields({ "title": ['fleet-visibility-for-different-roles', 'roleCards.3.title'], "description": ['fleet-visibility-for-different-roles', 'roleCards.3.description'] }), },
     {
-      title: "Maintenance Planning",
-      description: "Maintain scheduled maintenance activity, AOG periods, work-order information and supporting records.",
-      areas: ["Maintenance activity", "AOG periods", "Work orders"]
-    }
+      title: text('fleet-visibility-for-different-roles', 'roleCards.4.title'),
+      description: text('fleet-visibility-for-different-roles', 'roleCards.4.description'),
+      areas: [ui("Maintenance activity"), ui("AOG periods"), ui("Work orders")]
+    , ...visualFields({ "title": ['fleet-visibility-for-different-roles', 'roleCards.4.title'], "description": ['fleet-visibility-for-different-roles', 'roleCards.4.description'] }), }
   ];
 
   // Section 10 Data
   const connectedModules: ConnectedModule[] = [
     {
-      title: "Flight Scheduling",
-      text: "Use relevant aircraft availability and operational information during schedule planning.",
+      title: text('connected-across-the-platform', 'connectedModules.1.title'),
+      text: text('connected-across-the-platform', 'connectedModules.1.text'),
       destination: "/products/flight-scheduling"
-    },
+    , ...visualFields({ "title": ['connected-across-the-platform', 'connectedModules.1.title'], "text": ['connected-across-the-platform', 'connectedModules.1.text'] }), },
     {
-      title: "Operations & Dispatch",
-      text: "Keep aircraft information connected to trip preparation and flight execution records.",
+      title: text('connected-across-the-platform', 'connectedModules.2.title'),
+      text: text('connected-across-the-platform', 'connectedModules.2.text'),
       destination: "/products/operations-dispatch"
-    },
+    , ...visualFields({ "title": ['connected-across-the-platform', 'connectedModules.2.title'], "text": ['connected-across-the-platform', 'connectedModules.2.text'] }), },
     {
-      title: "Crew Management & FTL",
-      text: "Coordinate relevant aircraft-type and crew-requirement context during planning.",
+      title: text('connected-across-the-platform', 'connectedModules.3.title'),
+      text: text('connected-across-the-platform', 'connectedModules.3.text'),
       destination: "/products/crew-management-ftl"
-    },
+    , ...visualFields({ "title": ['connected-across-the-platform', 'connectedModules.3.title'], "text": ['connected-across-the-platform', 'connectedModules.3.text'] }), },
     {
-      title: "Reporting & Analytics",
-      text: "Use relevant aircraft, flight and maintenance information in configurable reports.",
+      title: text('connected-across-the-platform', 'connectedModules.4.title'),
+      text: text('connected-across-the-platform', 'connectedModules.4.text'),
       destination: "/products/reporting-analytics"
-    },
+    , ...visualFields({ "title": ['connected-across-the-platform', 'connectedModules.4.title'], "text": ['connected-across-the-platform', 'connectedModules.4.text'] }), },
     {
-      title: "Integrations",
-      text: "Extend selected workflows through configured add-ons and separately assessed connections.",
+      title: text('connected-across-the-platform', 'connectedModules.5.title'),
+      text: text('connected-across-the-platform', 'connectedModules.5.text'),
       destination: "/products/integrations"
-    }
+    , ...visualFields({ "title": ['connected-across-the-platform', 'connectedModules.5.title'], "text": ['connected-across-the-platform', 'connectedModules.5.text'] }), }
   ];
 
   // Section 11 Data
   const customizationCards = [
     {
-      title: "Aircraft Configuration",
-      text: "Maintain relevant aircraft operational settings and default requirements around airline needs."
-    },
+      title: text('configured-around-your-fleet', 'customizationCards.1.title'),
+      text: text('configured-around-your-fleet', 'customizationCards.1.text')
+    , ...visualFields({ "title": ['configured-around-your-fleet', 'customizationCards.1.title'], "text": ['configured-around-your-fleet', 'customizationCards.1.text'] }), },
     {
-      title: "Fleet Structure",
-      text: "Organize aircraft information around fleet, type and operational relationships."
-    },
+      title: text('configured-around-your-fleet', 'customizationCards.2.title'),
+      text: text('configured-around-your-fleet', 'customizationCards.2.text')
+    , ...visualFields({ "title": ['configured-around-your-fleet', 'customizationCards.2.title'], "text": ['configured-around-your-fleet', 'customizationCards.2.text'] }), },
     {
-      title: "Role-Based Access",
-      text: "Configure relevant fleet and maintenance access through users, groups and permissions."
-    },
+      title: text('configured-around-your-fleet', 'customizationCards.3.title'),
+      text: text('configured-around-your-fleet', 'customizationCards.3.text')
+    , ...visualFields({ "title": ['configured-around-your-fleet', 'customizationCards.3.title'], "text": ['configured-around-your-fleet', 'customizationCards.3.text'] }), },
     {
-      title: "Reporting & Integration Needs",
-      text: "Build relevant outputs and evaluate additional connections around specific fleet requirements."
-    }
+      title: text('configured-around-your-fleet', 'customizationCards.4.title'),
+      text: text('configured-around-your-fleet', 'customizationCards.4.text')
+    , ...visualFields({ "title": ['configured-around-your-fleet', 'customizationCards.4.title'], "text": ['configured-around-your-fleet', 'customizationCards.4.text'] }), }
   ];
 
-  return (
-    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
-        
-        {/* SECTION 1 — HERO */}
-        <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
+  const blocks: Record<string, ProductBlock> = {
+    'hero': (
+      <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
           <HeroBackground />
           <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
             
             {/* Elegant Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Products</Link>
-              <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
-              <span className="text-[#38BDF8] font-bold" aria-current="page">Fleet & Maintenance Planning</span>
+            <nav aria-label={ui("Breadcrumb")} className="inline-flex items-center gap-2 mb-8 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
+              <Link {...visualField('hero', 'link')} to="/products" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">{text('hero', 'link')}</Link>
+              <ChevronRight size={10} aria-hidden="true" className="rtl:rotate-180 text-blue-300" />
+              <span {...visualField('hero', 'label')} className="text-[#38BDF8] font-bold" aria-current="page">{text('hero', 'label')}</span>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               
-              <div className="lg:col-span-7 flex flex-col items-start text-left bg-white/95 backdrop-blur-2xl p-6 sm:p-10 lg:p-12 rounded-3xl border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900">
-                <span 
+              <div className="lg:col-span-7 flex flex-col items-start text-start bg-white/95 backdrop-blur-2xl p-6 sm:p-10 lg:p-12 rounded-3xl border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900">
+                <span {...visualField('hero', 'label2')}
                   data-aos="fade-up"
                   data-aos-duration="400"
                   className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-5 font-mono"
                 >
-                  <Plane size={12} aria-hidden="true" className="text-[#1267E5]" /> FLEET & MAINTENANCE PLANNING
+                  <Plane size={12} aria-hidden="true" className="text-[#1267E5]" />{text('hero', 'label2')}
                 </span>
                 
-                <h1 
+                <h1 {...visualField('hero', 'heading')}
                   data-aos="fade-up"
                   data-aos-duration="400"
                   className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1] mb-2"
                 >
-                  Keep the fleet visible.
+                  {text('hero', 'heading')}
                 </h1>
-                <h2 
+                <h2 {...visualField('hero', 'heading2')}
                   data-aos="fade-up"
                   data-aos-duration="400"
                   data-aos-delay="40"
                   className="text-3xl sm:text-5xl font-bold text-[#1267E5] tracking-tight leading-tight mb-6"
                 >
-                  Keep maintenance connected to operations.
+                  {text('hero', 'heading2')}
                 </h2>
                 
-                <p className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
-                  Maintain operational aircraft information, availability, scheduled maintenance, AOG periods and supporting records within connected airline products.
+                <p {...visualField('hero', 'body')} className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
+                  {text('hero', 'body')}
                 </p>
                 
-                <p className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
-                  Joya Fleet helps planning, operations and fleet teams understand how aircraft status and maintenance activity affect the flying program.
+                <p {...visualField('hero', 'body2')} className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
+                  {text('hero', 'body2')}
                 </p>
                 
                 <div className="w-full">
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
-                    <Link
+                    <Link {...visualField('hero', 'link2')}
                       to="/contact?intent=demo&module=fleet-maintenance"
                       className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
-                      Request a Demo
+                      {text('hero', 'link2')}
                     </Link>
-                    <Link
+                    <Link {...visualField('hero', 'link3')}
                       to="/products"
                       className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                     >
-                      Explore Products
+                      {text('hero', 'link3')}
                     </Link>
                   </div>
                   
                   <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gray-200/80 w-full">
-                    {["Aircraft profiles", "Fleet availability", "Maintenance planning", "AOG visibility"].map((tag) => (
+                    {[ui("Aircraft profiles"), ui("Fleet availability"), ui("Maintenance planning"), ui("AOG visibility")].map((tag) => (
                       <span key={tag} className="text-xs text-[#1267E5] font-semibold tracking-wide font-mono uppercase bg-[#1267E5]/5 px-2.5 py-0.5 rounded-md border border-[#1267E5]/15">
                         {tag}
                       </span>
@@ -520,23 +534,23 @@ export default function FleetMaintenance() {
             </div>
           </div>
         </section>
-
-        {/* SECTION 2 — THE FLEET-PLANNING CHALLENGE */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'the-fleet-planning-challenge': (
+      <section id="the-fleet-planning-challenge" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Plane size={12} className="text-[#1267E5]" aria-hidden="true" /> ONE CONNECTED FLEET PICTURE
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('the-fleet-planning-challenge', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Plane size={12} className="text-[#1267E5]" aria-hidden="true" />{text('the-fleet-planning-challenge', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Aircraft availability depends on more than the flight schedule.
+              <h2 {...visualField('the-fleet-planning-challenge', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('the-fleet-planning-challenge', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-3">
-                Operational status, planned flying, scheduled maintenance and AOG periods all contribute to fleet-planning context.
+              <p {...visualField('the-fleet-planning-challenge', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed mb-3">
+                {text('the-fleet-planning-challenge', 'body')}
               </p>
-              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                Joya Fleet keeps relevant aircraft and maintenance information connected so planning teams can work with clearer operational context.
+              <p {...visualField('the-fleet-planning-challenge', 'body2')} className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                {text('the-fleet-planning-challenge', 'body2')}
               </p>
             </div>
 
@@ -547,10 +561,10 @@ export default function FleetMaintenance() {
                     <div className="w-10 h-10 rounded-xl bg-[#1267E5]/10 flex items-center justify-center text-[#1267E5] mb-5 border border-[#1267E5]/20">
                       {card.icon}
                     </div>
-                    <h3 className="font-bold text-gray-900 text-lg sm:text-xl mb-2.5">
+                    <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-lg sm:text-xl mb-2.5">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p {...visualMember(card, "text")} className="text-sm text-gray-600 leading-relaxed">
                       {card.text}
                     </p>
                   </div>
@@ -560,20 +574,20 @@ export default function FleetMaintenance() {
 
           </div>
         </section>
-
-        {/* SECTION 3 — OPERATIONAL AIRCRAFT PROFILES */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'operational-aircraft-profiles': (
+      <section id="operational-aircraft-profiles" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-16 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Plane size={12} className="text-[#1267E5]" aria-hidden="true" /> AIRCRAFT OPERATIONAL PROFILES
+            <div className="max-w-3xl mb-16 text-start">
+              <span {...visualField('operational-aircraft-profiles', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Plane size={12} className="text-[#1267E5]" aria-hidden="true" />{text('operational-aircraft-profiles', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Maintain the information that supports daily fleet planning.
+              <h2 {...visualField('operational-aircraft-profiles', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('operational-aircraft-profiles', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Keep aircraft identity, type, home-base information, operational settings and supporting reference data connected within structured aircraft profiles.
+              <p {...visualField('operational-aircraft-profiles', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('operational-aircraft-profiles', 'body')}
               </p>
             </div>
 
@@ -583,12 +597,12 @@ export default function FleetMaintenance() {
                 return (
                   <div key={idx} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     
-                    <div className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'} flex flex-col items-start text-left`}>
-                      <span className="text-xs font-bold text-[#1267E5] font-mono mb-2.5 uppercase tracking-wider">CAPABILITY 0{idx + 1}</span>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-3">
+                    <div className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'} flex flex-col items-start text-start`}>
+                      <span className="text-xs font-bold text-[#1267E5] font-mono mb-2.5 uppercase tracking-wider"><span {...visualField('operational-aircraft-profiles', 'label2')}>{text('operational-aircraft-profiles', 'label2')}</span>{idx + 1}</span>
+                      <h3 {...visualMember(cap, "title")} className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-3">
                         {cap.title}
                       </h3>
-                      <p className="text-base text-gray-700 leading-relaxed mb-6">
+                      <p {...visualMember(cap, "description")} className="text-base text-gray-700 leading-relaxed mb-6">
                         {cap.description}
                       </p>
 
@@ -598,13 +612,13 @@ export default function FleetMaintenance() {
                             <div className="w-5 h-5 rounded-md bg-[#1267E5]/10 flex items-center justify-center shrink-0 border border-[#1267E5]/20 text-[#1267E5]">
                               <Check size={12} aria-hidden="true" />
                             </div>
-                            <span>{point}</span>
+                            <span {...visualMember(cap, "points." + pIdx)}>{point}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="px-4 py-2.5 bg-white/80 backdrop-blur-md border-l-2 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-lg shadow-2xs">
-                        Support structured aircraft record parameters
+                      <div {...visualField('operational-aircraft-profiles', 'text')} className="px-4 py-2.5 bg-white/80 backdrop-blur-md border-s-2 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-lg shadow-2xs">
+                        {text('operational-aircraft-profiles', 'text')}
                       </div>
                     </div>
 
@@ -617,18 +631,19 @@ export default function FleetMaintenance() {
                             <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                             <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                           </div>
-                          <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                            AIRCRAFT PROFILE CONTEXT
+                          <span {...visualField('operational-aircraft-profiles', 'label3')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                            {text('operational-aircraft-profiles', 'label3')}
                           </span>
                         </div>
 
                         <ProductVisualFrame
+                          locale={locale}
                           id={cap.visual.id}
                           title={cap.visual.title}
                           description={cap.visual.description}
                           aspectRatio={cap.visual.aspectRatio}
                           alt={cap.visual.alt}
-                          imageUrl={cap.visual.imageUrl}
+                          binding={visualImage(cap.visual)} imageUrl={cap.visual.imageUrl}
                           width={cap.visual.width}
                           height={cap.visual.height}
                         />
@@ -642,20 +657,20 @@ export default function FleetMaintenance() {
 
           </div>
         </section>
-
-        {/* SECTION 4 — AIRCRAFT AVAILABILITY IN CONTEXT */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'aircraft-availability-in-context': (
+      <section id="aircraft-availability-in-context" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Activity size={12} className="text-[#1267E5]" aria-hidden="true" /> OPERATIONAL AVAILABILITY
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('aircraft-availability-in-context', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Activity size={12} className="text-[#1267E5]" aria-hidden="true" />{text('aircraft-availability-in-context', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Plan with a clearer view of where each aircraft fits.
+              <h2 {...visualField('aircraft-availability-in-context', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('aircraft-availability-in-context', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Review relevant aircraft status, planned flights, scheduled maintenance and home-base context during fleet planning.
+              <p {...visualField('aircraft-availability-in-context', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('aircraft-availability-in-context', 'body')}
               </p>
             </div>
 
@@ -666,11 +681,11 @@ export default function FleetMaintenance() {
                   className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">PARAMETER 0{idx + 1}</span>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2.5">
+                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block"><span {...visualField('aircraft-availability-in-context', 'label2')}>{text('aircraft-availability-in-context', 'label2')}</span>{idx + 1}</span>
+                    <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-lg mb-2.5">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p {...visualMember(card, "text")} className="text-sm text-gray-600 leading-relaxed">
                       {card.text}
                     </p>
                   </div>
@@ -679,28 +694,28 @@ export default function FleetMaintenance() {
             </div>
 
             <div className="max-w-3xl">
-              <div className="px-5 py-4 bg-white/80 backdrop-blur-md border-l-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-xl shadow-xs leading-relaxed">
-                <span className="font-bold text-gray-900 block mb-1">Operational Disclaimer</span>
-                Connected availability context supports more informed planning but does not guarantee aircraft availability or operational approval.
+              <div {...visualField('aircraft-availability-in-context', 'text')} className="px-5 py-4 bg-white/80 backdrop-blur-md border-s-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-xl shadow-xs leading-relaxed">
+                <span {...visualField('aircraft-availability-in-context', 'label3')} className="font-bold text-gray-900 block mb-1">{text('aircraft-availability-in-context', 'label3')}</span>
+                {text('aircraft-availability-in-context', 'text')}
               </div>
             </div>
 
           </div>
         </section>
-
-        {/* SECTION 5 — MAINTENANCE PLANNING ALONGSIDE OPERATIONS */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'maintenance-planning-alongside-operations': (
+      <section id="maintenance-planning-alongside-operations" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Wrench size={12} className="text-[#1267E5]" aria-hidden="true" /> CONNECTED MAINTENANCE PLANNING
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('maintenance-planning-alongside-operations', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Wrench size={12} className="text-[#1267E5]" aria-hidden="true" />{text('maintenance-planning-alongside-operations', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Keep planned maintenance visible beside the flying program.
+              <h2 {...visualField('maintenance-planning-alongside-operations', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('maintenance-planning-alongside-operations', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Record scheduled maintenance activity, maintenance periods, work-order information and relevant operational context within the connected fleet environment.
+              <p {...visualField('maintenance-planning-alongside-operations', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('maintenance-planning-alongside-operations', 'body')}
               </p>
             </div>
 
@@ -713,8 +728,8 @@ export default function FleetMaintenance() {
                       <Wrench size={18} aria-hidden="true" className="text-[#1267E5]" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-gray-900 text-base mb-1.5">{item.title}</h4>
-                      <p className="text-xs text-gray-600 leading-relaxed mb-2.5">{item.description}</p>
+                      <h4 {...visualMember(item, "title")} className="font-bold text-gray-900 text-base mb-1.5">{item.title}</h4>
+                      <p {...visualMember(item, "description")} className="text-xs text-gray-600 leading-relaxed mb-2.5">{item.description}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {item.labels.map((lbl, lIdx) => (
                           <span key={lIdx} className="text-[10px] font-mono bg-[#1267E5]/10 border border-[#1267E5]/20 text-[#1267E5] px-2 py-0.5 rounded font-semibold">
@@ -736,26 +751,27 @@ export default function FleetMaintenance() {
                       <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                       <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                     </div>
-                    <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                      MAINTENANCE PLANNING CONTEXT
+                    <span {...visualField('maintenance-planning-alongside-operations', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                      {text('maintenance-planning-alongside-operations', 'label2')}
                     </span>
                   </div>
 
                   <ProductVisualFrame
-                    id={FLEET_MAINTENANCE_VISUALS.workspace.id}
-                    title={FLEET_MAINTENANCE_VISUALS.workspace.title}
-                    description={FLEET_MAINTENANCE_VISUALS.workspace.description}
-                    aspectRatio={FLEET_MAINTENANCE_VISUALS.workspace.aspectRatio}
-                    alt={FLEET_MAINTENANCE_VISUALS.workspace.alt}
-                    imageUrl={FLEET_MAINTENANCE_VISUALS.workspace.imageUrl}
-                    width={FLEET_MAINTENANCE_VISUALS.workspace.width}
-                    height={FLEET_MAINTENANCE_VISUALS.workspace.height}
+                    locale={locale}
+                    id={visuals.workspace.id}
+                    title={visuals.workspace.title}
+                    description={visuals.workspace.description}
+                    aspectRatio={visuals.workspace.aspectRatio}
+                    alt={visuals.workspace.alt}
+                    binding={visualImage(visuals.workspace)} imageUrl={visuals.workspace.imageUrl}
+                    width={visuals.workspace.width}
+                    height={visuals.workspace.height}
                   >
                     <div className="grid grid-cols-4 gap-2 pt-2">
                       {Array.from({ length: 4 }).map((_, colIdx) => (
                         <div key={colIdx} className="space-y-1.5">
                           <div className="h-3 bg-white/10 rounded flex items-center justify-center text-[8px] font-mono text-[#39BFF8]">
-                            Phase {colIdx + 1}
+                            <span {...visualField('maintenance-planning-alongside-operations', 'text')}>{text('maintenance-planning-alongside-operations', 'text')}</span>{colIdx + 1}
                           </div>
                           <div className={`h-6 rounded flex items-center justify-center p-1 ${
                             colIdx === 1 ? 'bg-amber-500/20 border border-amber-500/40 text-amber-300' :
@@ -763,9 +779,9 @@ export default function FleetMaintenance() {
                             'bg-[#1267E5]/20 border border-[#1267E5]/40 text-[#39BFF8]'
                           }`}>
                             <span className="text-[8px] font-semibold uppercase tracking-widest font-mono text-center">
-                              {colIdx === 0 ? 'PLANNED' :
-                               colIdx === 1 ? 'OPEN' :
-                               colIdx === 2 ? 'COMPLETED' : 'RECORD'}
+                              {colIdx === 0 ? ui("PLANNED") :
+                               colIdx === 1 ? ui("OPEN") :
+                               colIdx === 2 ? ui("COMPLETED") : ui("RECORD")}
                             </span>
                           </div>
                         </div>
@@ -779,20 +795,20 @@ export default function FleetMaintenance() {
 
           </div>
         </section>
-
-        {/* SECTION 6 — AOG VISIBILITY */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'aog-visibility': (
+      <section id="aog-visibility" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <AlertTriangle size={12} className="text-[#1267E5]" aria-hidden="true" /> AIRCRAFT-ON-GROUND CONTEXT
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('aog-visibility', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <AlertTriangle size={12} className="text-[#1267E5]" aria-hidden="true" />{text('aog-visibility', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Keep AOG periods visible where operational decisions are made.
+              <h2 {...visualField('aog-visibility', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('aog-visibility', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Record relevant aircraft-on-ground periods and make them visible within connected fleet and operational planning workflows.
+              <p {...visualField('aog-visibility', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('aog-visibility', 'body')}
               </p>
             </div>
 
@@ -802,11 +818,11 @@ export default function FleetMaintenance() {
                   key={idx}
                   className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs"
                 >
-                  <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2.5 block">AOG IMPACT 0{idx + 1}</span>
-                  <h3 className="font-bold text-gray-900 text-lg sm:text-xl mb-2.5">
+                  <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2.5 block"><span {...visualField('aog-visibility', 'label2')}>{text('aog-visibility', 'label2')}</span>{idx + 1}</span>
+                  <h3 {...visualMember(item, "title")} className="font-bold text-gray-900 text-lg sm:text-xl mb-2.5">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p {...visualMember(item, "text")} className="text-sm text-gray-600 leading-relaxed">
                     {item.text}
                   </p>
                 </div>
@@ -814,28 +830,28 @@ export default function FleetMaintenance() {
             </div>
 
             <div className="max-w-3xl">
-              <div className="px-5 py-4 bg-white/80 backdrop-blur-md border-l-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-xl shadow-xs leading-relaxed">
-                <span className="font-bold text-gray-900 block mb-1">Operational Notice</span>
-                AOG visibility supports operational coordination but does not guarantee prevention, recovery time or maintenance completion.
+              <div {...visualField('aog-visibility', 'text')} className="px-5 py-4 bg-white/80 backdrop-blur-md border-s-4 border-[#1267E5] text-xs text-gray-700 font-medium rounded-r-xl shadow-xs leading-relaxed">
+                <span {...visualField('aog-visibility', 'label3')} className="font-bold text-gray-900 block mb-1">{text('aog-visibility', 'label3')}</span>
+                {text('aog-visibility', 'text')}
               </div>
             </div>
 
           </div>
         </section>
-
-        {/* SECTION 7 — MAINTENANCE STATUS AND LIMIT CONTEXT */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'maintenance-status-and-limit-context': (
+      <section id="maintenance-status-and-limit-context" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Clock size={12} className="text-[#1267E5]" aria-hidden="true" /> MAINTENANCE PLANNING STATUS
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('maintenance-status-and-limit-context', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Clock size={12} className="text-[#1267E5]" aria-hidden="true" />{text('maintenance-status-and-limit-context', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Keep maintenance-planning status and relationships visible.
+              <h2 {...visualField('maintenance-status-and-limit-context', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('maintenance-status-and-limit-context', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Maintain maintenance-planning status, aircraft relationships and supporting records within connected operational workflows.
+              <p {...visualField('maintenance-status-and-limit-context', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('maintenance-status-and-limit-context', 'body')}
               </p>
             </div>
 
@@ -845,11 +861,11 @@ export default function FleetMaintenance() {
                   key={idx}
                   className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs"
                 >
-                  <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">TRACKING 0{idx + 1}</span>
-                  <h3 className="font-bold text-gray-900 text-lg mb-2.5">
+                  <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block"><span {...visualField('maintenance-status-and-limit-context', 'label2')}>{text('maintenance-status-and-limit-context', 'label2')}</span>{idx + 1}</span>
+                  <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-lg mb-2.5">
                     {card.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p {...visualMember(card, "text")} className="text-sm text-gray-600 leading-relaxed">
                     {card.text}
                   </p>
                 </div>
@@ -858,20 +874,20 @@ export default function FleetMaintenance() {
 
           </div>
         </section>
-
-        {/* SECTION 8 — CONNECTED TO FLIGHT PLANNING */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'connected-to-flight-planning': (
+      <section id="connected-to-flight-planning" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Calendar size={12} className="text-[#1267E5]" aria-hidden="true" /> CONNECTED TO THE FLYING PROGRAM
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('connected-to-flight-planning', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Calendar size={12} className="text-[#1267E5]" aria-hidden="true" />{text('connected-to-flight-planning', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Aircraft information stays connected as plans become operations.
+              <h2 {...visualField('connected-to-flight-planning', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('connected-to-flight-planning', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Relevant aircraft status, availability, operational defaults and maintenance activity remain connected to flight scheduling and daily operational workflows.
+              <p {...visualField('connected-to-flight-planning', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('connected-to-flight-planning', 'body')}
               </p>
             </div>
 
@@ -884,17 +900,17 @@ export default function FleetMaintenance() {
                 >
                   <div>
                     <div className="flex justify-between items-center mb-4">
-                      <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider">STAGE {stage.step}</span>
+                      <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider"><span {...visualField('connected-to-flight-planning', 'label2')}>{text('connected-to-flight-planning', 'label2')}</span>{stage.step}</span>
                       {idx < 4 && (
                         <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 bg-white p-1 rounded-full border border-[#1267E5]/30 shadow-xs text-[#1267E5] items-center justify-center">
-                          <ArrowRight size={12} aria-hidden="true" />
+                          <ArrowRight size={12} aria-hidden="true" className="rtl:rotate-180" />
                         </div>
                       )}
                     </div>
-                    <h3 className="font-bold text-gray-900 text-base mb-2">
+                    <h3 {...visualMember(stage, "title")} className="font-bold text-gray-900 text-base mb-2">
                       {stage.title}
                     </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed">
+                    <p {...visualMember(stage, "text")} className="text-xs text-gray-600 leading-relaxed">
                       {stage.text}
                     </p>
                   </div>
@@ -907,27 +923,27 @@ export default function FleetMaintenance() {
                 to="/products/flight-scheduling"
                 className="bg-[#1267E5] hover:bg-[#0E54BD] text-white font-bold px-6 py-3 rounded-lg text-sm transition-all shadow-md shadow-[#1267E5]/20 flex items-center gap-2 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                <span>Explore Flight Scheduling</span>
-                <ArrowRight size={14} aria-hidden="true" />
+                <span {...visualField('connected-to-flight-planning', 'label3')}>{text('connected-to-flight-planning', 'label3')}</span>
+                <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
               </Link>
             </div>
 
           </div>
         </section>
-
-        {/* SECTION 9 — FLEET VISIBILITY FOR DIFFERENT ROLES */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'fleet-visibility-for-different-roles': (
+      <section id="fleet-visibility-for-different-roles" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Users size={12} className="text-[#1267E5]" aria-hidden="true" /> ONE FLEET. DIFFERENT RESPONSIBILITIES.
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('fleet-visibility-for-different-roles', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Users size={12} className="text-[#1267E5]" aria-hidden="true" />{text('fleet-visibility-for-different-roles', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Give each team access to the aircraft information relevant to its work.
+              <h2 {...visualField('fleet-visibility-for-different-roles', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('fleet-visibility-for-different-roles', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Joya Fleet supports configurable fleet visibility across executive, planning, operations and maintenance responsibilities.
+              <p {...visualField('fleet-visibility-for-different-roles', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('fleet-visibility-for-different-roles', 'body')}
               </p>
             </div>
 
@@ -938,16 +954,16 @@ export default function FleetMaintenance() {
                   className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">ROLE FOCUS</span>
-                    <h3 className="font-bold text-gray-900 text-xl mb-2.5">
+                    <span {...visualField('fleet-visibility-for-different-roles', 'label2')} className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">{text('fleet-visibility-for-different-roles', 'label2')}</span>
+                    <h3 {...visualMember(role, "title")} className="font-bold text-gray-900 text-xl mb-2.5">
                       {role.title}
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed mb-5">
+                    <p {...visualMember(role, "description")} className="text-sm text-gray-600 leading-relaxed mb-5">
                       {role.description}
                     </p>
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono tracking-wider uppercase block mb-2.5 text-[#1267E5] font-bold">KEY OPERATIONAL AREAS</span>
+                    <span {...visualField('fleet-visibility-for-different-roles', 'label3')} className="text-[10px] font-mono tracking-wider uppercase block mb-2.5 text-[#1267E5] font-bold">{text('fleet-visibility-for-different-roles', 'label3')}</span>
                     <div className="flex flex-wrap gap-1.5">
                       {role.areas.map((area, aIdx) => (
                         <span key={aIdx} className="text-xs bg-[#1267E5]/10 text-[#1267E5] font-semibold px-3 py-1 rounded-full border border-[#1267E5]/20">
@@ -962,20 +978,20 @@ export default function FleetMaintenance() {
 
           </div>
         </section>
-
-        {/* SECTION 10 — CONNECTED ACROSS THE PLATFORM */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'connected-across-the-platform': (
+      <section id="connected-across-the-platform" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" /> CONNECTED TO DAILY OPERATIONS
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('connected-across-the-platform', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" />{text('connected-across-the-platform', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Fleet information supports planning, crew coordination, operations and reporting.
+              <h2 {...visualField('connected-across-the-platform', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('connected-across-the-platform', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Aircraft profiles and maintenance activity remain connected to the wider operational lifecycle.
+              <p {...visualField('connected-across-the-platform', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('connected-across-the-platform', 'body')}
               </p>
             </div>
 
@@ -987,16 +1003,16 @@ export default function FleetMaintenance() {
                   className="bg-white/80 backdrop-blur-md p-6 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/40 hover:shadow-lg transition-all shadow-xs flex flex-col justify-between group focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:outline-none"
                 >
                   <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-2 group-hover:text-[#1267E5] transition-colors">
+                    <h3 {...visualMember(module, "title")} className="font-bold text-gray-900 text-base mb-2 group-hover:text-[#1267E5] transition-colors">
                       {module.title}
                     </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed">
+                    <p {...visualMember(module, "text")} className="text-xs text-gray-600 leading-relaxed">
                       {module.text}
                     </p>
                   </div>
                   <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-[#1267E5] group-hover:translate-x-1 transition-transform motion-reduce:transition-none">
-                    <span>View module</span>
-                    <ArrowRight size={12} aria-hidden="true" />
+                    <span {...visualField('connected-across-the-platform', 'label2')}>{text('connected-across-the-platform', 'label2')}</span>
+                    <ArrowRight size={12} aria-hidden="true" className="rtl:rotate-180" />
                   </div>
                 </Link>
               ))}
@@ -1004,20 +1020,20 @@ export default function FleetMaintenance() {
 
           </div>
         </section>
-
-        {/* SECTION 11 — CONFIGURED AROUND YOUR FLEET */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'configured-around-your-fleet': (
+      <section id="configured-around-your-fleet" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Sliders size={12} className="text-[#1267E5]" aria-hidden="true" /> CONFIGURED FOR YOUR AIRLINE
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('configured-around-your-fleet', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Sliders size={12} className="text-[#1267E5]" aria-hidden="true" />{text('configured-around-your-fleet', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                Support the fleet structure and operational settings your airline requires.
+              <h2 {...visualField('configured-around-your-fleet', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('configured-around-your-fleet', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Configure relevant aircraft information, planning settings, access responsibilities and reporting needs, while assessing integrations against documented requirements.
+              <p {...visualField('configured-around-your-fleet', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('configured-around-your-fleet', 'body')}
               </p>
             </div>
 
@@ -1027,11 +1043,11 @@ export default function FleetMaintenance() {
                   key={idx}
                   className="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#1267E5]/15 hover:border-[#1267E5]/35 hover:shadow-lg transition-all shadow-xs"
                 >
-                  <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block">MODULE 0{idx + 1}</span>
-                  <h3 className="font-bold text-gray-900 text-lg sm:text-xl mb-2.5">
+                  <span className="text-[10px] font-mono text-[#1267E5] uppercase font-bold tracking-wider mb-2 block"><span {...visualField('configured-around-your-fleet', 'label2')}>{text('configured-around-your-fleet', 'label2')}</span>{idx + 1}</span>
+                  <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-lg sm:text-xl mb-2.5">
                     {card.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p {...visualMember(card, "text")} className="text-sm text-gray-600 leading-relaxed">
                     {card.text}
                   </p>
                 </div>
@@ -1039,30 +1055,30 @@ export default function FleetMaintenance() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-start gap-4">
-              <Link
+              <Link {...visualField('configured-around-your-fleet', 'link')}
                 to="/contact?intent=customization&module=fleet-maintenance"
                 className="bg-[#1267E5] hover:bg-[#0E54BD] text-white font-bold px-7 py-3.5 rounded-lg text-sm transition-all shadow-lg shadow-[#1267E5]/25 text-center w-full sm:w-auto motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Discuss Your Fleet Requirements
+                {text('configured-around-your-fleet', 'link')}
               </Link>
             </div>
 
           </div>
         </section>
-
-        {/* SECTION 12 — PRODUCT VISUAL */}
-        <section className="relative isolate py-16 sm:py-24 overflow-hidden">
+    ),
+    'product-visual': (
+      <section id="product-visual" className="relative isolate py-16 sm:py-24 overflow-hidden">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-12 text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
-                <Plane size={12} className="text-[#1267E5]" aria-hidden="true" /> SEE THE FLEET IN CONTEXT
+            <div className="max-w-3xl mb-12 text-start">
+              <span {...visualField('product-visual', 'label')} className="inline-flex items-center gap-2 px-3 py-1 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4 font-mono">
+                <Plane size={12} className="text-[#1267E5]" aria-hidden="true" />{text('product-visual', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
-                One connected workspace for aircraft information, availability and maintenance planning.
+              <h2 {...visualField('product-visual', 'heading')} className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-950 tracking-tight mb-4">
+                {text('product-visual', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                Review aircraft profiles, operational status, planned activity, maintenance periods and supporting records within one connected fleet-planning workspace.
+              <p {...visualField('product-visual', 'body')} className="text-base sm:text-lg text-gray-700 leading-relaxed">
+                {text('product-visual', 'body')}
               </p>
             </div>
 
@@ -1074,20 +1090,21 @@ export default function FleetMaintenance() {
                   <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                   <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                 </div>
-                <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                  FLEET & MAINTENANCE PLANNING
+                <span {...visualField('product-visual', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                  {text('product-visual', 'label2')}
                 </span>
               </div>
 
               <ProductVisualFrame
+                locale={locale}
                 id="fleet-workspace-summary-view"
-                title={FLEET_MAINTENANCE_VISUALS.workspace.title}
-                description={FLEET_MAINTENANCE_VISUALS.workspace.description}
-                aspectRatio={FLEET_MAINTENANCE_VISUALS.workspace.aspectRatio}
-                alt={FLEET_MAINTENANCE_VISUALS.workspace.alt}
-                imageUrl={FLEET_MAINTENANCE_VISUALS.workspace.imageUrl}
-                width={FLEET_MAINTENANCE_VISUALS.workspace.width}
-                height={FLEET_MAINTENANCE_VISUALS.workspace.height}
+                title={visuals.workspace.title}
+                description={visuals.workspace.description}
+                aspectRatio={visuals.workspace.aspectRatio}
+                alt={visuals.workspace.alt}
+                binding={visualImage(visuals.workspace)} imageUrl={visuals.workspace.imageUrl}
+                width={visuals.workspace.width}
+                height={visuals.workspace.height}
               >
                 {/* Subtle decorative operational graphics without fictional elements */}
                 <div className="space-y-2 pt-2">
@@ -1100,38 +1117,46 @@ export default function FleetMaintenance() {
 
           </div>
         </section>
-
-        {/* SECTION 13 — FINAL CTA */}
-        <section id="fleet-maintenance-cta-section" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-[#071B33] to-[#040E1A] text-white border-t border-[#1267E5]/30">
+    ),
+    'fleet-maintenance-cta-section': (
+      <section id="fleet-maintenance-cta-section" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-[#071B33] to-[#040E1A] text-white border-t border-[#1267E5]/30">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#1267E5]/20 rounded-full blur-[120px] pointer-events-none" />
           
           <div className="px-5 sm:px-8 max-w-5xl mx-auto w-full text-center relative z-10">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/20 text-[#39BFF8] border border-[#1267E5]/40 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 font-mono">
-              <Radio size={12} className="text-[#39BFF8]" aria-hidden="true" /> CONNECTED AIRLINE FLEET OPERATIONS
+            <span {...visualField('fleet-maintenance-cta-section', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/20 text-[#39BFF8] border border-[#1267E5]/40 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 font-mono">
+              <Radio size={12} className="text-[#39BFF8]" aria-hidden="true" />{text('fleet-maintenance-cta-section', 'label')}
             </span>
             
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-5">
-              Keep fleet information connected to the operational plan.
+            <h2 {...visualField('fleet-maintenance-cta-section', 'heading')} className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-5">
+              {text('fleet-maintenance-cta-section', 'heading')}
             </h2>
-            <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-10">
-              See how Joya Fleet can support aircraft visibility, operational planning, scheduled maintenance activity and connected fleet records.
+            <p {...visualField('fleet-maintenance-cta-section', 'body')} className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-10">
+              {text('fleet-maintenance-cta-section', 'body')}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-8">
-              <Link
+              <Link {...visualField('fleet-maintenance-cta-section', 'link')}
                 to="/contact?intent=demo&module=fleet-maintenance"
                 className="bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold px-8 py-3.5 rounded-lg text-sm shadow-xl shadow-[#EE1C25]/25 text-center w-full sm:w-auto whitespace-nowrap focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] focus-visible:outline-none"
               >
-                Request a Demo
+                {text('fleet-maintenance-cta-section', 'link')}
               </Link>
             </div>
 
-            <p className="text-xs text-gray-400 font-medium tracking-wide">
-              Cloud deployment • Migration assessment • Role-based training • Support under an agreed plan
+            <p {...visualField('fleet-maintenance-cta-section', 'body2')} className="text-xs text-gray-400 font-medium tracking-wide">
+              {text('fleet-maintenance-cta-section', 'body2')}
             </p>
           </div>
         </section>
+    ),
+  };
+  const order = new Set([...saved.keys(), ...productContent.sections.map(({ id }) => id)]);
 
-    </div>
+  return (
+    <div className="w-full pointer-events-auto bg-transparent min-h-screen text-gray-900 font-sans">
+        {[...order].filter((id) => Object.hasOwn(blocks, id) && saved.get(id)?.visible !== false).map((id) => (
+          <Fragment key={id}>{blocks[id]}</Fragment>
+        ))}
+      </div>
   );
 }

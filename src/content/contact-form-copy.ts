@@ -1,0 +1,93 @@
+import type { ContentLocale, ContentSection } from './site-contract';
+
+export const CONTACT_FORM_COPY: Record<ContentLocale, Record<string, string>> = {
+  "en": {
+    "label": "DISPATCH TICKET CONFIRMED • ID: ",
+    "heading": "Inquiry Successfully Received",
+    "body": "Thank you, ",
+    "body2": " from ",
+    "body3": ". Our flight operations specialist will review your requirements and follow up promptly.",
+    "label2": "Contact Email:",
+    "label3": "Interest:",
+    "label4": "Request Type:",
+    "button": "Submit Another Inquiry",
+    "link": "Explore Joya Fleet Products",
+    "label5": "OPERATIONAL INQUIRY FORM",
+    "heading2": "Tell us about your flight operations",
+    "label6": "DISPATCH TEAM ONLINE",
+    "label.full-name": "Full Name",
+    "placeholder.fullName": "e.g. Captain Reza Karimi",
+    "label.work-email": "Work Email",
+    "placeholder.workEmail": "name@airline.com",
+    "label.company": "Airline / Operator Name",
+    "placeholder.company": "e.g. Caspian Air / Charter Ops",
+    "label.role": "Role / Operational Department",
+    "placeholder.role": "e.g. OCC Director / Dispatch Manager",
+    "label.operator-type": "Operator Type",
+    "label.product-interest": "Primary Product Interest",
+    "label.request-type": "Inquiry Scope",
+    "label.requirements": "Operational Context or Specific Requirements",
+    "placeholder.requirements": "Please describe your fleet size, aircraft types (e.g. A320, B737, ATR), current systems (e.g. Skyputer, CAO portal) or specific challenges.",
+    "label7": "Trial access is subject to operational qualification, scope validation, and available testing slots.",
+    "label8": "Submit Inquiry to Operations Desk",
+    "body4": "Direct dispatch routing • Aviation Systems Engineering Hub",
+    "submissionError": "We could not submit your inquiry. Check your details and try again.",
+    "operator.default": "Select operator type",
+    "operator.Business Aviation": "Business Aviation",
+    "operator.Charter": "Charter",
+    "operator.Scheduled": "Scheduled Airline",
+    "operator.Cargo": "Cargo Carrier",
+    "operator.Other": "Specialized Aviation / Other",
+    "product.default": "General products inquiry",
+    "product.flight-scheduling": "Flight Scheduling & Rotations",
+    "product.operations-dispatch": "Operations & Dispatch Watch",
+    "product.crew-management-ftl": "Crew Management & FTL",
+    "product.fleet-maintenance": "Fleet & Maintenance Planning",
+    "product.reporting-analytics": "Reporting & Analytics",
+    "product.integrations": "Integrations & System Connectors",
+    "intent.demo": "Request a Live Demo",
+    "intent.trial": "Request Trial Consideration",
+    "intent.customization": "Discuss Configuration & Custom Work",
+    "intent.general": "General Aviation Inquiry"
+  },
+  "fa": {
+    "heading": "درخواست شما ثبت شد",
+    "body": "شناسهٔ پیگیری ",
+    "button": "ثبت درخواست دیگر",
+    "label.fa-name": "نام و نام خانوادگی",
+    "label.fa-email": "ایمیل کاری",
+    "label.fa-company": "نام شرکت یا بهره‌بردار",
+    "label.fa-role": "سمت یا واحد سازمانی",
+    "label.fa-operator": "نوع بهره‌بردار",
+    "label.fa-product": "محصول مورد نظر",
+    "label.fa-intent": "نوع درخواست",
+    "label.fa-message": "نیازها و توضیحات",
+    "button2": "ارسال درخواست",
+    "submissionError": "درخواست ثبت نشد. اطلاعات را بررسی و دوباره تلاش کنید.",
+    "operator.default": "نوع بهره‌بردار را انتخاب کنید",
+    "operator.Business Aviation": "هوانوردی تجاری",
+    "operator.Charter": "چارتر",
+    "operator.Scheduled": "خط هوایی برنامه‌ای",
+    "operator.Cargo": "باربری هوایی",
+    "operator.Other": "سایر",
+    "product.default": "همهٔ محصولات",
+    "product.flight-scheduling": "برنامه‌ریزی پرواز",
+    "product.operations-dispatch": "عملیات و دیسپچ",
+    "product.crew-management-ftl": "مدیریت خدمه",
+    "product.fleet-maintenance": "نگهداری ناوگان",
+    "product.reporting-analytics": "گزارش‌گیری و تحلیل",
+    "product.integrations": "یکپارچه‌سازی",
+    "intent.demo": "درخواست دمو",
+    "intent.trial": "درخواست دسترسی آزمایشی",
+    "intent.customization": "سفارشی‌سازی",
+    "intent.general": "سؤال عمومی"
+  }
+};
+export const OPERATOR_TYPES = ['','Business Aviation','Charter','Scheduled','Cargo','Other'];
+export const PRODUCT_INTERESTS = ['','flight-scheduling','operations-dispatch','crew-management-ftl','fleet-maintenance','reporting-analytics','integrations'];
+export const REQUEST_TYPES = ['demo','trial','customization','general'];
+
+export function contactFormText(locale: ContentLocale, section: ContentSection | undefined, key: string): string {
+  const value = section?.fields[key];
+  return typeof value === 'string' ? value : CONTACT_FORM_COPY[locale][key] ?? '';
+}

@@ -31,7 +31,7 @@ bash /srv/joyafleet/joyafleet_public_site/deploy.sh
 1. نسخهٔ جدید `deploy.sh` و همین راهنما را در پوشهٔ اصلی سرور قرار دهید. اسکریپت را با `bash` اجرا کنید تا به تغییر مجوز فایل نیاز نباشد.
 2. روی سرور، `/usr/bin/node --version` و `npm --version` را بررسی کنید. اسکریپت Node.js 22 را می‌خواهد و `node` در `PATH` باید همان باینری سرویس باشد. ابزارهای `bash`، `git`، `tar`، `curl`، `flock`، `systemctl` و ابزارهای استاندارد لینوکس لازم‌اند.
 3. کاربر اجراکننده باید بتواند مخزن GitHub را بخواند، به رجیستری npm و منابع build دسترسی داشته باشد، در مسیرهای پروژه و انتشار بنویسد و سرویس را ری‌استارت کند. برای مخزن خصوصی احراز هویت Git را روی سرور تنظیم کنید. از قرار دادن توکن در URL یا مخزن خودداری کنید.
-4. فایل‌های `.env`، `.env.local`، `.env.production` و `.env.production.local`، اگر در پوشهٔ اصلی موجود باشند، برای build کپی می‌شوند. مقادیر `NEXT_PUBLIC_*` در build اعمال می‌شوند. `NEXT_PUBLIC_SITE_URL` باید به `https://joyafleet.com` اشاره کند.
+4. اسکریپت فایل‌های `.env`، `.env.local`، `.env.production` و `.env.production.local` را از ریشهٔ مخزن فرانت می‌خواند. مقادیر `NEXT_PUBLIC_*` در build اعمال می‌شوند. `NEXT_PUBLIC_SITE_URL` باید به `https://joyafleet.com` اشاره کند.
 
 ## فعال‌سازی، بررسی و بازگشت
 

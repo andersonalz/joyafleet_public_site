@@ -1,3 +1,8 @@
+import { visualField, visualMember, visualFields, visualImage } from '../content/visual-binding';
+import { Fragment, type ReactNode as ProductBlock } from 'react';
+import { PLATFORM_CONTENT } from '../content/platform';
+import { productVisuals, productText } from '../content/product-copy';
+import type { ContentDocument } from '../content/site-contract';
 import Link from '../components/RouterLink';
 import {
   Calendar,
@@ -128,194 +133,211 @@ interface SupportConfig {
   text: string;
 }
 
-export default function Platform() {
+export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
+  const saved = new Map(document.sections.map((section) => [section.id, section]));
+  const visuals = productVisuals(PRODUCT_PLACEHOLDERS, saved.get('platform-modules'), PLATFORM_CONTENT.sections.find((section) => section.id === 'platform-modules'));
+  const text = (id: string, key: string) => productText(saved.get(id), PLATFORM_CONTENT, id, key);
+  const fa = locale === 'fa';
+  const translatedModules = [
+    ['برنامه‌ریزی', 'برنامهٔ تأییدشده را بدون ثبت دوبارهٔ داده‌ها به سفر عملیاتی منتقل کنید.'],
+    ['عملیات', 'سوابق عملیات را از آماده‌سازی سفر تا پایان پرواز پیوسته نگه دارید.'],
+    ['خدمه', 'هنگام برنامه‌ریزی خدمه به اطلاعات دسترسی، صلاحیت و زمان خدمت توجه کنید.'],
+    ['ناوگان', 'اثر وضعیت هواپیما و نگهداری را بر برنامهٔ عملیاتی بررسی کنید.'],
+    ['تحلیل', 'گزارش‌های تکرارشونده را با ساختار مشترک تهیه کنید.'],
+    ['اتصال‌ها', 'گردش کار را با اتصال‌های پشتیبانی‌شده یا پروژه‌های ارزیابی‌شده گسترش دهید.'],
+  ];
+  const translatedRoleModules = [
+    ['گزارش و تحلیل', 'عملیات پرواز', 'برنامه‌ریزی ناوگان'],
+    ['عملیات و دیسپچ', 'رهگیری پرواز', 'سوابق رخداد'],
+    ['برنامه‌ریزی پرواز', 'عملیات', 'برنامه‌ریزی ناوگان'],
+    ['عملیات', 'دیسپچ', 'سوابق پرواز'],
+    ['مدیریت خدمه', 'محدودیت خدمت', 'دسترسی خدمه'],
+  ];
   // Platform Modules Content
   const platformModules: ModuleConfig[] = [
     {
       id: "flight-scheduling",
       category: "PLANNING",
-      title: "Flight Scheduling",
-      description: "Plan recurring and ad-hoc flights with aircraft context, routes, time zones and draft-to-published scheduling workflows.",
+      title: text('platform-modules', 'platformModules.1.title'),
+      description: text('platform-modules', 'platformModules.1.description'),
       points: [
-        "Recurring and ad-hoc flight schedules",
-        "Aircraft and route assignment",
-        "Bulk schedule updates",
-        "Draft and published planning workflows"
+        text('platform-modules', 'platformModules.1.points.1'),
+        text('platform-modules', 'platformModules.1.points.2'),
+        text('platform-modules', 'platformModules.1.points.3'),
+        text('platform-modules', 'platformModules.1.points.4')
       ],
       outcome: "Move approved schedules into operational trips without rebuilding information across disconnected systems.",
-      visual: PRODUCT_PLACEHOLDERS.scheduling,
+      visual: visuals.scheduling,
       ctaLink: "/products/flight-scheduling",
       ctaText: "Explore Flight Scheduling"
-    },
+    , ...visualFields({ "title": ['platform-modules', 'platformModules.1.title'], "description": ['platform-modules', 'platformModules.1.description'] , "points.0": ['platform-modules', 'platformModules.1.points.1'], "points.1": ['platform-modules', 'platformModules.1.points.2'], "points.2": ['platform-modules', 'platformModules.1.points.3'], "points.3": ['platform-modules', 'platformModules.1.points.4'] }), },
     {
       id: "operations-dispatch",
       category: "OPERATIONS",
-      title: "Operations & Dispatch",
-      description: "Support OCC and dispatch teams with connected trip management, operational checks, dispatch workflows and flight execution records.",
+      title: text('platform-modules', 'platformModules.2.title'),
+      description: text('platform-modules', 'platformModules.2.description'),
       points: [
-        "Multi-leg trip management",
-        "Operational checklists and records",
-        "Dispatch release workflows",
-        "Actual times, delays, fuel and journey records"
+        text('platform-modules', 'platformModules.2.points.1'),
+        text('platform-modules', 'platformModules.2.points.2'),
+        text('platform-modules', 'platformModules.2.points.3'),
+        text('platform-modules', 'platformModules.2.points.4')
       ],
       outcome: "Maintain a consistent operational record from trip preparation through completed flight records.",
-      visual: PRODUCT_PLACEHOLDERS.operations,
+      visual: visuals.operations,
       ctaLink: "/products/operations-dispatch",
       ctaText: "Explore Operations & Dispatch",
       constraintsWarning: "Operational checks and dispatch release workflows"
-    },
+    , ...visualFields({ "title": ['platform-modules', 'platformModules.2.title'], "description": ['platform-modules', 'platformModules.2.description'] , "points.0": ['platform-modules', 'platformModules.2.points.1'], "points.1": ['platform-modules', 'platformModules.2.points.2'], "points.2": ['platform-modules', 'platformModules.2.points.3'], "points.3": ['platform-modules', 'platformModules.2.points.4'] }), },
     {
       id: "crew-management-ftl",
       category: "CREW",
-      title: "Crew Management & FTL",
-      description: "Coordinate crew planning, assignments, qualifications, endorsements and FTL-related operational visibility.",
+      title: text('platform-modules', 'platformModules.3.title'),
+      description: text('platform-modules', 'platformModules.3.description'),
       points: [
-        "Crew schedules and duty planning",
-        "Flight assignments",
-        "Qualifications and endorsements",
-        "FTL, duty and rest visibility"
+        text('platform-modules', 'platformModules.3.points.1'),
+        text('platform-modules', 'platformModules.3.points.2'),
+        text('platform-modules', 'platformModules.3.points.3'),
+        text('platform-modules', 'platformModules.3.points.4')
       ],
       outcome: "Support informed crew planning by keeping availability, qualifications and duty information visible.",
-      visual: PRODUCT_PLACEHOLDERS.crew,
+      visual: visuals.crew,
       ctaLink: "/products/crew-management-ftl",
       ctaText: "Explore Crew Management & FTL",
       constraintsWarning: "FTL, duty and rest visibility for crew planning"
-    },
+    , ...visualFields({ "title": ['platform-modules', 'platformModules.3.title'], "description": ['platform-modules', 'platformModules.3.description'] , "points.0": ['platform-modules', 'platformModules.3.points.1'], "points.1": ['platform-modules', 'platformModules.3.points.2'], "points.2": ['platform-modules', 'platformModules.3.points.3'], "points.3": ['platform-modules', 'platformModules.3.points.4'] }), },
     {
       id: "fleet-maintenance",
       category: "FLEET",
-      title: "Fleet & Maintenance Planning",
-      description: "Maintain aircraft operational visibility through aircraft profiles, availability information, scheduled maintenance events and supporting records.",
+      title: text('platform-modules', 'platformModules.4.title'),
+      description: text('platform-modules', 'platformModules.4.description'),
       points: [
-        "Operational aircraft profiles",
-        "Aircraft availability and status",
-        "Scheduled maintenance events",
-        "AOG periods, work orders and supporting records"
+        text('platform-modules', 'platformModules.4.points.1'),
+        text('platform-modules', 'platformModules.4.points.2'),
+        text('platform-modules', 'platformModules.4.points.3'),
+        text('platform-modules', 'platformModules.4.points.4')
       ],
       outcome: "Help planning teams understand how aircraft status and maintenance activity affect the operational schedule.",
-      visual: PRODUCT_PLACEHOLDERS.fleet,
+      visual: visuals.fleet,
       ctaLink: "/products/fleet-maintenance",
       ctaText: "Explore Fleet & Maintenance"
-    },
+    , ...visualFields({ "title": ['platform-modules', 'platformModules.4.title'], "description": ['platform-modules', 'platformModules.4.description'] , "points.0": ['platform-modules', 'platformModules.4.points.1'], "points.1": ['platform-modules', 'platformModules.4.points.2'], "points.2": ['platform-modules', 'platformModules.4.points.3'], "points.3": ['platform-modules', 'platformModules.4.points.4'] }), },
     {
       id: "reporting-analytics",
       category: "INSIGHT",
-      title: "Reporting & Analytics",
-      description: "Transform connected operational data into configurable reports for management and operational teams.",
+      title: text('platform-modules', 'platformModules.5.title'),
+      description: text('platform-modules', 'platformModules.5.description'),
       points: [
-        "Flexible report filters",
-        "Reusable report templates",
-        "Configurable layouts",
-        "PDF, Excel and CSV exports"
+        text('platform-modules', 'platformModules.5.points.1'),
+        text('platform-modules', 'platformModules.5.points.2'),
+        text('platform-modules', 'platformModules.5.points.3'),
+        text('platform-modules', 'platformModules.5.points.4')
       ],
       outcome: "Create repeatable operational reports without rebuilding information across disconnected spreadsheets.",
-      visual: PRODUCT_PLACEHOLDERS.reporting,
+      visual: visuals.reporting,
       ctaLink: "/products/reporting-analytics",
       ctaText: "Explore Reporting & Analytics"
-    },
+    , ...visualFields({ "title": ['platform-modules', 'platformModules.5.title'], "description": ['platform-modules', 'platformModules.5.description'] , "points.0": ['platform-modules', 'platformModules.5.points.1'], "points.1": ['platform-modules', 'platformModules.5.points.2'], "points.2": ['platform-modules', 'platformModules.5.points.3'], "points.3": ['platform-modules', 'platformModules.5.points.4'] }), },
     {
       id: "integrations",
       category: "CONNECTIONS",
-      title: "Integrations",
-      description: "Extend JoyaFleet workflows through supported aviation integrations, communication channels and scoped custom integration projects.",
+      title: text('platform-modules', 'platformModules.6.title'),
+      description: text('platform-modules', 'platformModules.6.description'),
       points: [
-        "Skyputer and CAO IRI configurable add-ons",
-        "Configurable SMS and email channels",
-        "Weather systems through scoped custom integration",
-        "Accounting systems through scoped custom integration"
+        text('platform-modules', 'platformModules.6.points.1'),
+        text('platform-modules', 'platformModules.6.points.2'),
+        text('platform-modules', 'platformModules.6.points.3'),
+        text('platform-modules', 'platformModules.6.points.4')
       ],
       outcome: "Extend operational workflows through configured add-ons and separately assessed integration projects.",
-      visual: PRODUCT_PLACEHOLDERS.integrations,
+      visual: visuals.integrations,
       ctaLink: "/products/integrations",
       ctaText: "Explore Integrations",
       constraintsWarning: "Additional integrations require documented requirements, available APIs and an agreed implementation scope."
-    }
+    , ...visualFields({ "title": ['platform-modules', 'platformModules.6.title'], "description": ['platform-modules', 'platformModules.6.description'] , "points.0": ['platform-modules', 'platformModules.6.points.1'], "points.1": ['platform-modules', 'platformModules.6.points.2'], "points.2": ['platform-modules', 'platformModules.6.points.3'], "points.3": ['platform-modules', 'platformModules.6.points.4'] }), }
   ];
 
   // Connected Operational Flow Stages
   const workflowStages: StageConfig[] = [
-    { number: 1, title: "Schedule", text: "Create recurring and ad-hoc flight schedules." },
-    { number: 2, title: "Build the Trip", text: "Prepare operational trip and route information." },
-    { number: 3, title: "Coordinate Aircraft & Crew", text: "Align aircraft availability, crew assignments and operational requirements." },
-    { number: 4, title: "Dispatch", text: "Complete structured dispatch checks and release workflows." },
-    { number: 5, title: "Record the Flight", text: "Capture actual times, delays, fuel information and journey records." },
-    { number: 6, title: "Report", text: "Generate configurable operational reports and exports." }
+    { number: 1, title: text('workflow', 'workflowStages.1.title'), text: text('workflow', 'workflowStages.1.text') , ...visualFields({ "title": ['workflow', 'workflowStages.1.title'], "text": ['workflow', 'workflowStages.1.text'] }), },
+    { number: 2, title: text('workflow', 'workflowStages.2.title'), text: text('workflow', 'workflowStages.2.text') , ...visualFields({ "title": ['workflow', 'workflowStages.2.title'], "text": ['workflow', 'workflowStages.2.text'] }), },
+    { number: 3, title: text('workflow', 'workflowStages.3.title'), text: text('workflow', 'workflowStages.3.text') , ...visualFields({ "title": ['workflow', 'workflowStages.3.title'], "text": ['workflow', 'workflowStages.3.text'] }), },
+    { number: 4, title: text('workflow', 'workflowStages.4.title'), text: text('workflow', 'workflowStages.4.text') , ...visualFields({ "title": ['workflow', 'workflowStages.4.title'], "text": ['workflow', 'workflowStages.4.text'] }), },
+    { number: 5, title: text('workflow', 'workflowStages.5.title'), text: text('workflow', 'workflowStages.5.text') , ...visualFields({ "title": ['workflow', 'workflowStages.5.title'], "text": ['workflow', 'workflowStages.5.text'] }), },
+    { number: 6, title: text('workflow', 'workflowStages.6.title'), text: text('workflow', 'workflowStages.6.text') , ...visualFields({ "title": ['workflow', 'workflowStages.6.title'], "text": ['workflow', 'workflowStages.6.text'] }), }
   ];
 
   // Role-Based Experience Roles
   const roleGroups: RoleConfig[] = [
     {
-      title: "Executive Management",
-      description: "Review operational visibility, fleet information and configurable reporting.",
+      title: text('role-based-platform-experience', 'roleGroups.1.title'),
+      description: text('role-based-platform-experience', 'roleGroups.1.description'),
       modules: ["Reporting & Analytics", "Flight Operations", "Fleet Planning"]
-    },
+    , ...visualFields({ "title": ['role-based-platform-experience', 'roleGroups.1.title'], "description": ['role-based-platform-experience', 'roleGroups.1.description'] }), },
     {
-      title: "OCC Management",
-      description: "Monitor flight activity, operational records, dispatch workflows and daily coordination.",
+      title: text('role-based-platform-experience', 'roleGroups.2.title'),
+      description: text('role-based-platform-experience', 'roleGroups.2.description'),
       modules: ["Operations & Dispatch", "Flight Tracking", "Incident Logs"]
-    },
+    , ...visualFields({ "title": ['role-based-platform-experience', 'roleGroups.2.title'], "description": ['role-based-platform-experience', 'roleGroups.2.description'] }), },
     {
-      title: "Operations & Flight Planning",
-      description: "Manage schedules, trips, operational details and daily flight activities.",
+      title: text('role-based-platform-experience', 'roleGroups.3.title'),
+      description: text('role-based-platform-experience', 'roleGroups.3.description'),
       modules: ["Flight Scheduling", "Operations", "Fleet Planning"]
-    },
+    , ...visualFields({ "title": ['role-based-platform-experience', 'roleGroups.3.title'], "description": ['role-based-platform-experience', 'roleGroups.3.description'] }), },
     {
-      title: "Dispatch",
-      description: "Work with trip information, dispatch checks, release workflows and flight records.",
+      title: text('role-based-platform-experience', 'roleGroups.4.title'),
+      description: text('role-based-platform-experience', 'roleGroups.4.description'),
       modules: ["Operations", "Dispatch", "Flight Records"]
-    },
+    , ...visualFields({ "title": ['role-based-platform-experience', 'roleGroups.4.title'], "description": ['role-based-platform-experience', 'roleGroups.4.description'] }), },
     {
-      title: "Crew Planning & Flight Crew",
-      description: "Coordinate crew schedules, assignments, qualifications, endorsements and FTL visibility.",
+      title: text('role-based-platform-experience', 'roleGroups.5.title'),
+      description: text('role-based-platform-experience', 'roleGroups.5.description'),
       modules: ["Crew Management", "FTL", "Crew Access"]
-    }
+    , ...visualFields({ "title": ['role-based-platform-experience', 'roleGroups.5.title'], "description": ['role-based-platform-experience', 'roleGroups.5.description'] }), }
   ];
 
   // Configuration and Control Capability Cards
   const capabilityCards: CardConfig[] = [
     {
-      title: "Configurable Workflows",
-      text: "Adapt selected operational workflows and products settings around operational requirements."
-    },
+      title: text('configuration-and-control', 'capabilityCards.1.title'),
+      text: text('configuration-and-control', 'capabilityCards.1.text')
+    , ...visualFields({ "title": ['configuration-and-control', 'capabilityCards.1.title'], "text": ['configuration-and-control', 'capabilityCards.1.text'] }), },
     {
-      title: "Granular Access Control",
-      text: "Manage users, groups and permissions according to operational responsibilities."
-    },
+      title: text('configuration-and-control', 'capabilityCards.2.title'),
+      text: text('configuration-and-control', 'capabilityCards.2.text')
+    , ...visualFields({ "title": ['configuration-and-control', 'capabilityCards.2.title'], "text": ['configuration-and-control', 'capabilityCards.2.text'] }), },
     {
-      title: "Flexible Reporting",
-      text: "Create reusable reports, filters and output templates."
-    },
+      title: text('configuration-and-control', 'capabilityCards.3.title'),
+      text: text('configuration-and-control', 'capabilityCards.3.text')
+    , ...visualFields({ "title": ['configuration-and-control', 'capabilityCards.3.title'], "text": ['configuration-and-control', 'capabilityCards.3.text'] }), },
     {
-      title: "Tailored Integrations",
-      text: "Support scoped integration projects based on requirements and available APIs."
-    }
+      title: text('configuration-and-control', 'capabilityCards.4.title'),
+      text: text('configuration-and-control', 'capabilityCards.4.text')
+    , ...visualFields({ "title": ['configuration-and-control', 'capabilityCards.4.title'], "text": ['configuration-and-control', 'capabilityCards.4.text'] }), }
   ];
 
   // Implementation Support Points
   const supportPoints: SupportConfig[] = [
     {
-      title: "Operational Discovery",
-      text: "Understand operational structure, workflows, departments and implementation priorities."
-    },
+      title: text('platform-implementation-support', 'supportPoints.1.title'),
+      text: text('platform-implementation-support', 'supportPoints.1.text')
+    , ...visualFields({ "title": ['platform-implementation-support', 'supportPoints.1.title'], "text": ['platform-implementation-support', 'supportPoints.1.text'] }), },
     {
-      title: "Configuration & Migration",
-      text: "Configure the products and prepare relevant operational data for structured migration."
-    },
+      title: text('platform-implementation-support', 'supportPoints.2.title'),
+      text: text('platform-implementation-support', 'supportPoints.2.text')
+    , ...visualFields({ "title": ['platform-implementation-support', 'supportPoints.2.title'], "text": ['platform-implementation-support', 'supportPoints.2.text'] }), },
     {
-      title: "Role-Based Training",
-      text: "Train management, operations, flight planning, dispatch, crew and system administrators."
-    },
+      title: text('platform-implementation-support', 'supportPoints.3.title'),
+      text: text('platform-implementation-support', 'supportPoints.3.text')
+    , ...visualFields({ "title": ['platform-implementation-support', 'supportPoints.3.title'], "text": ['platform-implementation-support', 'supportPoints.3.text'] }), },
     {
-      title: "Ongoing Support",
-      text: "Support implementation, user adoption and operational requirements according to the agreed customer support plan."
-    }
+      title: text('platform-implementation-support', 'supportPoints.4.title'),
+      text: text('platform-implementation-support', 'supportPoints.4.text')
+    , ...visualFields({ "title": ['platform-implementation-support', 'supportPoints.4.title'], "text": ['platform-implementation-support', 'supportPoints.4.text'] }), }
   ];
 
-  return (
-    <div className="w-full pointer-events-auto min-h-screen font-sans text-gray-900">
-        
-        {/* SECTION 1 — PLATFORM HERO */}
-        <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
+  const blocks: Record<string, ProductBlock> = {
+    'hero': (
+      <section id="hero" className="w-full min-h-screen relative isolate pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] text-white m-0">
           <HeroBackground />
 
           {/* BREADCRUMB */}
@@ -325,9 +347,9 @@ export default function Platform() {
             className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
           >
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link to="/" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">Home</Link>
-              <ChevronRight size={10} aria-hidden="true" className="text-blue-300" />
-              <span className="text-[#38BDF8] font-bold" aria-current="page">Products Overview</span>
+              <Link {...visualField('hero', 'link')} to="/" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">{text('hero', 'link')}</Link>
+              <ChevronRight size={10} aria-hidden="true" className="rtl:rotate-180 text-blue-300" />
+              <span {...visualField('hero', 'label')} className="text-[#38BDF8] font-bold" aria-current="page">{text('hero', 'label')}</span>
             </nav>
           </div>
 
@@ -337,44 +359,44 @@ export default function Platform() {
               <div 
                 data-aos="fade-right"
                 data-aos-duration="800"
-                className="lg:col-span-7 flex flex-col items-start text-left bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900"
+                className="lg:col-span-7 flex flex-col items-start text-start bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900"
               >
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/25 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
-                  <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" /> FLIGHT MANAGEMENT SOFTWARE PRODUCTS
+                <span {...visualField('hero', 'label2')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/25 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
+                  <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" />{text('hero', 'label2')}
                 </span>
                 
-                <h1 className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1] mb-2">
-                  Flight Management Software
+                <h1 {...visualField('hero', 'heading')} className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1] mb-2">
+                  {text('hero', 'heading')}
                 </h1>
-                <h2 className="text-3xl sm:text-5xl font-bold text-[#1267E5] tracking-tight leading-tight mb-6">
-                  for Connected Flight Operations
+                <h2 {...visualField('hero', 'heading2')} className="text-3xl sm:text-5xl font-bold text-[#1267E5] tracking-tight leading-tight mb-6">
+                  {text('hero', 'heading2')}
                 </h2>
                 
-                <p className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
-                  JoyaFleet connects the complete flight lifecycle through cloud-based products — from scheduling and operational coordination to crew management, dispatch workflows, flight records and reporting.
+                <p {...visualField('hero', 'body')} className="text-lg sm:text-xl text-gray-800 font-normal leading-relaxed mb-4 max-w-xl">
+                  {text('hero', 'body')}
                 </p>
                 
-                <p className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
-                  Give aviation teams a shared operational view as flights move from planning to execution and reporting.
+                <p {...visualField('hero', 'body2')} className="text-base text-gray-600 font-normal leading-relaxed mb-8 max-w-lg">
+                  {text('hero', 'body2')}
                 </p>
                 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
-                  <Link
+                  <Link {...visualField('hero', 'link2')}
                     to="/contact?intent=demo"
                     className="bg-[#EE1C25] hover:bg-[#D4151D] border border-[#EE1C25] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
-                    Request a Products Demo
+                    {text('hero', 'link2')}
                   </Link>
-                  <a
+                  <a {...visualField('hero', 'text')}
                     href="#platform-modules"
                     className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-900 text-center font-semibold px-8 py-3.5 rounded-lg text-base transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs"
                   >
-                    Explore the Modules
+                    {text('hero', 'text')}
                   </a>
                 </div>
                 
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-widest font-mono">
-                  Cloud Products • Flight Operations • Crew & Dispatch • Operational Reporting
+                <p {...visualField('hero', 'body3')} className="text-xs font-semibold text-gray-500 uppercase tracking-widest font-mono">
+                  {text('hero', 'body3')}
                 </p>
               </div>
 
@@ -387,11 +409,11 @@ export default function Platform() {
               >
                 <div className="flex justify-between items-start border-b border-white/10 pb-3 z-20">
                   <div>
-                    <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] block uppercase">ARCHITECTURE LAYER</span>
-                    <span className="text-xs font-bold text-white font-mono tracking-tight uppercase">JoyaFleet Connected Network</span>
+                    <span {...visualField('hero', 'label3')} className="text-[10px] font-mono tracking-widest text-[#39BFF8] block uppercase">{text('hero', 'label3')}</span>
+                    <span {...visualField('hero', 'label4')} className="text-xs font-bold text-white font-mono tracking-tight uppercase">{text('hero', 'label4')}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono text-[#39BFF8] uppercase">LIVE HUB</span>
+                    <span {...visualField('hero', 'label5')} className="text-[10px] font-mono text-[#39BFF8] uppercase">{text('hero', 'label5')}</span>
                     <div className="w-2.5 h-2.5 rounded-full bg-[#39BFF8] animate-pulse" />
                   </div>
                 </div>
@@ -448,7 +470,7 @@ export default function Platform() {
                   <div className="absolute top-1 sm:top-2 left-1/2 -translate-x-1/2 z-20">
                     <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Calendar size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
-                      <span className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">Flight Scheduling</span>
+                      <span {...visualField('hero', 'label6')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label6')}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
                     </div>
                   </div>
@@ -457,7 +479,7 @@ export default function Platform() {
                   <div className="absolute top-14 sm:top-16 right-0 sm:right-1 z-20">
                     <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Activity size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
-                      <span className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">Operations</span>
+                      <span {...visualField('hero', 'label7')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label7')}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
                     </div>
                   </div>
@@ -466,7 +488,7 @@ export default function Platform() {
                   <div className="absolute bottom-14 sm:bottom-16 right-0 sm:right-1 z-20">
                     <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Radio size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
-                      <span className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">Dispatch</span>
+                      <span {...visualField('hero', 'label8')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label8')}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
                     </div>
                   </div>
@@ -475,7 +497,7 @@ export default function Platform() {
                   <div className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 z-20">
                     <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <BarChart3 size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
-                      <span className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">Reporting & Analytics</span>
+                      <span {...visualField('hero', 'label9')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label9')}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
                     </div>
                   </div>
@@ -484,7 +506,7 @@ export default function Platform() {
                   <div className="absolute bottom-14 sm:bottom-16 left-0 sm:left-1 z-20">
                     <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Sliders size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
-                      <span className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">Fleet Planning</span>
+                      <span {...visualField('hero', 'label10')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label10')}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
                     </div>
                   </div>
@@ -493,7 +515,7 @@ export default function Platform() {
                   <div className="absolute top-14 sm:top-16 left-0 sm:left-1 z-20">
                     <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Users size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
-                      <span className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">Crew Management</span>
+                      <span {...visualField('hero', 'label11')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label11')}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
                     </div>
                   </div>
@@ -506,11 +528,11 @@ export default function Platform() {
                     
                     {/* Central Emblem Badge */}
                     <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-gradient-to-br from-[#1267E5] via-[#0E54BD] to-[#071B33] border-2 border-[#39BFF8] shadow-2xl shadow-[#1267E5]/60 flex flex-col items-center justify-center text-center p-2 transform hover:scale-105 transition-transform">
-                      <span className="text-sm sm:text-base font-black tracking-wider text-white font-sans drop-shadow-sm">
-                        JOYA
+                      <span {...visualField('hero', 'label12')} className="text-sm sm:text-base font-black tracking-wider text-white font-sans drop-shadow-sm">
+                        {text('hero', 'label12')}
                       </span>
-                      <span className="text-[8px] font-mono tracking-widest text-[#39BFF8] font-bold uppercase mt-0.5">
-                        FLEET
+                      <span {...visualField('hero', 'label13')} className="text-[8px] font-mono tracking-widest text-[#39BFF8] font-bold uppercase mt-0.5">
+                        {text('hero', 'label13')}
                       </span>
                       <div className="w-4 h-0.5 bg-[#39BFF8]/60 rounded-full mt-1" />
                     </div>
@@ -519,8 +541,8 @@ export default function Platform() {
                 </div>
 
                 <div className="text-center border-t border-white/10 pt-3 z-20">
-                  <span className="text-[10px] text-[#AFC0D2] font-mono tracking-tight uppercase">
-                    CONNECTED OPERATIONAL WORKFLOW • ALL MODULES SYNCHRONIZED
+                  <span {...visualField('hero', 'label14')} className="text-[10px] text-[#AFC0D2] font-mono tracking-tight uppercase">
+                    {text('hero', 'label14')}
                   </span>
                 </div>
               </div>
@@ -528,20 +550,20 @@ export default function Platform() {
             </div>
           </div>
         </section>
-
-        {/* SECTION 2 — PLATFORM ARCHITECTURE */}
-        <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'platform-architecture': (
+      <section id="platform-architecture" className="py-20 sm:py-28 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-16 text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                CONNECTED FLIGHT LIFECYCLE
+            <div className="max-w-3xl mb-16 text-start">
+              <span {...visualField('platform-architecture', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+                {text('platform-architecture', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-                Connect every stage of the flight lifecycle.
+              <h2 {...visualField('platform-architecture', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+                {text('platform-architecture', 'heading')}
               </h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
-                JoyaFleet connects schedules, trips, aircraft information, crew activity, dispatch workflows, flight records and reporting into a shared operational environment.
+              <p {...visualField('platform-architecture', 'body')} className="text-lg text-gray-600 leading-relaxed">
+                {text('platform-architecture', 'body')}
               </p>
             </div>
 
@@ -551,32 +573,32 @@ export default function Platform() {
               <div className="lg:col-span-5 space-y-6">
                 
                 <div className="bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
-                  <h3 className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
+                  <h3 {...visualField('platform-architecture', 'subheading')} className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#1267E5]" aria-hidden="true" />
-                    Connected Operational Context
+                    {text('platform-architecture', 'subheading')}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Keep schedule, trip, aircraft, crew and operational information connected across daily flight workflows.
+                  <p {...visualField('platform-architecture', 'body2')} className="text-sm text-gray-600 leading-relaxed">
+                    {text('platform-architecture', 'body2')}
                   </p>
                 </div>
 
                 <div className="bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
-                  <h3 className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
+                  <h3 {...visualField('platform-architecture', 'subheading2')} className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#1267E5]" aria-hidden="true" />
-                    Fewer Disconnected Processes
+                    {text('platform-architecture', 'subheading2')}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Reduce fragmented operational processes by connecting information across planning, dispatch and reporting activities.
+                  <p {...visualField('platform-architecture', 'body3')} className="text-sm text-gray-600 leading-relaxed">
+                    {text('platform-architecture', 'body3')}
                   </p>
                 </div>
 
                 <div className="bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
-                  <h3 className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
+                  <h3 {...visualField('platform-architecture', 'subheading3')} className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#1267E5]" aria-hidden="true" />
-                    More Consistent Visibility
+                    {text('platform-architecture', 'subheading3')}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Provide management and operational teams with clearer visibility into current activities and completed flight records.
+                  <p {...visualField('platform-architecture', 'body4')} className="text-sm text-gray-600 leading-relaxed">
+                    {text('platform-architecture', 'body4')}
                   </p>
                 </div>
 
@@ -586,9 +608,9 @@ export default function Platform() {
               <div className="lg:col-span-7 bg-gradient-to-b from-[#071B33] to-[#0D2E55] text-white rounded-2xl p-8 sm:p-12 border border-[#1267E5]/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                 
                 <div className="mb-6 flex justify-between items-center">
-                  <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] uppercase font-bold">AIRCRAFT WORKFLOW HUB</span>
-                  <span className="text-[10px] font-mono text-white bg-[#1267E5]/40 px-2.5 py-1 rounded border border-[#1267E5]/50 uppercase">
-                    Connected Operational Map
+                  <span {...visualField('platform-architecture', 'label2')} className="text-[10px] font-mono tracking-widest text-[#39BFF8] uppercase font-bold">{text('platform-architecture', 'label2')}</span>
+                  <span {...visualField('platform-architecture', 'label3')} className="text-[10px] font-mono text-white bg-[#1267E5]/40 px-2.5 py-1 rounded border border-[#1267E5]/50 uppercase">
+                    {text('platform-architecture', 'label3')}
                   </span>
                 </div>
 
@@ -597,68 +619,68 @@ export default function Platform() {
                   {/* Node Grid representing shared database */}
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <Calendar size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Schedule</span>
+                    <span {...visualField('platform-architecture', 'label4')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label4')}</span>
                   </div>
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <Compass size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Trips</span>
+                    <span {...visualField('platform-architecture', 'label5')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label5')}</span>
                   </div>
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <Activity size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Aircraft</span>
+                    <span {...visualField('platform-architecture', 'label6')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label6')}</span>
                   </div>
 
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <Users size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Crew & FTL</span>
+                    <span {...visualField('platform-architecture', 'label7')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label7')}</span>
                   </div>
                   {/* Main hub node in the middle */}
                   <div className="bg-white text-[#071B33] rounded-xl p-4 border border-white shadow-lg shadow-[#1267E5]/30 flex flex-col items-center justify-center text-center">
-                    <span className="text-[9px] font-bold tracking-widest uppercase block mb-0.5 text-[#1267E5]">CENTER</span>
-                    <span className="text-xs font-black uppercase tracking-tight text-[#071B33]">JoyaFleet</span>
+                    <span {...visualField('platform-architecture', 'label8')} className="text-[9px] font-bold tracking-widest uppercase block mb-0.5 text-[#1267E5]">{text('platform-architecture', 'label8')}</span>
+                    <span {...visualField('platform-architecture', 'label9')} className="text-xs font-black uppercase tracking-tight text-[#071B33]">{text('platform-architecture', 'label9')}</span>
                   </div>
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <Radio size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Dispatch</span>
+                    <span {...visualField('platform-architecture', 'label10')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label10')}</span>
                   </div>
 
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <Sliders size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Flight Records</span>
+                    <span {...visualField('platform-architecture', 'label11')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label11')}</span>
                   </div>
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <BarChart3 size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Reports</span>
+                    <span {...visualField('platform-architecture', 'label12')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label12')}</span>
                   </div>
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
                     <Cloud size={18} className="text-[#39BFF8] mb-2" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Integrations</span>
+                    <span {...visualField('platform-architecture', 'label13')} className="text-xs font-semibold text-white">{text('platform-architecture', 'label13')}</span>
                   </div>
 
                 </div>
 
-                <p className="text-[11px] text-[#39BFF8]/80 font-mono text-center border-t border-white/10 pt-4 mt-4">
-                  SHARED CORE SERVICES • ELIMINATING ISOLATED DATA SILOS
+                <p {...visualField('platform-architecture', 'body5')} className="text-[11px] text-[#39BFF8]/80 font-mono text-center border-t border-white/10 pt-4 mt-4">
+                  {text('platform-architecture', 'body5')}
                 </p>
               </div>
 
             </div>
           </div>
         </section>
-
-        {/* SECTION 3 — CORE PLATFORM MODULES */}
-        <section id="platform-modules" className="py-20 sm:py-32 relative isolate">
+    ),
+    'platform-modules': (
+      <section id="platform-modules" className="py-20 sm:py-32 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-20 text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                CORE PRODUCTS MODULES
+            <div className="max-w-3xl mb-20 text-start">
+              <span {...visualField('platform-modules', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+                {text('platform-modules', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-                Built around the operational lifecycle.
+              <h2 {...visualField('platform-modules', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+                {text('platform-modules', 'heading')}
               </h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
-                Each module supports a specific part of flight operations while remaining connected to the wider products.
+              <p {...visualField('platform-modules', 'body')} className="text-lg text-gray-600 leading-relaxed">
+                {text('platform-modules', 'body')}
               </p>
             </div>
 
@@ -675,12 +697,12 @@ export default function Platform() {
                     {/* Text Content */}
                     <div className={`lg:col-span-6 flex flex-col items-start bg-white/90 backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/30 transition-all ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                       <span className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-2 block font-mono">
-                        {module.category}
+                        {fa ? translatedModules[index][0] : module.category}
                       </span>
-                      <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-6">
+                      <h3 {...visualMember(module, "title")} className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-6">
                         {module.title}
                       </h3>
-                      <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-8">
+                      <p {...visualMember(module, "description")} className="text-base sm:text-lg text-gray-600 leading-relaxed mb-8">
                         {module.description}
                       </p>
 
@@ -688,7 +710,7 @@ export default function Platform() {
                         {module.points.map((point, ptIdx) => (
                           <li key={ptIdx} className="flex gap-3 items-start text-sm text-gray-900 font-medium">
                             <Check size={16} className="text-[#1267E5] shrink-0 mt-0.5" aria-hidden="true" />
-                            <span>{point}</span>
+                            <span {...visualMember(module, "points." + ptIdx)}>{point}</span>
                           </li>
                         ))}
                       </ul>
@@ -700,9 +722,9 @@ export default function Platform() {
                       )}
 
                       <div className="border-t border-gray-200 pt-6 w-full mb-8">
-                        <span className="text-[10px] font-mono tracking-widest text-[#1267E5] block uppercase mb-1 font-bold">OPERATIONAL VALUE</span>
+                        <span {...visualField('platform-modules', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] block uppercase mb-1 font-bold">{text('platform-modules', 'label2')}</span>
                         <p className="text-xs sm:text-sm text-gray-600 leading-relaxed italic">
-                          {module.outcome}
+                          {fa ? translatedModules[index][1] : module.outcome}
                         </p>
                       </div>
 
@@ -710,8 +732,8 @@ export default function Platform() {
                         to={module.ctaLink}
                         className="inline-flex items-center gap-2 text-sm font-bold text-[#1267E5] hover:text-[#0E54BD] group transition-colors focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none rounded-md px-1 py-0.5"
                       >
-                        {module.ctaText}
-                        <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                        {fa ? `مشاهدهٔ ${module.title}` : module.ctaText}
+                        <ArrowRight size={16} className="rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                       </Link>
                     </div>
 
@@ -724,8 +746,8 @@ export default function Platform() {
                             <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                             <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                           </div>
-                          <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
-                            JoyaFleet
+                          <span {...visualField('platform-modules', 'label3')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                            {text('platform-modules', 'label3')}
                           </span>
                         </div>
 
@@ -735,7 +757,7 @@ export default function Platform() {
                             id={module.visual.id}
                             title={module.visual.title}
                             alt={module.visual.alt}
-                            imageUrl={module.visual.imageUrl}
+                            binding={visualImage(module.visual)} imageUrl={module.visual.imageUrl}
                             width={module.visual.width}
                             height={module.visual.height}
                           />
@@ -745,15 +767,15 @@ export default function Platform() {
                             
                             <div className="flex justify-between items-start z-10">
                               <div>
-                                <span className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-bold">JOYAFLEET PRODUCT WORKSPACE</span>
-                                <h4 className="text-xs font-bold text-white tracking-wide uppercase font-mono">
+                                <span {...visualField('platform-modules', 'label4')} className="text-[9px] font-mono tracking-widest text-[#39BFF8] block uppercase mb-0.5 font-bold">{text('platform-modules', 'label4')}</span>
+                                <h4 {...visualMember(module.visual, "title")} className="text-xs font-bold text-white tracking-wide uppercase font-mono">
                                   {module.visual.title}
                                 </h4>
                               </div>
                             </div>
 
                             <div className="my-4 flex-1 flex flex-col justify-center space-y-3 z-10">
-                              <p className="text-[11px] text-blue-100 font-medium leading-relaxed max-w-sm">
+                              <p {...visualMember(module.visual, "description")} className="text-[11px] text-blue-100 font-medium leading-relaxed max-w-sm">
                                 {module.visual.description}
                               </p>
                               
@@ -765,8 +787,8 @@ export default function Platform() {
                             </div>
 
                             <div className="border-t border-white/10 pt-3 flex justify-between items-center text-[9px] text-[#39BFF8] font-mono z-10">
-                              <span>JOYAFLEET PRODUCT WORKSPACE</span>
-                              <span>CONNECTED OPERATIONAL CONTEXT</span>
+                              <span {...visualField('platform-modules', 'label5')}>{text('platform-modules', 'label5')}</span>
+                              <span {...visualField('platform-modules', 'label6')}>{text('platform-modules', 'label6')}</span>
                             </div>
                           </div>
                         )}
@@ -781,48 +803,50 @@ export default function Platform() {
 
           </div>
         </section>
-
-        <PlatformWorkflowSelector workflowStages={workflowStages} />
-        {/* SECTION 5 — ROLE-BASED PLATFORM EXPERIENCE */}
-        <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'workflow': (
+      <PlatformWorkflowSelector workflowStages={workflowStages} section={saved.get('workflow')} />
+    ),
+    'role-based-platform-experience': (
+      <section id="role-based-platform-experience" className="py-20 sm:py-28 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-16 text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                PRODUCTS. DIFFERENT OPERATIONAL ROLES.
+            <div className="max-w-3xl mb-16 text-start">
+              <span {...visualField('role-based-platform-experience', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+                {text('role-based-platform-experience', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-                Give every team the information relevant to its responsibilities.
+              <h2 {...visualField('role-based-platform-experience', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+                {text('role-based-platform-experience', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                JoyaFleet supports configurable access and role-based operational workflows across management and airline departments.
+              <p {...visualField('role-based-platform-experience', 'body')} className="text-base sm:text-lg text-gray-600 leading-relaxed">
+                {text('role-based-platform-experience', 'body')}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {roleGroups.map((role) => (
+              {roleGroups.map((role, index) => (
                 <div 
                   key={role.title}
                   className="bg-white/90 backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between hover:border-[#1267E5]/40 hover:shadow-md transition-all"
                 >
                   <div>
-                    <span className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase block mb-2 font-bold">
-                      OPERATIONAL ROLE
+                    <span {...visualField('role-based-platform-experience', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase block mb-2 font-bold">
+                      {text('role-based-platform-experience', 'label2')}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 tracking-tight">
+                    <h3 {...visualMember(role, "title")} className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 tracking-tight">
                       {role.title}
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed mb-8">
+                    <p {...visualMember(role, "description")} className="text-sm text-gray-600 leading-relaxed mb-8">
                       {role.description}
                     </p>
                   </div>
 
                   <div className="border-t border-gray-200 pt-6">
-                    <span className="text-[9px] font-mono tracking-widest text-gray-500 block uppercase mb-3 font-bold">
-                      PRIMARY INTERFACE CONNECTIONS
+                    <span {...visualField('role-based-platform-experience', 'label3')} className="text-[9px] font-mono tracking-widest text-gray-500 block uppercase mb-3 font-bold">
+                      {text('role-based-platform-experience', 'label3')}
                     </span>
                     <div className="flex flex-wrap gap-2">
-                      {role.modules.map((modName) => (
+                      {(fa ? translatedRoleModules[index] : role.modules).map((modName) => (
                         <span 
                           key={modName}
                           className="text-xs bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 px-3 py-1 rounded-lg font-medium"
@@ -839,34 +863,34 @@ export default function Platform() {
 
           </div>
         </section>
-
-        {/* SECTION 6 — CONFIGURATION AND CONTROL */}
-        <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'configuration-and-control': (
+      <section id="configuration-and-control" className="py-20 sm:py-28 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-16 text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                CONFIGURED AROUND YOUR OPERATION
+            <div className="max-w-3xl mb-16 text-start">
+              <span {...visualField('configuration-and-control', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+                {text('configuration-and-control', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-                Configured Around Your Operation
+              <h2 {...visualField('configuration-and-control', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+                {text('configuration-and-control', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                Configure workflows, user access, operational settings, reports and supported integrations around your operational structure and requirements.
+              <p {...visualField('configuration-and-control', 'body')} className="text-base sm:text-lg text-gray-600 leading-relaxed">
+                {text('configuration-and-control', 'body')}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-              {capabilityCards.map((card) => (
+              {capabilityCards.map((card, index) => (
                 <div 
-                  key={card.title}
+                  key={index}
                   className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between hover:border-[#1267E5]/40 transition-all"
                 >
                   <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-3">
+                    <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-base mb-3">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed">
+                    <p {...visualMember(card, "text")} className="text-xs text-gray-600 leading-relaxed">
                       {card.text}
                     </p>
                   </div>
@@ -875,44 +899,44 @@ export default function Platform() {
             </div>
 
             <div className="text-center pt-4">
-              <Link
+              <Link {...visualField('configuration-and-control', 'link')}
                 to="/contact?intent=customization"
                 className="inline-flex items-center gap-2 px-8 py-3.5 aviation-cta-bg hover:brightness-110 border border-[#1267E5]/30 text-white font-bold rounded-lg text-sm sm:text-base transition-all group shadow-lg shadow-[#1267E5]/25 focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Discuss Your Requirements
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                {text('configuration-and-control', 'link')}
+                <ArrowRight size={16} className="rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </div>
 
           </div>
         </section>
-
-        {/* SECTION 7 — PLATFORM IMPLEMENTATION SUPPORT */}
-        <section className="py-20 sm:py-28 relative isolate">
+    ),
+    'platform-implementation-support': (
+      <section id="platform-implementation-support" className="py-20 sm:py-28 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
-            <div className="max-w-3xl mb-16 text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
-                STRUCTURED PRODUCTS ADOPTION
+            <div className="max-w-3xl mb-16 text-start">
+              <span {...visualField('platform-implementation-support', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+                {text('platform-implementation-support', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
-                Support your team through configuration, migration preparation, training and deployment.
+              <h2 {...visualField('platform-implementation-support', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+                {text('platform-implementation-support', 'heading')}
               </h2>
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                Our implementation process is structured around operational discovery, products configuration, data migration, role-based training and supported go-live.
+              <p {...visualField('platform-implementation-support', 'body')} className="text-base sm:text-lg text-gray-600 leading-relaxed">
+                {text('platform-implementation-support', 'body')}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
               {supportPoints.map((point, pIdx) => (
-                <div key={point.title} className="flex flex-col text-left bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-xs">
+                <div key={point.title} className="flex flex-col text-start bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-xs">
                   <span className="w-9 h-9 rounded-full bg-[#1267E5] text-white flex items-center justify-center font-bold text-sm mb-4 shadow-md shadow-[#1267E5]/30">
                     {pIdx + 1}
                   </span>
-                  <h3 className="font-bold text-gray-900 text-base mb-2">
+                  <h3 {...visualMember(point, "title")} className="font-bold text-gray-900 text-base mb-2">
                     {point.title}
                   </h3>
-                  <p className="text-xs text-gray-600 leading-relaxed">
+                  <p {...visualMember(point, "text")} className="text-xs text-gray-600 leading-relaxed">
                     {point.text}
                   </p>
                 </div>
@@ -920,51 +944,59 @@ export default function Platform() {
             </div>
 
             <div className="border-t border-gray-200 pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
-              <p className="text-xs text-gray-600 max-w-md font-medium">
-                Implementation timelines are tailored to the scale of the airline, migration requirements and level of customization.
+              <p {...visualField('platform-implementation-support', 'body2')} className="text-xs text-gray-600 max-w-md font-medium">
+                {text('platform-implementation-support', 'body2')}
               </p>
-              <Link
+              <Link {...visualField('platform-implementation-support', 'link')}
                 to="/contact?intent=demo"
                 className="bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap inline-flex items-center gap-2 group shadow-md shadow-[#EE1C25]/25 focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Request a Products Demo
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                {text('platform-implementation-support', 'link')}
+                <ArrowRight size={14} className="rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </div>
 
           </div>
         </section>
-
-        {/* SECTION 8 — FINAL PLATFORM CTA */}
-        <section id="product-cta-section" className="py-20 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto w-full pointer-events-auto overflow-hidden relative isolate">
+    ),
+    'product-cta-section': (
+      <section id="product-cta-section" className="py-20 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto w-full pointer-events-auto overflow-hidden relative isolate">
           <div className="bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] rounded-3xl p-8 sm:p-16 text-white text-center relative overflow-hidden flex flex-col items-center shadow-2xl border border-[#1267E5]/30">
             <div className="relative z-10 max-w-3xl flex flex-col items-center">
-              <span className="text-xs font-bold text-[#39BFF8] uppercase tracking-widest mb-4 font-mono">
-                TAILORED PRODUCT EVALUATION
+              <span {...visualField('product-cta-section', 'label')} className="text-xs font-bold text-[#39BFF8] uppercase tracking-widest mb-4 font-mono">
+                {text('product-cta-section', 'label')}
               </span>
-              <h2 className="text-3xl sm:text-5xl font-bold mb-6 tracking-tight leading-tight text-white">
-                See how JoyaFleet can support your flight operations.
+              <h2 {...visualField('product-cta-section', 'heading')} className="text-3xl sm:text-5xl font-bold mb-6 tracking-tight leading-tight text-white">
+                {text('product-cta-section', 'heading')}
               </h2>
-              <p className="text-base sm:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed mb-10">
-                Discuss your operational workflows, current processes and requirements with the JoyaFleet team.
+              <p {...visualField('product-cta-section', 'body')} className="text-base sm:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed mb-10">
+                {text('product-cta-section', 'body')}
               </p>
 
               <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 w-full sm:w-auto mb-8">
-                <Link
+                <Link {...visualField('product-cta-section', 'link')}
                   to="/contact?intent=demo"
                   className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-8 py-3.5 rounded-lg text-sm sm:text-base shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  Request a Demo
+                  {text('product-cta-section', 'link')}
                 </Link>
               </div>
 
-              <p className="text-xs text-blue-200/80 font-medium tracking-wide">
-                Cloud deployment • Migration assessment • Role-based training • Support under an agreed plan
+              <p {...visualField('product-cta-section', 'body2')} className="text-xs text-blue-200/80 font-medium tracking-wide">
+                {text('product-cta-section', 'body2')}
               </p>
             </div>
           </div>
         </section>
+    ),
+  };
+  const order = new Set([...saved.keys(), ...PLATFORM_CONTENT.sections.map(({ id }) => id)]);
 
+  return (
+    <div className="w-full pointer-events-auto min-h-screen font-sans text-gray-900">
+        {[...order].filter((id) => Object.hasOwn(blocks, id) && saved.get(id)?.visible !== false).map((id) => (
+          <Fragment key={id}>{blocks[id]}</Fragment>
+        ))}
       </div>
   );
 }

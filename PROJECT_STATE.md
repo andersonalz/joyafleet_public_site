@@ -14,14 +14,14 @@
 
 ## Current
 
-- Active task: none — frontend boundary complete
+- Last completed task: bilingual-platform (DONE)
 - Phase: Phase 16 — Frontend Architecture V1 Release Gate
 - Status: DONE
-- Current milestone: M5 — complete
+- Bilingual release gate: standalone Next.js and NestJS builds, local PostgreSQL integration and authenticated browser workflows passed.
 - Last completed phase: Phase 16 — Frontend Architecture V1 Release Gate
 - Baseline commit: `a12dcac437c6deab3eb5436a68bbc5ceb679c443`
-- Next gate: frontend implementation boundary complete
-- Backend B1: TODO; explicit user start remains required
+- Bilingual backend: NestJS, PostgreSQL and Prisma authorized with the bilingual site and admin implementation.
+- Repository layout: Next.js and NestJS live in separate Git repositories checked out as sibling directories. The frontend owns the combined Compose configuration and production frontend deployment script.
 
 ## Frontend Architecture V1 result
 

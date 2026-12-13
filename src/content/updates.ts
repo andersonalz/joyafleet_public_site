@@ -1,3 +1,5 @@
+import type { ImageContent } from './site-contract';
+
 export interface UpdateRelease {
   id: string;
   slug: string;
@@ -8,11 +10,13 @@ export interface UpdateRelease {
   wikiUrl: string;
   badge?: string;
   sections: {
+    sectionId?: string;
     title: string;
     key: 'SETTINGS' | 'ADMIN' | 'SCHEDULE' | string;
     iconName: string;
     explanation: string;
     bulletPoints: string[];
+    images?: (ImageContent & { fieldKey?: string })[];
   }[];
 }
 

@@ -1,28 +1,35 @@
 "use client";
+import { visualField } from '../content/visual-binding';
+import type { ContentSection } from '../content/site-contract';
+import { NewsletterSignup } from './NewsletterSignup';
+import { BLOG_LIST_COPY, indexText } from '../content/index-copy';
 import { AuthorInitials } from './AuthorInitials';
 
 import { useState } from 'react';
 import Link from './RouterLink';
-import { BLOG_POSTS } from '../content/blog';
+import type { BlogPost } from '../content/blog';
 import { Clock, Calendar, Search, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
 
-export function BlogOverviewClient() {
+export type BlogCard = Omit<BlogPost, 'content'>;
+
+export function BlogOverviewClient({ posts, section }: { posts: BlogCard[]; section?: ContentSection }) {
+  const copy = (key: string) => indexText(section, BLOG_LIST_COPY, key);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const categories = ['All', 'Airline Management', 'Crew & Compliance', 'Fleet Maintenance'];
-  const filteredPosts = BLOG_POSTS.filter((post) => {
+  const categories = ['All', ...new Set(posts.map((post) => post.category))];
+  const filteredPosts = posts.filter((post) => {
     const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
     const query = searchQuery.toLowerCase();
     return matchesCategory && (searchQuery === '' || post.title.toLowerCase().includes(query) || post.excerpt.toLowerCase().includes(query) || post.tags.some((tag) => tag.toLowerCase().includes(query)));
   });
-  const featuredArticle = BLOG_POSTS.find((post) => post.featured) || BLOG_POSTS[0];
+  const featuredArticle = posts.find((post) => post.featured) || posts[0];
   return <>        {/* SEARCH & CATEGORY FILTER BAR */}
         <div className="bg-white/90 backdrop-blur-xl p-4 sm:p-6 rounded-[28px] border border-[#1267E5]/20 shadow-lg mb-12 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           {/* Category Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
             {categories.map((cat) => (
               <button
-                key={cat}
+                key={cat === 'All' ? copy('allCategories') : cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] ${
                   selectedCategory === cat
@@ -37,13 +44,13 @@ export function BlogOverviewClient() {
 
           {/* Search Box */}
           <div className="relative w-full md:w-72 shrink-0">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1267E5]" />
-            <input
+            <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#1267E5]" />
+            <input {...visualField("articles", 'searchPlaceholder')}
               type="text"
-              placeholder="Search articles or topics..."
+              placeholder={copy('searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#1267E5]/25 rounded-xl text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1267E5] transition-all shadow-2xs"
+              className="w-full ps-10 pe-4 py-2.5 bg-white border border-[#1267E5]/25 rounded-xl text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1267E5] transition-all shadow-2xs"
             />
           </div>
         </div>
@@ -53,7 +60,7 @@ export function BlogOverviewClient() {
           <div className="mb-14">
             <div className="text-xs font-bold uppercase tracking-wider text-[#002D70] mb-4 flex items-center gap-2">
               <Sparkles size={14} className="text-[#EE1C25]" />
-              <span>Featured Journal Deep-Dive</span>
+              <span {...visualField("articles", 'featuredLabel')}>{copy('featuredLabel')}</span>
             </div>
 
             <Link
@@ -101,7 +108,7 @@ export function BlogOverviewClient() {
                   </div>
 
                   <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EE1C25] hover:bg-[#D4151D] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-[#EE1C25]/25">
-                    <span>Read Full Article</span>
+                    <span {...visualField("articles", 'featuredReadAction')}>{copy('featuredReadAction')}</span>
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -124,13 +131,13 @@ export function BlogOverviewClient() {
           {filteredPosts.length === 0 ? (
             <div className="bg-white/85 backdrop-blur-md rounded-3xl p-12 text-center border border-[#1267E5]/20 shadow-md">
               <Search size={32} className="mx-auto text-[#1267E5] mb-3" />
-              <h3 className="text-lg font-bold text-[#10233F] mb-1">No matching articles found</h3>
-              <p className="text-xs text-gray-500 mb-4">Try clearing your search query or switching categories.</p>
-              <button
+              <h3 {...visualField("articles", 'emptyHeading')} className="text-lg font-bold text-[#10233F] mb-1">{copy('emptyHeading')}</h3>
+              <p {...visualField("articles", 'emptyBody')} className="text-xs text-gray-500 mb-4">{copy('emptyBody')}</p>
+              <button {...visualField("articles", 'resetFilters')}
                 onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
                 className="px-6 py-2.5 rounded-xl bg-[#002D70] hover:bg-[#071B33] text-white text-xs font-bold transition-all shadow-sm"
               >
-                Reset Filters
+                {copy('resetFilters')}
               </button>
             </div>
           ) : (
@@ -196,7 +203,7 @@ export function BlogOverviewClient() {
                       </div>
 
                       <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#EE1C25] group-hover:text-[#D4151D] transition-colors">
-                        <span>Read</span>
+                        <span {...visualField("articles", 'readAction')}>{copy('readAction')}</span>
                         <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                       </span>
                     </div>
@@ -213,31 +220,18 @@ export function BlogOverviewClient() {
           <div className="absolute -left-20 -top-20 w-80 h-80 bg-[#EE1C25]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-2xl relative z-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#EE1C25] block mb-3 font-mono">
-              Stay Informed
+            <span {...visualField("articles", 'digestEyebrow')} className="text-xs font-bold uppercase tracking-widest text-[#EE1C25] block mb-3 font-mono">
+              {copy('digestEyebrow')}
             </span>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-              Subscribe to Joya Aviation Technology Digest
+            <h3 {...visualField("articles", 'digestHeading')} className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+              {copy('digestHeading')}
             </h3>
-            <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
-              Receive quarterly technical whitepapers, regulatory updates (CAO, EASA, FAA), and operational case studies directly in your inbox.
+            <p {...visualField("articles", 'digestBody')} className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+              {copy('digestBody')}
             </p>
           </div>
 
-          <form onSubmit={(e) => { e.preventDefault(); alert('Thank you for subscribing to Joya Aviation Digest!'); }} className="w-full lg:w-auto flex flex-col sm:flex-row gap-3 relative z-10">
-            <input
-              type="email"
-              required
-              placeholder="Enter your corporate email"
-              className="px-5 py-3.5 bg-[#071B33]/80 border border-[#1267E5]/30 rounded-xl text-sm text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-[#1267E5] w-full sm:w-80 shadow-inner"
-            />
-            <button
-              type="submit"
-              className="px-8 py-3.5 rounded-xl bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-[#EE1C25]/25 cursor-pointer"
-            >
-              Subscribe
-            </button>
-          </form>
+          <NewsletterSignup section={section} digest />
         </div>
 </>;
 }

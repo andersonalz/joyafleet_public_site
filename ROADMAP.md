@@ -45,3 +45,7 @@ Canonical routes return correct server/prerender HTML; metadata/canonical/sitema
 Status: `PASS`
 
 Phase 16 remediated the canonical-host defaults, executable AOS reveal runtime, and evidence-backed workflow state. The primary SEO host is `https://joyafleet.com`; Gate C, deterministic validation, standalone production checks, browser interaction checks, and independent review passed. The frontend boundary is complete; Backend B1 remains TODO pending an explicit user start.
+
+## Bilingual website and content administration
+
+- DONE — Persian RTL, bilingual NestJS/PostgreSQL content, visual editor, blog publication, and demo requests. See tasks/bilingual-platform/task.md.

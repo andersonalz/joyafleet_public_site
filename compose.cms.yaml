@@ -1,0 +1,10 @@
+include:
+  - ../backend/compose.yaml
+
+services:
+  web:
+    environment:
+      JOYAFLEET_BACKEND_URL: http://api:4000
+    depends_on:
+      api:
+        condition: service_healthy
