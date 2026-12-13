@@ -346,8 +346,8 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
             data-aos-duration="600"
             className="mb-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 w-full relative z-20"
           >
-            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
-              <Link {...visualField('hero', 'link')} to="/" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">{text('hero', 'link')}</Link>
+            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 tracking-wider uppercase font-mono bg-[#1267E5]/20 lg:backdrop-blur-md px-4 py-1.5 rounded-lg border border-[#38BDF8]/30 shadow-2xs">
+              <Link prefetch={false} {...visualField('hero', 'link')} to="/" className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:outline-none rounded">{text('hero', 'link')}</Link>
               <ChevronRight size={10} aria-hidden="true" className="rtl:rotate-180 text-blue-300" />
               <span {...visualField('hero', 'label')} className="text-[#38BDF8] font-bold" aria-current="page">{text('hero', 'label')}</span>
             </nav>
@@ -359,7 +359,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               <div 
                 data-aos="fade-right"
                 data-aos-duration="800"
-                className="lg:col-span-7 flex flex-col items-start text-start bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900"
+                className="lg:col-span-7 flex flex-col items-start text-start bg-white/95 lg:backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900"
               >
                 <span {...visualField('hero', 'label2')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/25 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
                   <Sparkles size={12} className="text-[#0B549F]" aria-hidden="true" />{text('hero', 'label2')}
@@ -381,7 +381,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                 </p>
                 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
-                  <Link {...visualField('hero', 'link2')}
+                  <Link prefetch={false} {...visualField('hero', 'link2')}
                     to="/contact?intent=demo"
                     className="bg-[#C71326] hover:bg-[#A40F20] border border-[#EE1C25] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
@@ -405,7 +405,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                 data-aos="fade-left"
                 data-aos-duration="850"
                 data-aos-delay="150"
-                className="lg:col-span-5 relative w-full h-[450px] sm:h-[500px] bg-gradient-to-b from-[#071B33] to-[#0D2E55] text-white backdrop-blur-xl rounded-2xl border border-[#1267E5]/30 shadow-2xl overflow-hidden p-6 sm:p-8 flex flex-col justify-between"
+                className="lg:col-span-5 relative w-full h-[450px] sm:h-[500px] bg-gradient-to-b from-[#071B33] to-[#0D2E55] text-white lg:backdrop-blur-xl rounded-2xl border border-[#1267E5]/30 shadow-2xl overflow-hidden p-6 sm:p-8 flex flex-col justify-between"
               >
                 <div className="flex justify-between items-start border-b border-white/10 pb-3 z-20">
                   <div>
@@ -414,7 +414,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   </div>
                   <div className="flex items-center gap-2">
                     <span {...visualField('hero', 'label5')} className="text-[10px] font-mono text-[#39BFF8] uppercase">{text('hero', 'label5')}</span>
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#39BFF8] animate-pulse" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#39BFF8] motion-safe:lg:animate-pulse" />
                   </div>
                 </div>
 
@@ -468,63 +468,63 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
 
                   {/* 1. TOP: Flight Scheduling */}
                   <div className="absolute top-1 sm:top-2 left-1/2 -translate-x-1/2 z-20">
-                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
+                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] lg:backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Calendar size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
                       <span {...visualField('hero', 'label6')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label6')}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] motion-safe:lg:animate-pulse shrink-0" />
                     </div>
                   </div>
 
                   {/* 2. TOP-RIGHT: Operations */}
                   <div className="absolute top-14 sm:top-16 right-0 sm:right-1 z-20">
-                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
+                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] lg:backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Activity size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
                       <span {...visualField('hero', 'label7')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label7')}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] motion-safe:lg:animate-pulse shrink-0" />
                     </div>
                   </div>
 
                   {/* 3. BOTTOM-RIGHT: Dispatch */}
                   <div className="absolute bottom-14 sm:bottom-16 right-0 sm:right-1 z-20">
-                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
+                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] lg:backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Radio size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
                       <span {...visualField('hero', 'label8')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label8')}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] motion-safe:lg:animate-pulse shrink-0" />
                     </div>
                   </div>
 
                   {/* 4. BOTTOM: Reporting & Analytics */}
                   <div className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 z-20">
-                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
+                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] lg:backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <BarChart3 size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
                       <span {...visualField('hero', 'label9')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label9')}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] motion-safe:lg:animate-pulse shrink-0" />
                     </div>
                   </div>
 
                   {/* 5. BOTTOM-LEFT: Fleet Planning */}
                   <div className="absolute bottom-14 sm:bottom-16 left-0 sm:left-1 z-20">
-                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
+                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] lg:backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Sliders size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
                       <span {...visualField('hero', 'label10')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label10')}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] motion-safe:lg:animate-pulse shrink-0" />
                     </div>
                   </div>
 
                   {/* 6. TOP-LEFT: Crew Management */}
                   <div className="absolute top-14 sm:top-16 left-0 sm:left-1 z-20">
-                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
+                    <div className="bg-[#071B33]/92 border border-[#1267E5]/60 hover:border-[#39BFF8] lg:backdrop-blur-md rounded-xl py-1 px-2.5 sm:px-3 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105">
                       <Users size={13} className="text-[#39BFF8] shrink-0" aria-hidden="true" />
                       <span {...visualField('hero', 'label11')} className="text-[10px] sm:text-xs font-bold text-white tracking-tight whitespace-nowrap">{text('hero', 'label11')}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] animate-pulse shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39BFF8] motion-safe:lg:animate-pulse shrink-0" />
                     </div>
                   </div>
 
                   {/* CENTER CORE: JOYA FLEET */}
                   <div className="relative z-30 flex flex-col items-center justify-center">
                     {/* Pulsing Outer Rings */}
-                    <div className="absolute w-28 h-28 rounded-full border border-[#39BFF8]/40 animate-ping opacity-25 pointer-events-none" />
-                    <div className="absolute w-24 h-24 rounded-full border border-[#1267E5]/50 animate-pulse pointer-events-none" />
+                    <div className="absolute w-28 h-28 rounded-full border border-[#39BFF8]/40 motion-safe:lg:animate-ping opacity-25 pointer-events-none" />
+                    <div className="absolute w-24 h-24 rounded-full border border-[#1267E5]/50 motion-safe:lg:animate-pulse pointer-events-none" />
                     
                     {/* Central Emblem Badge */}
                     <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-gradient-to-br from-[#1267E5] via-[#0E54BD] to-[#071B33] border-2 border-[#39BFF8] shadow-2xl shadow-[#1267E5]/60 flex flex-col items-center justify-center text-center p-2 transform hover:scale-105 transition-transform">
@@ -572,7 +572,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               {/* Left side values */}
               <div className="lg:col-span-5 space-y-6">
                 
-                <div className="bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
+                <div className="bg-white/90 lg:backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
                   <h3 {...visualField('platform-architecture', 'subheading')} className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#1267E5]" aria-hidden="true" />
                     {text('platform-architecture', 'subheading')}
@@ -582,7 +582,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   </p>
                 </div>
 
-                <div className="bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
+                <div className="bg-white/90 lg:backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
                   <h3 {...visualField('platform-architecture', 'subheading2')} className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#1267E5]" aria-hidden="true" />
                     {text('platform-architecture', 'subheading2')}
@@ -592,7 +592,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   </p>
                 </div>
 
-                <div className="bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
+                <div className="bg-white/90 lg:backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/40 transition-all">
                   <h3 {...visualField('platform-architecture', 'subheading3')} className="font-bold text-gray-900 text-lg sm:text-xl mb-2 flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#1267E5]" aria-hidden="true" />
                     {text('platform-architecture', 'subheading3')}
@@ -695,7 +695,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   >
                     
                     {/* Text Content */}
-                    <div className={`lg:col-span-6 flex flex-col items-start bg-white/90 backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/30 transition-all ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div className={`lg:col-span-6 flex flex-col items-start bg-white/90 lg:backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/30 transition-all ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                       <span className="text-xs font-bold tracking-widest text-[#0B549F] uppercase mb-2 block font-mono">
                         {fa ? translatedModules[index][0] : module.category}
                       </span>
@@ -728,7 +728,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                         </p>
                       </div>
 
-                      <Link
+                      <Link prefetch={false}
                         to={module.ctaLink}
                         className="inline-flex items-center gap-2 text-sm font-bold text-[#0B549F] hover:text-[#0E54BD] group transition-colors focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none rounded-md px-1 py-0.5"
                       >
@@ -739,7 +739,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
 
                     {/* Mockup Placeholder Card */}
                     <div className={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'} w-full`}>
-                      <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
+                      <div className="bg-white/90 lg:backdrop-blur-md p-6 rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
                         <div className="flex justify-between items-center border-b border-gray-200 pb-3.5 mb-6">
                           <div className="flex items-center gap-2">
                             <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
@@ -754,6 +754,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                         {/* Mockup Body Container */}
                         {module.visual.imageUrl ? (
                           <PlatformProductVisual
+                            locale={locale}
                             id={module.visual.id}
                             title={module.visual.title}
                             alt={module.visual.alt}
@@ -827,7 +828,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               {roleGroups.map((role, index) => (
                 <div 
                   key={role.title}
-                  className="bg-white/90 backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between hover:border-[#1267E5]/40 hover:shadow-md transition-all"
+                  className="bg-white/90 lg:backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between hover:border-[#1267E5]/40 hover:shadow-md transition-all"
                 >
                   <div>
                     <span {...visualField('role-based-platform-experience', 'label2')} className="text-[10px] font-mono tracking-widest text-[#0B549F] uppercase block mb-2 font-bold">
@@ -884,7 +885,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               {capabilityCards.map((card, index) => (
                 <div 
                   key={index}
-                  className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between hover:border-[#1267E5]/40 transition-all"
+                  className="bg-white/90 lg:backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between hover:border-[#1267E5]/40 transition-all"
                 >
                   <div>
                     <h3 {...visualMember(card, "title")} className="font-bold text-gray-900 text-base mb-3">
@@ -899,7 +900,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
             </div>
 
             <div className="text-center pt-4">
-              <Link {...visualField('configuration-and-control', 'link')}
+              <Link prefetch={false} {...visualField('configuration-and-control', 'link')}
                 to="/contact?intent=customization"
                 className="inline-flex items-center gap-2 px-8 py-3.5 aviation-cta-bg hover:brightness-110 border border-[#1267E5]/30 text-white font-bold rounded-lg text-sm sm:text-base transition-all group shadow-lg shadow-[#1267E5]/25 focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
@@ -929,7 +930,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
               {supportPoints.map((point, pIdx) => (
-                <div key={point.title} className="flex flex-col text-start bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-xs">
+                <div key={point.title} className="flex flex-col text-start bg-white/90 lg:backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-xs">
                   <span className="w-9 h-9 rounded-full bg-[#1267E5] text-white flex items-center justify-center font-bold text-sm mb-4 shadow-md shadow-[#1267E5]/30">
                     {pIdx + 1}
                   </span>
@@ -947,7 +948,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               <p {...visualField('platform-implementation-support', 'body2')} className="text-xs text-gray-600 max-w-md font-medium">
                 {text('platform-implementation-support', 'body2')}
               </p>
-              <Link {...visualField('platform-implementation-support', 'link')}
+              <Link prefetch={false} {...visualField('platform-implementation-support', 'link')}
                 to="/contact?intent=demo"
                 className="bg-[#C71326] hover:bg-[#A40F20] text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap inline-flex items-center gap-2 group shadow-md shadow-[#EE1C25]/25 focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
@@ -974,7 +975,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               </p>
 
               <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 w-full sm:w-auto mb-8">
-                <Link {...visualField('product-cta-section', 'link')}
+                <Link prefetch={false} {...visualField('product-cta-section', 'link')}
                   to="/contact?intent=demo"
                   className="bg-[#C71326] hover:bg-[#A40F20] text-white text-center font-bold px-8 py-3.5 rounded-lg text-sm sm:text-base shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
                 >

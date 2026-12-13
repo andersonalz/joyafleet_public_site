@@ -84,7 +84,7 @@ export function AviationHero({ section, fallback = HOME_HERO, rtl = false, previ
           <svg
             viewBox="0 0 1916 821"
             preserveAspectRatio="xMidYMid meet"
-            className="pointer-events-none absolute inset-0 size-full"
+            className="pointer-events-none absolute inset-0 hidden size-full sm:block"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -160,10 +160,10 @@ export function AviationHero({ section, fallback = HOME_HERO, rtl = false, previ
             {text(rtl ? 'supporting' : 'body')}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link {...visualField("hero", rtl ? 'actionLabel' : 'demo')} to={rtl ? '/fa/contact?intent=demo' : '/contact?intent=demo'} className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#C71326] px-7 text-base font-bold text-white shadow-[0_12px_26px_rgba(222,20,32,0.32)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5 hover:bg-[#A40F20] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
+            <Link prefetch={false} {...visualField("hero", rtl ? 'actionLabel' : 'demo')} to={rtl ? '/fa/contact?intent=demo' : '/contact?intent=demo'} className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#C71326] px-7 text-base font-bold text-white shadow-[0_12px_26px_rgba(222,20,32,0.32)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5 hover:bg-[#A40F20] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
               {text(rtl ? 'actionLabel' : 'demo')}
             </Link>
-            <Link {...visualField("hero", 'products')} to={rtl ? '/fa/products' : '/products'} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-7 text-base font-bold text-[#10233f] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
+            <Link prefetch={false} {...visualField("hero", 'products')} to={rtl ? '/fa/products' : '/products'} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-7 text-base font-bold text-[#10233f] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061b3a]">
               {text('products')} <ArrowRight size={18} aria-hidden="true" className={rtl ? 'rotate-180' : undefined} />
             </Link>
           </div>

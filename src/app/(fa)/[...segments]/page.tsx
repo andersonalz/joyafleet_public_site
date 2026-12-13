@@ -7,7 +7,6 @@ import { publicArticleAuthor } from '../../../content/article-author';
 import Contact from '../../../views/Contact';
 import Security from '../../../views/Security';
 import AboutUs from '../../../views/AboutUs';
-import Platform from '../../../views/Platform';
 import Solutions from '../../../views/Solutions';
 import OurApps from '../../../views/OurApps';
 import { productViews } from '../../../views/product-views';
@@ -15,7 +14,6 @@ import { isProductSlug } from '../../../lib/products';
 import { getPublication, getPublishedContent, getPublishedIndex } from '../../../content/published';
 import { ContentArticle } from '../../../components/ContentArticle';
 import { DocumentSections } from '../../../components/DocumentSections';
-import { PersianHome } from '../../../components/PersianHome';
 import Blog from '../../../views/Blog';
 import Updates from '../../../views/Updates';
 import type { BlogCard } from '../../../components/BlogOverviewClient';
@@ -34,13 +32,13 @@ import { DEMO_INTENTS, DEMO_MODULES } from '../../../content/site-contract';
 import { createPageMetadata } from '../../metadata';
 
 interface PageProps {
-  params: Promise<{ segments?: string[] }>;
+  params: Promise<{ segments: string[] }>;
   searchParams: Promise<{ intent?: string; module?: string }>;
 }
 
 async function load(params: PageProps['params']) {
   const { segments } = await params;
-  const path = `/${segments?.join('/') ?? ''}`;
+  const path = `/${segments.join('/')}`;
   const { content: published, withdrawn } = await getPublication(path, 'fa');
   if (withdrawn) notFound();
   const document = persianTemplate(path, published?.document);
@@ -79,7 +77,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function PersianPage({ params, searchParams }: PageProps) {
   const { path, document, kind } = await load(params);
   const graph = <PageStructuredData document={document} path={path} locale="fa"
-    company={path === '/' ? companyProfile((await getPublishedContent('/navigation', 'fa'))?.document) : undefined}
     author={kind === 'article' ? publicArticleAuthor('fa', document) : undefined} />;
   if (kind === 'article') {
     const alternate = await englishArticleExists(path) ? '/en' + path : undefined;
@@ -92,7 +89,6 @@ export default async function PersianPage({ params, searchParams }: PageProps) {
     }
     return <>{graph}<ContentArticle document={document} locale="fa" alternate={alternate} /></>;
   }
-  if (path === '/') return <>{graph}<PersianHome document={document} /></>;
   if (path === '/blog') {
     const articles = (await getPublishedIndex('fa')).filter((item) => item.kind === 'article');
     const cards = await Promise.all(articles.map(async (entry): Promise<BlogCard | null> => {
@@ -115,7 +111,6 @@ export default async function PersianPage({ params, searchParams }: PageProps) {
   }
   if (path === '/security') return <>{graph}<Security document={document} /></>;
   if (path === '/about') return <>{graph}<AboutUs document={document} locale="fa" company={companyProfile((await getPublishedContent('/navigation', 'fa'))?.document)} /></>;
-  if (path === '/products') return <>{graph}<Platform document={document} locale="fa" /></>;
   if (path === '/solutions') return <>{graph}<Solutions document={document} /></>;
   if (path === '/our-apps') return <>{graph}<OurApps document={document} /></>;
   const product = path.startsWith('/products/') ? path.slice('/products/'.length) : '';

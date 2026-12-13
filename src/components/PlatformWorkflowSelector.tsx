@@ -2,7 +2,6 @@
 
 import { visualField, visualMember } from '../content/visual-binding';
 import { useState } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import type { ContentSection } from '../content/site-contract';
 import { PLATFORM_WORKFLOW_COPY, workflowText } from '../content/workflow-copy';
 
@@ -17,7 +16,7 @@ export function PlatformWorkflowSelector({ workflowStages, section }: {
   const stage = workflowStages[activeWorkflowIndex];
   const counter = text('stageCounter').replaceAll('{current}', String(stage.number).padStart(2, '0'))
     .replaceAll('{total}', String(workflowStages.length).padStart(2, '0'));
-  return <MotionConfig reducedMotion="user">{/* SECTION 4 — CONNECTED OPERATIONAL FLOW */}
+  return (
         <section id="workflow" className="py-20 sm:py-28 relative isolate">
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             <div className="bg-[#071E3D] bg-gradient-to-b from-[#071E3D] via-[#0A2E5C] to-[#0D3B73] rounded-3xl p-8 sm:p-14 lg:p-16 border border-[#1267E5]/30 shadow-2xl text-white relative overflow-hidden">
@@ -69,31 +68,22 @@ export function PlatformWorkflowSelector({ workflowStages, section }: {
 
               {/* Desktop active display frame */}
               <div className="hidden md:block bg-[#071B33]/90 border border-[#1267E5]/40 backdrop-blur-xl rounded-2xl p-8 max-w-3xl mx-auto shadow-2xl relative z-10">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeWorkflowIndex}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3 }}
-                    className="text-center"
-                  >
+                <div key={activeWorkflowIndex} className="home-workflow-enter text-center">
                     <span className="text-[10px] font-mono tracking-widest text-[#39BFF8] uppercase block mb-2 font-bold">
                       {counter}
                     </span>
-                    <h3 {...visualMember(workflowStages[activeWorkflowIndex], "title")} className="text-2xl font-bold text-white mb-4">
-                      {workflowStages[activeWorkflowIndex].title}
+                    <h3 {...visualMember(stage, "title")} className="text-2xl font-bold text-white mb-4">
+                      {stage.title}
                     </h3>
-                    <p {...visualMember(workflowStages[activeWorkflowIndex], "text")} className="text-base text-blue-100 leading-relaxed max-w-lg mx-auto">
-                      {workflowStages[activeWorkflowIndex].text}
+                    <p {...visualMember(stage, "text")} className="text-base text-blue-100 leading-relaxed max-w-lg mx-auto">
+                      {stage.text}
                     </p>
-                  </motion.div>
-                </AnimatePresence>
+                </div>
               </div>
 
               {/* Mobile vertical flow timeline */}
               <div className="block md:hidden space-y-6 relative z-10">
-                <div className="absolute top-0 left-5 w-[1px] h-full bg-white/20 z-0" />
+                <div className="absolute top-0 start-5 w-[1px] h-full bg-white/20 z-0" />
 
                 {workflowStages.map((stage) => (
                   <div key={stage.number} className="flex gap-4 relative z-10">
@@ -114,6 +104,5 @@ export function PlatformWorkflowSelector({ workflowStages, section }: {
             </div>
           </div>
         </section>
-
-</MotionConfig>;
+  );
 }
