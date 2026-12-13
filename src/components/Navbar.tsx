@@ -55,12 +55,12 @@ function LocalizedSubmenu({ item, mobile = false, onNavigate }: {
 
 export function Navbar({ locale = 'en', navigation }: { locale?: ContentLocale; navigation?: ContentDocument }) {
   const rtl = locale === 'fa';
-  const home = rtl ? '/fa' : '/';
+  const home = rtl ? '/' : '/en';
   const products = rtl ? '/fa/products' : '/products';
   const items = navigation?.navigation ?? DEFAULT_NAVIGATION.fa;
   const productMenu = items.find((item) => item.id === 'products');
   const updates = rtl ? items.find((item) => item.id === 'updates') : { href: '/updates', label: 'Updates' };
-  const demo = rtl ? items.find((item) => item.id === 'demo' || item.href === '/fa/contact?intent=demo')
+  const demo = rtl ? items.find((item) => item.id === 'demo' || item.href === '/fa/contact?intent=demo' || item.href === '/contact?intent=demo')
     : { href: '/contact?intent=demo', label: 'Request a Demo' };
   const brand = navigationBrand(locale, navigation);
   const customBrand = rtl && navigation?.sections.some(({ id }) => id === 'brand');
@@ -135,7 +135,7 @@ export function Navbar({ locale = 'en', navigation }: { locale?: ContentLocale; 
       name: item.label,
       path: item.href,
       desc: '',
-      icon: englishModules.find((module) => `/fa${module.path}` === item.href)?.icon ?? Layers,
+      icon: englishModules.find((module) => [module.path, `/fa${module.path}`].includes(item.href))?.icon ?? Layers,
     }))
     : englishModules;
   const otherNavItems = rtl
@@ -440,7 +440,7 @@ export function Navbar({ locale = 'en', navigation }: { locale?: ContentLocale; 
           <PersianLanguageLink locale={locale} className="rounded-lg px-2 py-2 text-sm font-semibold text-sky-50 hover:bg-white/15" />
           {demo && <Link prefetch={prefetch}
             to={demo.href}
-            className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-sm font-semibold px-5 py-2 rounded-lg flex items-center gap-2 border border-[#EE1C25] transition-all pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"
+            className="bg-[#C71326] hover:bg-[#A40F20] text-white text-sm font-semibold px-5 py-2 rounded-lg flex items-center gap-2 border border-[#EE1C25] transition-all pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"
           >
             {demo.label}
           </Link>}
@@ -592,7 +592,7 @@ export function Navbar({ locale = 'en', navigation }: { locale?: ContentLocale; 
           {demo && <Link prefetch={prefetch}
             to={demo.href}
             onClick={() => setMenuOpen(false)} 
-            className="mt-4 bg-[#EE1C25] hover:bg-[#D4151D] text-white text-sm font-semibold py-3 rounded-lg flex items-center justify-center border border-[#EE1C25] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"
+            className="mt-4 bg-[#C71326] hover:bg-[#A40F20] text-white text-sm font-semibold py-3 rounded-lg flex items-center justify-center border border-[#EE1C25] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 shadow-sm shadow-[#EE1C25]/20"
           >
             {demo.label}
           </Link>}

@@ -27,17 +27,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const persianBaseline = persianPaths.filter((path) => !withdrawnPersianPages.has(path));
   const baseline: MetadataRoute.Sitemap = [
     ...SITE_PAGE_PATHS.filter((path) => !withdrawnEnglishPages.has(path)).map((path) => ({
-      url: toUrl(path),
+      url: toUrl(localizePath(path, 'en')),
       changeFrequency: 'monthly' as const,
       priority: path === '/' ? 1 : 0.8,
     })),
     ...legacy.filter((path) => !withdrawnEnglishPages.has(path)).map((path) => ({
-      url: toUrl(path),
+      url: toUrl(localizePath(path, 'en')),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     ...RELEASE_UPDATES.filter(({ slug }) => !withdrawnEnglishPages.has(`/updates/${slug}`)).map((release) => ({
-      url: toUrl(`/updates/${release.slug}`),
+      url: toUrl(localizePath(`/updates/${release.slug}`, 'en')),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
@@ -59,10 +59,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...fa.entries.filter((entry) => entry.kind === 'article' || isCustomPagePath(entry.path)).map((entry) => entry.path),
   ]);
   for (const path of translatedPaths) {
-    const english = toUrl(path);
+    const english = toUrl(localizePath(path, 'en'));
     const persian = toUrl(localizePath(path, 'fa'));
     if (!entries.has(english)) continue;
-    const alternates = { languages: { en: english, fa: persian, 'x-default': english } };
+    const alternates = { languages: { en: english, fa: persian, 'x-default': persian } };
     entries.set(english, { ...entries.get(english), url: english, alternates });
     entries.set(persian, { ...entries.get(persian), url: persian, alternates });
   }

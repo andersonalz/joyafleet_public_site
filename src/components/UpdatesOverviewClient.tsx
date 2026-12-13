@@ -6,7 +6,7 @@ import { RELEASE_LIST_COPY, indexText } from '../content/index-copy';
 import { useState } from 'react';
 import Link from './RouterLink';
 import type { UpdateRelease } from '../content/updates';
-import { Sparkles, Calendar, Search, ExternalLink, ArrowRight } from 'lucide-react';
+import { Sparkles, Calendar, Search, ArrowRight } from 'lucide-react';
 
 export function UpdatesOverviewClient({ releases, section }: { releases: UpdateRelease[]; section?: ContentSection }) {
   const copy = (key: string) => indexText(section, RELEASE_LIST_COPY, key);
@@ -79,20 +79,7 @@ export function UpdatesOverviewClient({ releases, section }: { releases: UpdateR
 
               <div>
                 {/* Card Footer */}
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      window.open(release.wikiUrl, '_blank', 'noopener,noreferrer');
-                    }}
-                    className="text-[11px] font-mono text-gray-500 hover:text-amber-600 flex items-center gap-1 cursor-pointer focus:outline-none"
-                  >
-                    <span {...visualField("releases", 'wikiLabel')}>{copy('wikiLabel')}</span>
-                    <ExternalLink size={10} />
-                  </button>
-
+                <div className="pt-4 border-t border-gray-100 flex items-center justify-end">
                   <span className="inline-flex items-center gap-1 text-xs font-extrabold text-gray-950 group-hover:text-amber-600 transition-colors">
                     <span {...visualField("releases", 'releaseAction')}>{copy('releaseAction')}</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -103,30 +90,5 @@ export function UpdatesOverviewClient({ releases, section }: { releases: UpdateR
           ))}
         </div>
 
-        {/* WIKI HELP FOOTER */}
-        <div className="bg-gradient-to-r from-gray-950 via-gray-900 to-gray-950 text-white rounded-[36px] p-8 sm:p-14 border border-gray-800 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-mono font-bold uppercase mb-4 border border-amber-400/30">
-              <ExternalLink size={14} />
-              <span {...visualField("releases", 'wikiEyebrow')}>{copy('wikiEyebrow')}</span>
-            </div>
-            <h3 {...visualField("releases", 'wikiHeading')} className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-              {copy('wikiHeading')}
-            </h3>
-            <p {...visualField("releases", 'wikiBody')} className="text-sm sm:text-base text-gray-300 leading-relaxed">
-              {copy('wikiBody')}
-            </p>
-          </div>
-
-          <a
-            href="https://joyawiki.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-4 rounded-full bg-amber-400 text-gray-950 font-extrabold text-sm hover:bg-amber-300 transition-colors whitespace-nowrap shadow-md flex items-center gap-2 shrink-0"
-          >
-            <span {...visualField("releases", 'wikiAction')}>{copy('wikiAction')}</span>
-            <ExternalLink size={16} />
-          </a>
-        </div>
 </>;
 }

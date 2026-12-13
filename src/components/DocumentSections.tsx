@@ -11,7 +11,7 @@ export function DocumentSections({ document, path, preview = false, lead }: {
   lead?: string;
 }) {
   const slug = path?.startsWith('/products/') ? path.slice('/products/'.length) : '';
-  const demoUrl = isProductSlug(slug) ? `/fa/contact?intent=demo&module=${slug}` : '/fa/contact?intent=demo';
+  const demoUrl = isProductSlug(slug) ? `/contact?intent=demo&module=${slug}` : '/contact?intent=demo';
   const button = 'mt-7 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#EE1C25] px-7 font-bold text-white shadow-lg shadow-[#EE1C25]/25 hover:bg-[#D4151D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE1C25]';
   const sections = document.sections.filter((section) => section.visible);
   const home = path === '/';

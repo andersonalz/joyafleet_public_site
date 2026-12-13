@@ -147,9 +147,9 @@ interface ConfigCard {
 export default function OperationsDispatch({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
   const ui = (value: string) => productUi(value, locale);
   const saved = new Map(document.sections.map((section) => [section.id, section]));
-  const visuals = productVisuals(OPERATIONS_VISUALS, saved.get('operations-workflow-visual'), productContent.sections.find((section) => section.id === 'operations-workflow-visual'));
+  const visuals = productVisuals(OPERATIONS_VISUALS, saved.get('operations-workflow-visual'), productContent.sections.find((section) => section.id === 'operations-workflow-visual'), locale);
   const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
-  const image = (id: string, key: string) => productImage(saved.get(id), productContent, id, key);
+  const image = (id: string, key: string) => productImage(saved.get(id), productContent, id, key, locale);
   // Challenge Cards (Section 2)
   const valueCards: ValueCard[] = [
     {

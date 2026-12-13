@@ -3,7 +3,7 @@
 import NextLink, { type LinkProps } from 'next/link';
 import { useContext, type AnchorHTMLAttributes } from 'react';
 import { LinkLocale } from './LinkLocale';
-import { localizePath } from '../lib/locales';
+import { localizedNavigationHref } from '../lib/locales';
 
 type RouterLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> &
   Omit<LinkProps, 'href'> & {
@@ -15,6 +15,5 @@ type RouterLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> &
  */
 export default function RouterLink({ to, ...props }: RouterLinkProps) {
   const locale = useContext(LinkLocale);
-  const localPage = typeof to === 'string' && /^\/(?:[?#]|$|(?:about|products|solutions|security|our-apps|blog|updates|contact|pages)(?:[/?#]|$))/.test(to);
-  return <NextLink href={localPage && typeof to === 'string' ? localizePath(to, locale) : to} {...props} />;
+  return <NextLink href={typeof to === 'string' ? localizedNavigationHref(to, locale) : to} {...props} />;
 }

@@ -8,7 +8,7 @@ import NextLink from 'next/link';
 import Link from '../components/RouterLink';
 import { HeroBackground } from '../components/HeroBackground';
 import { UpdateShareAction } from '../components/UpdateShareAction';
-import { Calendar, ExternalLink, ArrowLeft, CheckCircle2, Settings as SettingsIcon, UserCheck, CalendarRange, Layers, Terminal, ChevronRight } from 'lucide-react';
+import { Calendar, ArrowLeft, CheckCircle2, Settings as SettingsIcon, UserCheck, CalendarRange, Layers, Terminal, ChevronRight } from 'lucide-react';
 import { RELEASE_UPDATES, type UpdateRelease } from '../content/updates';
 
 export function UpdatesArticleView({ slug, release, releases = RELEASE_UPDATES, alternate, locale = 'en' }: {
@@ -68,17 +68,6 @@ export function UpdatesArticleView({ slug, release, releases = RELEASE_UPDATES, 
                 <span>{fa ? 'همهٔ به‌روزرسانی‌ها' : 'Back to All System Updates'}</span>
               </Link>
               {alternate && <NextLink href={alternate} hrefLang={fa ? 'en' : 'fa'} lang={fa ? 'en' : 'fa'} className="font-semibold text-blue-800 underline">{fa ? 'English' : 'فارسی'}</NextLink>}
-
-              {/* EXTERNAL LINK TO JOYA WIKI */}
-              <a
-                href={updateDetail.wikiUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/90 text-gray-950 font-extrabold text-xs sm:text-sm hover:bg-amber-300 transition-all shadow-xs"
-              >
-                <span>{fa ? 'مشاهده در جویاویکی' : 'View on JoyaWiki'}</span>
-                <ExternalLink size={14} />
-              </a>
             </div>
 
             {/* MAIN UPDATE CARD */}
@@ -115,19 +104,6 @@ export function UpdatesArticleView({ slug, release, releases = RELEASE_UPDATES, 
 
                   {/* ACTION BAR & EXTERNAL LINK */}
                   <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-6">
-                    <div className="flex items-center gap-2 text-xs text-gray-400 font-mono">
-                      <span>{fa ? 'مستندات رسمی انتشار' : 'Official Release Documentation'}</span>
-                      <span>•</span>
-                      <a
-                        href="https://joyawiki.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-amber-300 underline underline-offset-4 hover:text-white flex items-center gap-1"
-                      >
-                        joyawiki.com <ExternalLink size={12} />
-                      </a>
-                    </div>
-
                     <UpdateShareAction locale={locale} />
                   </div>
                 </div>
@@ -189,33 +165,6 @@ export function UpdatesArticleView({ slug, release, releases = RELEASE_UPDATES, 
 
                   </div>
                 ))}
-
-                {/* EXTERNAL WIKI BANNER */}
-                <div className="p-6 sm:p-8 rounded-3xl bg-gray-950 text-white border border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-6">
-                  <div>
-                    <div className="flex items-center gap-2 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                      <ExternalLink size={14} />
-                      <span>{fa ? 'مستندات جویاویکی' : 'JoyaWiki Documentation Integration'}</span>
-                    </div>
-                    <h4 className="text-lg font-bold text-white mb-1">
-                      {fa ? 'به مشخصات API یا راهنمای مدیریت نیاز دارید؟' : 'Need technical API specs or step-by-step admin guides?'}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-gray-400">
-                      {fa ? 'رابط‌های API، الگوهای یکپارچه‌سازی و راهنمای کاربران را در جویاویکی بخوانید.' : 'Access complete API endpoints, integration schemas, and user guide manuals on JoyaWiki.'}
-                    </p>
-                  </div>
-
-                  <a
-                    href={updateDetail.wikiUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 rounded-full bg-amber-400 text-gray-950 font-extrabold text-xs sm:text-sm hover:bg-amber-300 transition-colors whitespace-nowrap shadow-md flex items-center gap-2"
-                  >
-                    <span>{fa ? 'رفتن به جویاویکی' : 'Open JoyaWiki'}</span>
-                    <ExternalLink size={14} />
-                  </a>
-                </div>
-
               </div>
             </article>
 

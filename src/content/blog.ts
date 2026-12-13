@@ -1,3 +1,4 @@
+import type { ArticleAuthor } from './article-author';
 import type { ImageContent } from './site-contract';
 
 export interface BlogPost {
@@ -6,10 +7,7 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   category: string;
-  author: {
-    name: string;
-    role: string;
-  };
+  author: ArticleAuthor;
   date: string;
   readTime: string;
   featured?: boolean;

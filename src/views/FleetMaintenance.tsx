@@ -204,7 +204,7 @@ interface ConnectedModule {
 export default function FleetMaintenance({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
   const ui = (value: string) => productUi(value, locale);
   const saved = new Map(document.sections.map((section) => [section.id, section]));
-  const visuals = productVisuals(FLEET_MAINTENANCE_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'));
+  const visuals = productVisuals(FLEET_MAINTENANCE_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'), locale);
   const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
   // Section 2 Data
   const challengeCards: ValueCard[] = [

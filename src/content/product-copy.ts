@@ -1,4 +1,5 @@
-import type { ContentDocument, ContentSection } from './site-contract';
+import { bundledScreenshot } from './screenshots';
+import type { ContentDocument, ContentLocale, ContentSection } from './site-contract';
 import type { FieldAddress } from './visual-binding';
 
 export function productText(section: ContentSection | undefined, document: ContentDocument, id: string, key: string) {
@@ -7,10 +8,11 @@ export function productText(section: ContentSection | undefined, document: Conte
   return String(document.sections.find((item) => item.id === id)?.fields[key] ?? '');
 }
 
-export function productImage(section: ContentSection | undefined, document: ContentDocument, id: string, key: string) {
-  const image = section?.images[key] ?? document.sections.find((item) => item.id === id)?.images[key];
-  if (!image) throw new Error(`Missing product image fallback: ${id}/${key}`);
-  return image;
+export function productImage(section: ContentSection | undefined, document: ContentDocument, id: string, key: string, locale: ContentLocale) {
+  const fallback = document.sections.find(item => item.id === id)?.images[key];
+  const image = section?.images[key] ?? fallback;
+  if (!image) throw new Error('Missing product image fallback: ' + id + '/' + key);
+  return bundledScreenshot(image, locale, image.alt === fallback?.alt);
 }
 
 interface ProductVisualAsset {
@@ -27,23 +29,30 @@ export function productVisuals<T extends ProductVisualAsset>(
   defaults: Record<string, T>,
   section: ContentSection | undefined,
   fallback: ContentSection | undefined,
+  locale: ContentLocale,
 ): Record<string, T & { visualImage?: FieldAddress }> {
   return Object.fromEntries(Object.entries(defaults).map(([key, visual]) => {
-    const slot = `visual-${key}`;
+    const slot = 'visual-' + key;
     const asset = section?.images[slot] ?? fallback?.images[slot];
     const copy = (field: 'title' | 'description' | 'alt') => {
-      const value = section?.fields[`${slot}.${field}`];
+      const value = section?.fields[slot + '.' + field];
       return typeof value === 'string' ? value : visual[field];
     };
     const owner = section ?? fallback;
+    const src = asset?.src ?? visual.imageUrl;
+    const alt = asset?.alt ?? copy('alt') ?? visual.alt;
+    const image = src ? bundledScreenshot({
+      src, alt, width: asset?.width ?? visual.width ?? 1200, height: asset?.height ?? visual.height ?? 750,
+    }, locale, alt === fallback?.images[slot]?.alt || alt === visual.alt) : undefined;
+    const isPlaceholder = /reserved for|placeholder|رزرو شده|رزروشده/i.test(alt);
     return [key, {
       ...visual,
       title: copy('title'),
       description: copy('description'),
-      alt: section?.images[slot]?.alt ?? copy('alt'),
-      imageUrl: asset?.src ?? visual.imageUrl,
-      width: asset?.width ?? visual.width,
-      height: asset?.height ?? visual.height,
+      alt: image?.alt ?? (isPlaceholder ? copy('description') || copy('title') : alt),
+      imageUrl: image?.src,
+      width: image?.width,
+      height: image?.height,
       visualImage: owner ? { section: owner.id, key: slot } : undefined,
     } as T];
   }));

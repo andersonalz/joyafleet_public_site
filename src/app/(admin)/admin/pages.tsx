@@ -5,6 +5,7 @@ import { MediaPicker } from './media-picker';
 import { useEffect, useRef, useState } from 'react';
 import { ABOUT_CONTENT } from '../../../content/about';
 import { HOME_CONTENT } from '../../../content/home';
+import { withSearchCopy } from '../../../content/seo-copy';
 import { withPageDefaults } from '../../../content/editable-copy';
 import { PERSIAN_TEMPLATES, persianTemplate } from '../../../content/persian-templates';
 import type { ContentDocument, ContentLocale, ContentSection } from '../../../content/site-contract';
@@ -44,8 +45,9 @@ const devices = [{ label: 'دسکتاپ', width: 1440, icon: Monitor }, { label:
   { label: 'موبایل', width: 390, icon: Smartphone }];
 
 function pageDraft(path: string, locale: ContentLocale, draft?: ContentDocument) {
-  if (locale === 'fa') return persianTemplate(path, draft)!;
-  return ENGLISH_PAGES[path] ? withPageDefaults(ENGLISH_PAGES[path], draft) : draft!;
+  const baseline = locale === 'fa' ? persianTemplate(path) : ENGLISH_PAGES[path];
+  const document = locale === 'fa' ? persianTemplate(path, draft)! : baseline ? withPageDefaults(baseline, draft) : draft!;
+  return withSearchCopy(path, locale, document, baseline);
 }
 
 function documentKey(document: ContentDocument) {

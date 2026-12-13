@@ -151,7 +151,7 @@ interface CustomizationCard {
 export default function CrewManagementFtl({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
   const ui = (value: string) => productUi(value, locale);
   const saved = new Map(document.sections.map((section) => [section.id, section]));
-  const visuals = productVisuals(CREW_MANAGEMENT_VISUALS, saved.get('crew-workflow-visual'), productContent.sections.find((section) => section.id === 'crew-workflow-visual'));
+  const visuals = productVisuals(CREW_MANAGEMENT_VISUALS, saved.get('crew-workflow-visual'), productContent.sections.find((section) => section.id === 'crew-workflow-visual'), locale);
   const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
   // Section 2 Data
   const challengeCards: ValueCard[] = [

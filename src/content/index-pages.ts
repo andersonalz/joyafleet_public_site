@@ -25,7 +25,7 @@ export const UPDATES_INDEX_CONTENT: ContentDocument = {
     intro({
       eyebrow: 'Software Releases & System Changelog',
       heading: 'Joya Fleet System Release Updates',
-      body: 'Track official release versions (JOYA-222-released, leon-221-released, leon-220-released) featuring complete SETTINGS, ADMIN, and SCHEDULE module documentation and external JoyaWiki references.',
+      body: 'Track official release versions (JOYA-222-released, leon-221-released, leon-220-released) featuring complete SETTINGS, ADMIN, and SCHEDULE module documentation.',
     }),
     { id: 'releases', visible: true, fields: RELEASE_LIST_COPY, images: {} },
   ],

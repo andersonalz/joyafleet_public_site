@@ -1,5 +1,6 @@
+import { publicArticleAuthor } from './article-author';
 import type { BlogPost } from './blog';
-import type { ContentDocument, ContentSection } from './site-contract';
+import type { ContentDocument, ContentLocale, ContentSection } from './site-contract';
 
 function section(id: string, fields: ContentSection['fields']): ContentSection {
   return { id, visible: true, fields, images: {} };
@@ -25,7 +26,7 @@ export function legacyArticleDocument(post: BlogPost): ContentDocument {
   };
 }
 
-export function legacyArticleFromDocument(post: BlogPost, document: ContentDocument): BlogPost {
+export function legacyArticleFromDocument(post: BlogPost, document: ContentDocument, locale: ContentLocale = 'en'): BlogPost {
   const details = document.sections.find(({ id }) => id === 'article-details')?.fields;
   const intro = document.sections.find(({ id, visible }) => id === 'article-intro' && visible)?.fields;
   const takeaways = document.sections.find(({ id, visible }) => id === 'article-takeaways' && visible)?.fields;
@@ -38,7 +39,7 @@ export function legacyArticleFromDocument(post: BlogPost, document: ContentDocum
     category: text(details?.category) || post.category,
     date: text(details?.date) || post.date,
     readTime: text(details?.readTime) || post.readTime,
-    author: { name: text(details?.authorName) || post.author.name, role: text(details?.authorRole) || post.author.role },
+    author: publicArticleAuthor(locale, document),
     tags: details ? lines(text(details.tags)) : post.tags,
     featured: typeof details?.featured === 'boolean' ? details.featured : post.featured,
     content: {

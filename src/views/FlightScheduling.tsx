@@ -185,9 +185,9 @@ interface ConfigurationPoint {
 export default function FlightScheduling({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
   const ui = (value: string) => productUi(value, locale);
   const saved = new Map(document.sections.map((section) => [section.id, section]));
-  const visuals = productVisuals(FLIGHT_SCHEDULING_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'));
+  const visuals = productVisuals(FLIGHT_SCHEDULING_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'), locale);
   const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
-  const image = (id: string, key: string) => productImage(saved.get(id), productContent, id, key);
+  const image = (id: string, key: string) => productImage(saved.get(id), productContent, id, key, locale);
   // Capabilities Data
   const capabilities: CapabilityBlock[] = [
     {

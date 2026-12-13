@@ -55,7 +55,7 @@ export function NewsletterSignup({ section, digest = false }: { section?: Conten
             <input {...binding('emailPlaceholder')} id={id} name="email" type="email" required maxLength={254} autoComplete="email" placeholder={copy('emailPlaceholder')}
               className="w-full rounded-xl border border-[#1267E5]/30 bg-[#071B33]/80 px-5 py-3.5 ps-11 text-sm text-white placeholder-blue-200/50 focus:ring-2 focus:ring-[#39BFF8] focus:outline-none" />
           </div>
-          <button {...binding('subscribeAction')} type="submit" disabled={state === 'success'} className="rounded-xl bg-[#EE1C25] px-8 py-3.5 text-sm font-bold text-white hover:bg-[#D4151D] focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60">
+          <button {...binding('subscribeAction')} type="submit" disabled={state === 'success'} className="rounded-xl bg-[#C71326] px-8 py-3.5 text-sm font-bold text-white hover:bg-[#A40F20] focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60">
             {state === 'pending' ? (fa ? 'در حال ثبت…' : 'Submitting…') : copy('subscribeAction')}
           </button>
         </div>

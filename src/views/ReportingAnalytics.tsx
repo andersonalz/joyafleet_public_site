@@ -536,7 +536,7 @@ function reportingCards(ui: (value: string) => string, visuals: typeof REPORTING
 export default function ReportingAnalytics({ document = productContent, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
   const ui = (value: string) => productUi(value, locale);
   const saved = new Map(document.sections.map((section) => [section.id, section]));
-  const visuals = productVisuals(REPORTING_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'));
+  const visuals = productVisuals(REPORTING_VISUALS, saved.get('product-visual'), productContent.sections.find((section) => section.id === 'product-visual'), locale);
   const { CHALLENGE_CARDS, CAPABILITIES, WORKFLOW_STAGES, DYNAMIC_CARDS, TEMPLATE_CAPABILITIES, EDITING_BLOCKS, OUTPUT_CARDS, PROGRESS_ITEMS, SPECIALIZED_CARDS, PRESENTATION_CARDS, ROLE_CARDS, CONNECTED_MODULES, CUSTOMIZATION_CARDS } = reportingCards(ui, visuals);
   const text = (id: string, key: string) => productText(saved.get(id), productContent, id, key);
   const blocks: Record<string, ProductBlock> = {

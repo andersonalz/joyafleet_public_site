@@ -72,7 +72,7 @@ export function BlogOverviewClient({ posts, section }: { posts: BlogCard[]; sect
 
               <div className="relative z-10 max-w-4xl">
                 <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-gray-200 mb-6">
-                  <span className="bg-[#EE1C25] text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider text-[10px] shadow-sm shadow-[#EE1C25]/30">
+                  <span className="bg-[#C71326] text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider text-[10px] shadow-sm shadow-[#EE1C25]/30">
                     {featuredArticle.category}
                   </span>
                   <span className="flex items-center gap-1.5 font-mono text-blue-100/90">
@@ -107,7 +107,7 @@ export function BlogOverviewClient({ posts, section }: { posts: BlogCard[]; sect
                     </div>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EE1C25] hover:bg-[#D4151D] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-[#EE1C25]/25">
+                  <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C71326] hover:bg-[#A40F20] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-[#EE1C25]/25">
                     <span {...visualField("articles", 'featuredReadAction')}>{copy('featuredReadAction')}</span>
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </div>

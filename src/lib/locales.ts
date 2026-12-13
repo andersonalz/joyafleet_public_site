@@ -1,4 +1,4 @@
-export const DEFAULT_LOCALE = 'en' as const;
+export const DEFAULT_LOCALE = 'fa' as const;
 
 export const SUPPORTED_LOCALES = ['en', 'ar', 'fr', 'de', 'fa'] as const;
 
@@ -21,13 +21,9 @@ export function getLocaleDirection(locale: Locale): TextDirection {
   return LOCALE_CONFIG[locale].direction;
 }
 
-/**
- * English is canonical at its existing prefixless URL. Every other locale
- * receives a prefix once that localized route is actually implemented.
- */
 export function localizePath(path: string, locale: Locale = DEFAULT_LOCALE): string {
-  const normalizedPath = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
-  return locale === DEFAULT_LOCALE ? normalizedPath || '/' : `/${locale}${normalizedPath || ''}`;
+  const normalizedPath = path.startsWith('/') ? path : '/' + path;
+  return locale === DEFAULT_LOCALE ? normalizedPath : '/' + locale + (normalizedPath === '/' ? '' : normalizedPath);
 }
 
 /**
@@ -38,4 +34,10 @@ export function localeAlternates(path: string, availableLocales: readonly Locale
   return Object.fromEntries(
     availableLocales.map((locale) => [LOCALE_CONFIG[locale].hreflang, localizePath(path, locale)]),
   );
+}
+
+export function localizedNavigationHref(href: string, locale: Locale): string {
+  if (/^\/fa(?=$|[/?#])/.test(href)) return href.slice(3).replace(/^(?=[?#]|$)/, '/');
+  if (!/^\/(?:[?#]|$|(?:about|products|solutions|security|our-apps|blog|updates|contact|pages)(?:[/?#]|$))/.test(href)) return href;
+  return localizePath(href, locale);
 }

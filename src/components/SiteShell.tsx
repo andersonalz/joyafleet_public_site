@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { CompanyDetails } from './CompanyDetails';
+import { companyProfile } from '../content/company-profile';
 import { Navbar } from './Navbar';
 import { SiteShellRuntime } from './SiteShellRuntime';
 import { ManagedNavigation } from './ManagedNavigation';
@@ -10,6 +12,7 @@ export function SiteShell({ children, navigation, locale = 'en' }: {
   navigation?: ContentDocument;
   locale?: ContentLocale;
 }) {
+  const company = companyProfile(navigation);
   return (
     <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-transparent text-gray-900 font-sans m-0 p-0">
       <SiteShellRuntime />
@@ -25,6 +28,10 @@ export function SiteShell({ children, navigation, locale = 'en' }: {
       <main id="main-content" className="relative z-10 w-full max-w-full overflow-x-hidden m-0 p-0">
         {children}
       </main>
+      {(company.legalName || company.address || company.phone || company.email) &&
+        <footer className="bg-[#06172B] px-5 py-10 text-white sm:px-8">
+          <div className="mx-auto max-w-7xl"><CompanyDetails profile={company} locale={locale} /></div>
+        </footer>}
     </div>
   );
 }

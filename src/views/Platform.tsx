@@ -135,7 +135,7 @@ interface SupportConfig {
 
 export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }: { document?: ContentDocument; locale?: 'en' | 'fa' }) {
   const saved = new Map(document.sections.map((section) => [section.id, section]));
-  const visuals = productVisuals(PRODUCT_PLACEHOLDERS, saved.get('platform-modules'), PLATFORM_CONTENT.sections.find((section) => section.id === 'platform-modules'));
+  const visuals = productVisuals(PRODUCT_PLACEHOLDERS, saved.get('platform-modules'), PLATFORM_CONTENT.sections.find((section) => section.id === 'platform-modules'), locale);
   const text = (id: string, key: string) => productText(saved.get(id), PLATFORM_CONTENT, id, key);
   const fa = locale === 'fa';
   const translatedModules = [
@@ -361,14 +361,14 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                 data-aos-duration="800"
                 className="lg:col-span-7 flex flex-col items-start text-start bg-white/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/80 shadow-2xl shadow-[#071E3D]/40 text-gray-900"
               >
-                <span {...visualField('hero', 'label2')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/25 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
-                  <Sparkles size={12} className="text-[#1267E5]" aria-hidden="true" />{text('hero', 'label2')}
+                <span {...visualField('hero', 'label2')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/25 rounded-lg text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
+                  <Sparkles size={12} className="text-[#0B549F]" aria-hidden="true" />{text('hero', 'label2')}
                 </span>
                 
                 <h1 {...visualField('hero', 'heading')} className="text-4xl sm:text-6xl font-bold text-gray-950 tracking-tight leading-[1.1] mb-2">
                   {text('hero', 'heading')}
                 </h1>
-                <h2 {...visualField('hero', 'heading2')} className="text-3xl sm:text-5xl font-bold text-[#1267E5] tracking-tight leading-tight mb-6">
+                <h2 {...visualField('hero', 'heading2')} className="text-3xl sm:text-5xl font-bold text-[#0B549F] tracking-tight leading-tight mb-6">
                   {text('hero', 'heading2')}
                 </h2>
                 
@@ -383,7 +383,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
                   <Link {...visualField('hero', 'link2')}
                     to="/contact?intent=demo"
-                    className="bg-[#EE1C25] hover:bg-[#D4151D] border border-[#EE1C25] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="bg-[#C71326] hover:bg-[#A40F20] border border-[#EE1C25] text-white text-center font-bold px-8 py-3.5 rounded-lg text-base transition-all shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     {text('hero', 'link2')}
                   </Link>
@@ -395,7 +395,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   </a>
                 </div>
                 
-                <p {...visualField('hero', 'body3')} className="text-xs font-semibold text-gray-500 uppercase tracking-widest font-mono">
+                <p {...visualField('hero', 'body3')} className="text-xs font-semibold text-gray-600 uppercase tracking-widest font-mono">
                   {text('hero', 'body3')}
                 </p>
               </div>
@@ -556,7 +556,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="max-w-3xl mb-16 text-start">
-              <span {...visualField('platform-architecture', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              <span {...visualField('platform-architecture', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
                 {text('platform-architecture', 'label')}
               </span>
               <h2 {...visualField('platform-architecture', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
@@ -636,7 +636,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   </div>
                   {/* Main hub node in the middle */}
                   <div className="bg-white text-[#071B33] rounded-xl p-4 border border-white shadow-lg shadow-[#1267E5]/30 flex flex-col items-center justify-center text-center">
-                    <span {...visualField('platform-architecture', 'label8')} className="text-[9px] font-bold tracking-widest uppercase block mb-0.5 text-[#1267E5]">{text('platform-architecture', 'label8')}</span>
+                    <span {...visualField('platform-architecture', 'label8')} className="text-[9px] font-bold tracking-widest uppercase block mb-0.5 text-[#0B549F]">{text('platform-architecture', 'label8')}</span>
                     <span {...visualField('platform-architecture', 'label9')} className="text-xs font-black uppercase tracking-tight text-[#071B33]">{text('platform-architecture', 'label9')}</span>
                   </div>
                   <div className="bg-white/10 hover:bg-white/15 transition-colors rounded-xl p-4 border border-white/15 flex flex-col items-center justify-center text-center">
@@ -673,7 +673,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="max-w-3xl mb-20 text-start">
-              <span {...visualField('platform-modules', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              <span {...visualField('platform-modules', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
                 {text('platform-modules', 'label')}
               </span>
               <h2 {...visualField('platform-modules', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
@@ -696,7 +696,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                     
                     {/* Text Content */}
                     <div className={`lg:col-span-6 flex flex-col items-start bg-white/90 backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#1267E5]/30 transition-all ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                      <span className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-2 block font-mono">
+                      <span className="text-xs font-bold tracking-widest text-[#0B549F] uppercase mb-2 block font-mono">
                         {fa ? translatedModules[index][0] : module.category}
                       </span>
                       <h3 {...visualMember(module, "title")} className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-6">
@@ -709,7 +709,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                       <ul className="space-y-3.5 mb-8 w-full">
                         {module.points.map((point, ptIdx) => (
                           <li key={ptIdx} className="flex gap-3 items-start text-sm text-gray-900 font-medium">
-                            <Check size={16} className="text-[#1267E5] shrink-0 mt-0.5" aria-hidden="true" />
+                            <Check size={16} className="text-[#0B549F] shrink-0 mt-0.5" aria-hidden="true" />
                             <span {...visualMember(module, "points." + ptIdx)}>{point}</span>
                           </li>
                         ))}
@@ -722,7 +722,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                       )}
 
                       <div className="border-t border-gray-200 pt-6 w-full mb-8">
-                        <span {...visualField('platform-modules', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] block uppercase mb-1 font-bold">{text('platform-modules', 'label2')}</span>
+                        <span {...visualField('platform-modules', 'label2')} className="text-[10px] font-mono tracking-widest text-[#0B549F] block uppercase mb-1 font-bold">{text('platform-modules', 'label2')}</span>
                         <p className="text-xs sm:text-sm text-gray-600 leading-relaxed italic">
                           {fa ? translatedModules[index][1] : module.outcome}
                         </p>
@@ -730,7 +730,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
 
                       <Link
                         to={module.ctaLink}
-                        className="inline-flex items-center gap-2 text-sm font-bold text-[#1267E5] hover:text-[#0E54BD] group transition-colors focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none rounded-md px-1 py-0.5"
+                        className="inline-flex items-center gap-2 text-sm font-bold text-[#0B549F] hover:text-[#0E54BD] group transition-colors focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 focus-visible:outline-none rounded-md px-1 py-0.5"
                       >
                         {fa ? `مشاهدهٔ ${module.title}` : module.ctaText}
                         <ArrowRight size={16} className="rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -746,7 +746,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                             <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                             <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />
                           </div>
-                          <span {...visualField('platform-modules', 'label3')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase font-bold">
+                          <span {...visualField('platform-modules', 'label3')} className="text-[10px] font-mono tracking-widest text-[#0B549F] uppercase font-bold">
                             {text('platform-modules', 'label3')}
                           </span>
                         </div>
@@ -812,7 +812,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="max-w-3xl mb-16 text-start">
-              <span {...visualField('role-based-platform-experience', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              <span {...visualField('role-based-platform-experience', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
                 {text('role-based-platform-experience', 'label')}
               </span>
               <h2 {...visualField('role-based-platform-experience', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
@@ -830,7 +830,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   className="bg-white/90 backdrop-blur-md p-8 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between hover:border-[#1267E5]/40 hover:shadow-md transition-all"
                 >
                   <div>
-                    <span {...visualField('role-based-platform-experience', 'label2')} className="text-[10px] font-mono tracking-widest text-[#1267E5] uppercase block mb-2 font-bold">
+                    <span {...visualField('role-based-platform-experience', 'label2')} className="text-[10px] font-mono tracking-widest text-[#0B549F] uppercase block mb-2 font-bold">
                       {text('role-based-platform-experience', 'label2')}
                     </span>
                     <h3 {...visualMember(role, "title")} className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 tracking-tight">
@@ -842,14 +842,14 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
                   </div>
 
                   <div className="border-t border-gray-200 pt-6">
-                    <span {...visualField('role-based-platform-experience', 'label3')} className="text-[9px] font-mono tracking-widest text-gray-500 block uppercase mb-3 font-bold">
+                    <span {...visualField('role-based-platform-experience', 'label3')} className="text-[9px] font-mono tracking-widest text-gray-600 block uppercase mb-3 font-bold">
                       {text('role-based-platform-experience', 'label3')}
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {(fa ? translatedRoleModules[index] : role.modules).map((modName) => (
                         <span 
                           key={modName}
-                          className="text-xs bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 px-3 py-1 rounded-lg font-medium"
+                          className="text-xs bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/20 px-3 py-1 rounded-lg font-medium"
                         >
                           {modName}
                         </span>
@@ -869,7 +869,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="max-w-3xl mb-16 text-start">
-              <span {...visualField('configuration-and-control', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              <span {...visualField('configuration-and-control', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
                 {text('configuration-and-control', 'label')}
               </span>
               <h2 {...visualField('configuration-and-control', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
@@ -916,7 +916,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
           <div className="px-5 sm:px-8 max-w-7xl mx-auto w-full">
             
             <div className="max-w-3xl mb-16 text-start">
-              <span {...visualField('platform-implementation-support', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#1267E5] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
+              <span {...visualField('platform-implementation-support', 'label')} className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1267E5]/10 text-[#0B549F] border border-[#1267E5]/20 rounded-lg text-xs font-bold uppercase tracking-widest mb-4">
                 {text('platform-implementation-support', 'label')}
               </span>
               <h2 {...visualField('platform-implementation-support', 'heading')} className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight mb-6">
@@ -949,7 +949,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               </p>
               <Link {...visualField('platform-implementation-support', 'link')}
                 to="/contact?intent=demo"
-                className="bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap inline-flex items-center gap-2 group shadow-md shadow-[#EE1C25]/25 focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="bg-[#C71326] hover:bg-[#A40F20] text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap inline-flex items-center gap-2 group shadow-md shadow-[#EE1C25]/25 focus-visible:ring-2 focus-visible:ring-[#EE1C25] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 {text('platform-implementation-support', 'link')}
                 <ArrowRight size={14} className="rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -976,7 +976,7 @@ export default function Platform({ document = PLATFORM_CONTENT, locale = 'en' }:
               <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 w-full sm:w-auto mb-8">
                 <Link {...visualField('product-cta-section', 'link')}
                   to="/contact?intent=demo"
-                  className="bg-[#EE1C25] hover:bg-[#D4151D] text-white text-center font-bold px-8 py-3.5 rounded-lg text-sm sm:text-base shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="bg-[#C71326] hover:bg-[#A40F20] text-white text-center font-bold px-8 py-3.5 rounded-lg text-sm sm:text-base shadow-lg shadow-[#EE1C25]/25 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {text('product-cta-section', 'link')}
                 </Link>

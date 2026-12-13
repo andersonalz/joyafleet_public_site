@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ContentDocument, ContentLocale } from '../../../content/site-contract';
 import { CanvasContent } from './canvas-content';
+import { PersianLinks } from '../../../components/LinkLocale';
 import { Navbar } from '../../../components/Navbar';
 
 export type Selection = { section: string; key: string; kind: 'text' | 'image'; tag: string };
@@ -78,7 +79,7 @@ export function VisualCanvas() {
 
   if (!state) return <p className="p-6">در انتظار پیش‌نمایش ویرایشگر…</p>;
   return <div lang={state.locale} dir={state.locale === 'fa' ? 'rtl' : 'ltr'}>
-    <div inert><Navbar locale={state.locale} /></div>
+    <div inert>{state.locale === 'fa' ? <PersianLinks><Navbar locale="fa" /></PersianLinks> : <Navbar />}</div>
     <main ref={root} className="visual-canvas">
       <CanvasContent key={state.locale + state.path} path={state.path} locale={state.locale} document={state.document} />
     </main>

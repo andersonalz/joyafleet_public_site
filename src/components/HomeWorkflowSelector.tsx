@@ -1,12 +1,14 @@
 "use client";
 
+import { bundledScreenshot } from '../content/screenshots';
 import { visualField } from '../content/visual-binding';
 import { HOME_WORKFLOW_IMAGES, homeText } from '../content/home';
 import type { ContentSection } from '../content/site-contract';
 
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, BarChart3, Calendar, Check, FileText, Radio, Users } from 'lucide-react';
+import { LinkLocale } from './LinkLocale';
 import Link from './RouterLink';
 
 const workflowImageSizes = '(min-width: 1440px) 694px, (min-width: 1024px) calc(58.33vw - 146px), (min-width: 640px) calc(100vw - 164px), calc(100vw - 108px)';
@@ -14,16 +16,17 @@ const workflowImageSizes = '(min-width: 1440px) 694px, (min-width: 1024px) calc(
 const workflowStages = ['plan','coordinate','dispatch','execute','report'] as const;
 
 export function HomeWorkflowSelector({ section }: { section?: ContentSection }) {
-  const image = (key: keyof typeof HOME_WORKFLOW_IMAGES) => section?.images[key] ?? HOME_WORKFLOW_IMAGES[key];
+  const locale = useContext(LinkLocale);
+  const image = (key: keyof typeof HOME_WORKFLOW_IMAGES) => bundledScreenshot(section?.images[key] ?? HOME_WORKFLOW_IMAGES[key], locale, !section?.images[key] || section.images[key].alt === HOME_WORKFLOW_IMAGES[key].alt);
   const text = (key: string) => homeText(section, 'workflow', key);
   const [activeWorkflowStage, setActiveWorkflowStage] = useState<typeof workflowStages[number]>('report');
   return (
     <section id="workflow" className="py-24 sm:py-32 relative isolate overflow-hidden w-full">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         <div data-aos="fade-up" data-aos-duration="450" className="text-center max-w-3xl mx-auto mb-16">
-          <span {...visualField("workflow", 'label')} className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-4 block font-mono">{text('label')}</span>
+          <span {...visualField("workflow", 'label')} className="text-xs font-bold tracking-widest text-[#0B549F] uppercase mb-4 block font-mono">{text('label')}</span>
           <h2 {...visualField("workflow", 'heading')} className="text-3xl sm:text-4xl font-bold text-[#10233F] mb-6 tracking-tight">{text('heading')}</h2>
-          <p {...visualField("workflow", 'body')} className="text-lg text-[#52667F] leading-relaxed mb-6">
+          <p {...visualField("workflow", 'body')} className="text-lg text-[#425873] leading-relaxed mb-6">
             {text('body')}
           </p>
         </div>
@@ -40,7 +43,7 @@ export function HomeWorkflowSelector({ section }: { section?: ContentSection }) 
               className={`px-6 py-3 rounded-lg border text-center flex items-center gap-2 font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] focus-visible:ring-offset-2 ${
                 activeWorkflowStage === stage
                   ? 'aviation-cta-bg text-white border-[#1267E5]/40 shadow-md'
-                  : 'bg-white/80 backdrop-blur-md text-[#52667F] border-[#DCE8F5] hover:text-[#10233F] hover:bg-white'
+                  : 'bg-white/80 backdrop-blur-md text-[#425873] border-[#DCE8F5] hover:text-[#10233F] hover:bg-white'
               }`}
             >
               <span className="w-5 h-5 rounded-md flex items-center justify-center border text-[10px] font-bold border-current" aria-hidden="true">
@@ -203,18 +206,18 @@ export function HomeWorkflowSelector({ section }: { section?: ContentSection }) 
           {/* Content Details Panel */}
           <div className="lg:col-span-5 p-10 sm:p-14 flex flex-col justify-between bg-white/90 backdrop-blur-md">
             <div>
-              <span {...visualField("workflow", 'label4')} className="text-sm font-bold text-[#1267E5] uppercase tracking-widest block mb-3 font-mono">{text('label4')}</span>
+              <span {...visualField("workflow", 'label4')} className="text-sm font-bold text-[#0B549F] uppercase tracking-widest block mb-3 font-mono">{text('label4')}</span>
 
                 {activeWorkflowStage === 'plan' && (
                   <div key="plan-details" className="home-workflow-enter">
                     <h3 {...visualField("workflow", 'subheading')} className="text-3xl sm:text-4xl font-bold text-[#10233F] mb-5">{text('subheading')}</h3>
-                    <p {...visualField("workflow", 'body7')} className="text-[#52667F] text-base sm:text-lg leading-relaxed mb-8">
+                    <p {...visualField("workflow", 'body7')} className="text-[#425873] text-base sm:text-lg leading-relaxed mb-8">
                       {text('body7')}
                     </p>
                     <ul className="space-y-4 text-sm sm:text-base text-[#10233F]">
-                      <li {...visualField("workflow", 'listItem')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem')}</li>
-                      <li {...visualField("workflow", 'listItem2')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem2')}</li>
-                      <li {...visualField("workflow", 'listItem3')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem3')}</li>
+                      <li {...visualField("workflow", 'listItem')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem')}</li>
+                      <li {...visualField("workflow", 'listItem2')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem2')}</li>
+                      <li {...visualField("workflow", 'listItem3')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem3')}</li>
                     </ul>
                   </div>
                 )}
@@ -222,13 +225,13 @@ export function HomeWorkflowSelector({ section }: { section?: ContentSection }) 
                 {activeWorkflowStage === 'coordinate' && (
                   <div key="coordinate-details" className="home-workflow-enter">
                     <h3 {...visualField("workflow", 'subheading2')} className="text-3xl sm:text-4xl font-bold text-[#10233F] mb-5">{text('subheading2')}</h3>
-                    <p {...visualField("workflow", 'body8')} className="text-[#52667F] text-base sm:text-lg leading-relaxed mb-8">
+                    <p {...visualField("workflow", 'body8')} className="text-[#425873] text-base sm:text-lg leading-relaxed mb-8">
                       {text('body8')}
                     </p>
                     <ul className="space-y-4 text-sm sm:text-base text-[#10233F]">
-                      <li {...visualField("workflow", 'listItem4')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem4')}</li>
-                      <li {...visualField("workflow", 'listItem5')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem5')}</li>
-                      <li {...visualField("workflow", 'listItem6')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem6')}</li>
+                      <li {...visualField("workflow", 'listItem4')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem4')}</li>
+                      <li {...visualField("workflow", 'listItem5')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem5')}</li>
+                      <li {...visualField("workflow", 'listItem6')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem6')}</li>
                     </ul>
                   </div>
                 )}
@@ -236,13 +239,13 @@ export function HomeWorkflowSelector({ section }: { section?: ContentSection }) 
                 {activeWorkflowStage === 'dispatch' && (
                   <div key="dispatch-details" className="home-workflow-enter">
                     <h3 {...visualField("workflow", 'subheading3')} className="text-3xl sm:text-4xl font-bold text-[#10233F] mb-5">{text('subheading3')}</h3>
-                    <p {...visualField("workflow", 'body9')} className="text-[#52667F] text-base sm:text-lg leading-relaxed mb-8">
+                    <p {...visualField("workflow", 'body9')} className="text-[#425873] text-base sm:text-lg leading-relaxed mb-8">
                       {text('body9')}
                     </p>
                     <ul className="space-y-4 text-sm sm:text-base text-[#10233F]">
-                      <li {...visualField("workflow", 'listItem7')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem7')}</li>
-                      <li {...visualField("workflow", 'listItem8')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem8')}</li>
-                      <li {...visualField("workflow", 'listItem9')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem9')}</li>
+                      <li {...visualField("workflow", 'listItem7')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem7')}</li>
+                      <li {...visualField("workflow", 'listItem8')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem8')}</li>
+                      <li {...visualField("workflow", 'listItem9')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem9')}</li>
                     </ul>
                   </div>
                 )}
@@ -250,13 +253,13 @@ export function HomeWorkflowSelector({ section }: { section?: ContentSection }) 
                 {activeWorkflowStage === 'execute' && (
                   <div key="execute-details" className="home-workflow-enter">
                     <h3 {...visualField("workflow", 'subheading4')} className="text-3xl sm:text-4xl font-bold text-[#10233F] mb-5">{text('subheading4')}</h3>
-                    <p {...visualField("workflow", 'body10')} className="text-[#52667F] text-base sm:text-lg leading-relaxed mb-8">
+                    <p {...visualField("workflow", 'body10')} className="text-[#425873] text-base sm:text-lg leading-relaxed mb-8">
                       {text('body10')}
                     </p>
                     <ul className="space-y-4 text-sm sm:text-base text-[#10233F]">
-                      <li {...visualField("workflow", 'listItem10')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem10')}</li>
-                      <li {...visualField("workflow", 'listItem11')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem11')}</li>
-                      <li {...visualField("workflow", 'listItem12')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem12')}</li>
+                      <li {...visualField("workflow", 'listItem10')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem10')}</li>
+                      <li {...visualField("workflow", 'listItem11')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem11')}</li>
+                      <li {...visualField("workflow", 'listItem12')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem12')}</li>
                     </ul>
                   </div>
                 )}
@@ -264,13 +267,13 @@ export function HomeWorkflowSelector({ section }: { section?: ContentSection }) 
                 {activeWorkflowStage === 'report' && (
                   <div key="report-details" className="home-workflow-enter">
                     <h3 {...visualField("workflow", 'subheading5')} className="text-3xl sm:text-4xl font-bold text-[#10233F] mb-5">{text('subheading5')}</h3>
-                    <p {...visualField("workflow", 'body11')} className="text-[#52667F] text-base sm:text-lg leading-relaxed mb-8">
+                    <p {...visualField("workflow", 'body11')} className="text-[#425873] text-base sm:text-lg leading-relaxed mb-8">
                       {text('body11')}
                     </p>
                     <ul className="space-y-4 text-sm sm:text-base text-[#10233F]">
-                      <li {...visualField("workflow", 'listItem13')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem13')}</li>
-                      <li {...visualField("workflow", 'listItem14')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem14')}</li>
-                      <li {...visualField("workflow", 'listItem15')} className="flex items-center gap-2.5"><Check size={16} className="text-[#1267E5] shrink-0" aria-hidden="true" />{text('listItem15')}</li>
+                      <li {...visualField("workflow", 'listItem13')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem13')}</li>
+                      <li {...visualField("workflow", 'listItem14')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem14')}</li>
+                      <li {...visualField("workflow", 'listItem15')} className="flex items-center gap-2.5"><Check size={16} className="text-[#0B549F] shrink-0" aria-hidden="true" />{text('listItem15')}</li>
                     </ul>
                   </div>
                 )}
@@ -278,7 +281,7 @@ export function HomeWorkflowSelector({ section }: { section?: ContentSection }) 
             </div>
 
             <div className="border-t border-[#DCE8F5] pt-8 mt-8">
-              <Link {...visualField("workflow", 'link')} to="/products" className="text-base font-bold text-[#1267E5] hover:text-[#1F8BFF] inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]">
+              <Link {...visualField("workflow", 'link')} to="/products" className="text-base font-bold text-[#0B549F] hover:text-[#1F8BFF] inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5]">
                 {text('link')}<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
               </Link>
             </div>

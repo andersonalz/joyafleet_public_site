@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { CompanyDetails } from '../components/CompanyDetails';
+import type { CompanyProfile } from '../content/company-profile';
+import type { ContentLocale } from '../content/site-contract';
 import { visualField, visualFields } from '../content/visual-binding';
 import { Fragment, type ReactNode } from 'react';
 import { ABOUT_CONTENT, ABOUT_COPY, aboutText } from '../content/about';
@@ -25,7 +28,7 @@ import {
 import { AboutFaq } from '../components/AboutFaq';
 import { MotionReveal } from '../components/MotionReveal';
 
-export default function AboutUs({ document = ABOUT_CONTENT }: { document?: ContentDocument }) {
+export default function AboutUs({ document = ABOUT_CONTENT, company, locale = 'en' }: { document?: ContentDocument; company?: CompanyProfile; locale?: ContentLocale }) {
   const saved = new Map(document.sections.map((section) => [section.id, section]));
   const text = (id: string, key: string) => aboutText(saved.get(id), id, key);
   const members = Array.from({ length: 4 }, (_, index) => {
@@ -95,9 +98,6 @@ export default function AboutUs({ document = ABOUT_CONTENT }: { document?: Conte
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-wrap items-center gap-6 text-xs text-gray-600 font-mono">
-                  <span {...visualField('hero', 'label3')} className="flex items-center gap-1.5">
-                    <MapPin size={14} className="text-[#1267E5]" />{text('hero', 'label3')}
-                  </span>
                   <span {...visualField('hero', 'label4')} className="flex items-center gap-1.5">
                     <Workflow size={14} className="text-[#1267E5]" />{text('hero', 'label4')}
                   </span>
@@ -129,10 +129,6 @@ export default function AboutUs({ document = ABOUT_CONTENT }: { document?: Conte
 
                 <div className="space-y-3 font-mono text-xs border-t border-white/10 pt-4 text-blue-200">
                   <div className="flex justify-between py-1 border-b border-white/10">
-                    <span {...visualField('hero', 'label7')} className="text-blue-300">{text('hero', 'label7')}</span>
-                    <span {...visualField('hero', 'label8')} className="text-white font-bold">{text('hero', 'label8')}</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-white/10">
                     <span {...visualField('hero', 'label9')} className="text-blue-300">{text('hero', 'label9')}</span>
                     <span {...visualField('hero', 'label10')} className="text-[#38BDF8] font-bold">{text('hero', 'label10')}</span>
                   </div>
@@ -163,7 +159,7 @@ export default function AboutUs({ document = ABOUT_CONTENT }: { document?: Conte
                 </h2>
                 <div className="space-y-4 text-base sm:text-lg text-gray-700 leading-relaxed">
                   <p>
-                    <span {...visualField('mission', 'body')}>{text('mission', 'body')}</span><strong {...visualField('mission', 'text')} className="text-gray-950">{text('mission', 'text')}</strong><span {...visualField('mission', 'body2')}>{text('mission', 'body2')}</span>
+                    <span {...visualField('mission', 'body')}>{text('mission', 'body')}</span><strong {...visualField('mission', 'text')} className="text-gray-950">{text('mission', 'text')}</strong><span {...visualField('mission', 'body2')}>{text('mission', 'body2').replace(/\bin London\b\s*|در لندن\s*/giu, '')}</span>
                   </p>
                   <p {...visualField('mission', 'body3')}>
                     {text('mission', 'body3')}
@@ -451,6 +447,8 @@ export default function AboutUs({ document = ABOUT_CONTENT }: { document?: Conte
       {[...order].filter((id) => Object.hasOwn(blocks, id) && saved.get(id)?.visible !== false).map((id) => (
         <Fragment key={id}>{blocks[id]}</Fragment>
       ))}
+      {company && (company.legalName || company.officeRelationship || company.address || company.email || company.phone) &&
+        <div className="mx-auto max-w-7xl px-5 pb-12 text-[#10233F] sm:px-8"><CompanyDetails profile={company} locale={locale} about /></div>}
     </div>
   );
 }

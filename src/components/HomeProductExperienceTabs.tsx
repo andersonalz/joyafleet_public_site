@@ -36,7 +36,7 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
       <section id="product-experience" className="py-20 sm:py-28 relative isolate overflow-hidden w-full">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div data-aos="fade-up" data-aos-duration="450" className="text-center max-w-3xl mx-auto mb-16">
-            <span {...visualField("product-experience", 'label')} className="text-xs font-bold tracking-widest text-[#1267E5] uppercase mb-4 block font-mono">{text('label')}</span>
+            <span {...visualField("product-experience", 'label')} className="text-xs font-bold tracking-widest text-[#0B549F] uppercase mb-4 block font-mono">{text('label')}</span>
             <h2 {...visualField("product-experience", 'heading')} className="text-3xl sm:text-4xl font-bold text-[#10233F] tracking-tight">{text('heading')}</h2>
           </div>
 
@@ -54,8 +54,8 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               onKeyDown={(e) => handleTabKeyDown(e, 'management')}
               className={`flex-1 pb-4 text-center font-semibold text-sm border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
                 activeExperienceTab === 'management'
-                  ? 'border-[#1267E5] text-[#1267E5] font-bold'
-                  : 'border-transparent text-[#52667F] hover:text-[#10233F]'
+                  ? 'border-[#1267E5] text-[#0B549F] font-bold'
+                  : 'border-transparent text-[#425873] hover:text-[#10233F]'
               }`}
             >
               {text('button')}
@@ -72,8 +72,8 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               onKeyDown={(e) => handleTabKeyDown(e, 'dispatch')}
               className={`flex-1 pb-4 text-center font-semibold text-sm border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
                 activeExperienceTab === 'dispatch'
-                  ? 'border-[#1267E5] text-[#1267E5] font-bold'
-                  : 'border-transparent text-[#52667F] hover:text-[#10233F]'
+                  ? 'border-[#1267E5] text-[#0B549F] font-bold'
+                  : 'border-transparent text-[#425873] hover:text-[#10233F]'
               }`}
             >
               {text('button2')}
@@ -90,8 +90,8 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               onKeyDown={(e) => handleTabKeyDown(e, 'crew')}
               className={`flex-1 pb-4 text-center font-semibold text-sm border-b-2 outline-none focus-visible:ring-2 focus-visible:ring-[#1267E5] rounded-t ${
                 activeExperienceTab === 'crew'
-                  ? 'border-[#1267E5] text-[#1267E5] font-bold'
-                  : 'border-transparent text-[#52667F] hover:text-[#10233F]'
+                  ? 'border-[#1267E5] text-[#0B549F] font-bold'
+                  : 'border-transparent text-[#425873] hover:text-[#10233F]'
               }`}
             >
               {text('button3')}
@@ -100,7 +100,7 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
 
           {/* Visual Showcase Panel */}
           <div className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#1267E5]/20 shadow-xl overflow-hidden aspect-[16/10] max-w-5xl mx-auto flex flex-col justify-between p-8 sm:p-12 relative">
-            <div {...visualField("product-experience", 'text')} className="absolute top-4 right-4 bg-[#EEF7FF] border border-[#DCE8F5] text-[10px] px-3 py-1 rounded-md text-[#1267E5] tracking-wider font-mono">
+            <div {...visualField("product-experience", 'text')} className="absolute top-4 right-4 bg-[#EEF7FF] border border-[#DCE8F5] text-[10px] px-3 py-1 rounded-md text-[#0B549F] tracking-wider font-mono">
               {text('text')}
             </div>
 
@@ -112,9 +112,9 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               className="h-full flex flex-col justify-between"
             >
               <div>
-                <span {...visualField("product-experience", 'label2')} className="text-[10px] font-mono font-bold tracking-widest text-[#1267E5] block mb-2 uppercase">{text('label2')}</span>
+                <span {...visualField("product-experience", 'label2')} className="text-[10px] font-mono font-bold tracking-widest text-[#0B549F] block mb-2 uppercase">{text('label2')}</span>
                 <h3 {...visualField("product-experience", 'subheading')} className="text-3xl font-bold text-[#10233F] mb-4 tracking-tight">{text('subheading')}</h3>
-                <p {...visualField("product-experience", 'body')} className="text-[#52667F] text-sm max-w-xl leading-relaxed">
+                <p {...visualField("product-experience", 'body')} className="text-[#425873] text-sm max-w-xl leading-relaxed">
                   {text('body')}
                 </p>
               </div>
@@ -122,19 +122,19 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               <div className="bg-[#F5F9FE]/80 backdrop-blur-xs rounded-2xl border border-[#DCE8F5] p-6 grid grid-cols-1 sm:grid-cols-4 gap-4 text-center mt-8">
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label3')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label3')}</span>
-                  <span {...visualField("product-experience", 'label4')} className="text-[10px] text-[#52667F] block">{text('label4')}</span>
+                  <span {...visualField("product-experience", 'label4')} className="text-[10px] text-[#425873] block">{text('label4')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label5')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label5')}</span>
-                  <span {...visualField("product-experience", 'label6')} className="text-[10px] text-[#52667F] block">{text('label6')}</span>
+                  <span {...visualField("product-experience", 'label6')} className="text-[10px] text-[#425873] block">{text('label6')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label7')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label7')}</span>
-                  <span {...visualField("product-experience", 'label8')} className="text-[10px] text-[#52667F] block">{text('label8')}</span>
+                  <span {...visualField("product-experience", 'label8')} className="text-[10px] text-[#425873] block">{text('label8')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label9')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label9')}</span>
-                  <span {...visualField("product-experience", 'label10')} className="text-[10px] text-[#52667F] block">{text('label10')}</span>
+                  <span {...visualField("product-experience", 'label10')} className="text-[10px] text-[#425873] block">{text('label10')}</span>
                 </div>
               </div>
             </div>
@@ -147,9 +147,9 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               className="h-full flex flex-col justify-between"
             >
               <div>
-                <span {...visualField("product-experience", 'label11')} className="text-[10px] font-mono font-bold tracking-widest text-[#1267E5] block mb-2 uppercase">{text('label11')}</span>
+                <span {...visualField("product-experience", 'label11')} className="text-[10px] font-mono font-bold tracking-widest text-[#0B549F] block mb-2 uppercase">{text('label11')}</span>
                 <h3 {...visualField("product-experience", 'subheading2')} className="text-3xl font-bold text-[#10233F] mb-4 tracking-tight">{text('subheading2')}</h3>
-                <p {...visualField("product-experience", 'body2')} className="text-[#52667F] text-sm max-w-xl leading-relaxed">
+                <p {...visualField("product-experience", 'body2')} className="text-[#425873] text-sm max-w-xl leading-relaxed">
                   {text('body2')}
                 </p>
               </div>
@@ -157,23 +157,23 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               <div className="bg-[#F5F9FE]/80 backdrop-blur-xs rounded-2xl border border-[#DCE8F5] p-6 grid grid-cols-1 sm:grid-cols-5 gap-4 text-center mt-8">
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label12')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label12')}</span>
-                  <span {...visualField("product-experience", 'label13')} className="text-[10px] text-[#52667F] block">{text('label13')}</span>
+                  <span {...visualField("product-experience", 'label13')} className="text-[10px] text-[#425873] block">{text('label13')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label14')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label14')}</span>
-                  <span {...visualField("product-experience", 'label15')} className="text-[10px] text-[#52667F] block">{text('label15')}</span>
+                  <span {...visualField("product-experience", 'label15')} className="text-[10px] text-[#425873] block">{text('label15')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label16')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label16')}</span>
-                  <span {...visualField("product-experience", 'label17')} className="text-[10px] text-[#52667F] block">{text('label17')}</span>
+                  <span {...visualField("product-experience", 'label17')} className="text-[10px] text-[#425873] block">{text('label17')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label18')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label18')}</span>
-                  <span {...visualField("product-experience", 'label19')} className="text-[10px] text-[#52667F] block">{text('label19')}</span>
+                  <span {...visualField("product-experience", 'label19')} className="text-[10px] text-[#425873] block">{text('label19')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label20')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label20')}</span>
-                  <span {...visualField("product-experience", 'label21')} className="text-[10px] text-[#52667F] block">{text('label21')}</span>
+                  <span {...visualField("product-experience", 'label21')} className="text-[10px] text-[#425873] block">{text('label21')}</span>
                 </div>
               </div>
             </div>
@@ -186,9 +186,9 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               className="h-full flex flex-col justify-between"
             >
               <div>
-                <span {...visualField("product-experience", 'label22')} className="text-[10px] font-mono font-bold tracking-widest text-[#1267E5] block mb-2 uppercase">{text('label22')}</span>
+                <span {...visualField("product-experience", 'label22')} className="text-[10px] font-mono font-bold tracking-widest text-[#0B549F] block mb-2 uppercase">{text('label22')}</span>
                 <h3 {...visualField("product-experience", 'subheading3')} className="text-3xl font-bold text-[#10233F] mb-4 tracking-tight">{text('subheading3')}</h3>
-                <p {...visualField("product-experience", 'body3')} className="text-[#52667F] text-sm max-w-xl leading-relaxed">
+                <p {...visualField("product-experience", 'body3')} className="text-[#425873] text-sm max-w-xl leading-relaxed">
                   {text('body3')}
                 </p>
               </div>
@@ -196,23 +196,23 @@ export function HomeProductExperienceTabs({ section }: { section?: ContentSectio
               <div className="bg-[#F5F9FE]/80 backdrop-blur-xs rounded-2xl border border-[#DCE8F5] p-6 grid grid-cols-1 sm:grid-cols-5 gap-4 text-center mt-8">
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label23')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label23')}</span>
-                  <span {...visualField("product-experience", 'label24')} className="text-[10px] text-[#52667F] block">{text('label24')}</span>
+                  <span {...visualField("product-experience", 'label24')} className="text-[10px] text-[#425873] block">{text('label24')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label25')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label25')}</span>
-                  <span {...visualField("product-experience", 'label26')} className="text-[10px] text-[#52667F] block">{text('label26')}</span>
+                  <span {...visualField("product-experience", 'label26')} className="text-[10px] text-[#425873] block">{text('label26')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label27')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label27')}</span>
-                  <span {...visualField("product-experience", 'label28')} className="text-[10px] text-[#52667F] block">{text('label28')}</span>
+                  <span {...visualField("product-experience", 'label28')} className="text-[10px] text-[#425873] block">{text('label28')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label29')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label29')}</span>
-                  <span {...visualField("product-experience", 'label30')} className="text-[10px] text-[#52667F] block">{text('label30')}</span>
+                  <span {...visualField("product-experience", 'label30')} className="text-[10px] text-[#425873] block">{text('label30')}</span>
                 </div>
                 <div className="p-4 bg-white/90 rounded-xl border border-[#DCE8F5]">
                   <span {...visualField("product-experience", 'label31')} className="text-xs font-bold text-[#10233F] block mb-1">{text('label31')}</span>
-                  <span {...visualField("product-experience", 'label32')} className="text-[10px] text-[#52667F] block">{text('label32')}</span>
+                  <span {...visualField("product-experience", 'label32')} className="text-[10px] text-[#425873] block">{text('label32')}</span>
                 </div>
               </div>
             </div>

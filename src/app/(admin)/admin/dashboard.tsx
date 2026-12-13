@@ -41,7 +41,7 @@ const panels = [
   { id: 'requests', label: 'درخواست‌ها', icon: Inbox },
   { id: 'pages', label: 'صفحه‌ها', icon: FileText },
   { id: 'articles', label: 'بلاگ', icon: BookOpen },
-  { id: 'navigation', label: 'منو و نشان سایت', icon: Menu },
+  { id: 'navigation', label: 'منو، نشان و شرکت', icon: Menu },
 ] as const;
 const INTENT_LABELS: Record<string, string> = { demo: 'دمو', trial: 'نسخهٔ آزمایشی', customization: 'سفارشی‌سازی', general: 'تماس عمومی' };
 
@@ -119,7 +119,7 @@ export function AdminDashboard() {
     }
   }
 
-  const brand = <Link href="/fa" className="admin-brand" aria-label="صفحهٔ اصلی جویا فلیت">
+  const brand = <Link href="/" className="admin-brand" aria-label="صفحهٔ اصلی جویا فلیت">
     <img src="/logo/logo-104.webp" srcSet="/logo/logo-104.webp 1x, /logo/logo-208.webp 2x"
       width={104} height={36} alt="جویا فلیت" />
     <img src="/logo/logo-104.webp" srcSet="/logo/logo-104.webp 1x, /logo/logo-208.webp 2x"
@@ -132,7 +132,7 @@ export function AdminDashboard() {
       <div className="admin-login-inner">
         <div className="admin-login-brand">{brand}
           <div className="admin-login-illustration" aria-hidden="true"><Plane size={108} strokeWidth={0.75} /></div>
-          <Link href="/fa" className="admin-back">بازگشت به سایت <ArrowLeft size={17} aria-hidden="true" /></Link>
+          <Link href="/" className="admin-back">بازگشت به سایت <ArrowLeft size={17} aria-hidden="true" /></Link>
         </div>
         <div className="admin-login-card">
           <div className="admin-icon"><LockKeyhole size={23} aria-hidden="true" /></div>

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { ArticleAuthorProfile } from './ArticleAuthorProfile';
+import { publicArticleAuthor } from '../content/article-author';
 import type { ContentDocument, ContentLocale } from '../content/site-contract';
 import { localizePath } from '../lib/locales';
 
@@ -10,7 +12,7 @@ export function ContentArticle({ document, locale, alternate }: {
   const persian = locale === 'fa';
   const otherLocale = persian ? 'en' : 'fa';
   const details = document.sections.find(({ id, visible }) => id === 'article-details' && visible)?.fields;
-  const info = [details?.authorName, details?.authorRole, details?.date, details?.readTime]
+  const info = [details?.date, details?.readTime]
     .filter((value): value is string => typeof value === 'string' && value.trim() !== '');
   return (
     <article lang={locale} dir={persian ? 'rtl' : 'ltr'} className={`mx-auto max-w-5xl px-5 pb-20 text-slate-950 ${persian ? 'pt-28 sm:pt-36' : 'pt-24'}`}>
@@ -26,6 +28,7 @@ export function ContentArticle({ document, locale, alternate }: {
         {typeof details?.category === 'string' && <p className="mb-3 text-sm font-semibold text-sky-200">{details.category}</p>}
         <h1 className="text-3xl font-bold md:text-5xl">{document.title}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-blue-50">{document.description}</p>
+        <div className="mt-6"><ArticleAuthorProfile author={publicArticleAuthor(locale, document)} locale={locale} /></div>
         {info.length > 0 && <p className="mt-5 text-sm text-sky-100">{info.join(' · ')}</p>}
       </header>
       <div className="space-y-8 rounded-b-3xl border border-slate-200 bg-white p-8 md:p-12">

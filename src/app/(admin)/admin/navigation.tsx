@@ -4,6 +4,7 @@ import { MediaPicker } from './media-picker';
 
 import { useEffect, useState } from 'react';
 import { ManagedNavigation } from '../../../components/ManagedNavigation';
+import { COMPANY_FIELDS, companySection } from '../../../content/company-profile';
 import { DEFAULT_NAVIGATION, navigationBrand } from '../../../content/navigation';
 import type { ContentDocument, ContentLocale, MenuItem } from '../../../content/site-contract';
 
@@ -62,6 +63,7 @@ export function NavigationEditor({ request }: { request: AdminRequest }) {
   const [locale, setLocale] = useState<ContentLocale>('fa');
   const [items, setItems] = useState<MenuItem[]>(DEFAULT_NAVIGATION.fa);
   const [brand, setBrand] = useState(() => navigationBrand('fa'));
+  const [company, setCompany] = useState(() => companySection());
   const [record, setRecord] = useState<MenuTranslation | null>(null);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -77,6 +79,7 @@ export function NavigationEditor({ request }: { request: AdminRequest }) {
       const current = entries.find(({ entry }) => entry.kind === 'menu') ?? null;
       setItems(current?.draft.navigation ?? DEFAULT_NAVIGATION[locale]);
       setBrand(navigationBrand(locale, current?.draft));
+      setCompany(companySection(current?.draft));
       setRecord(current);
       setReady(true);
     }).catch(() => { if (active) setError('منو دریافت نشد.'); });
@@ -97,7 +100,7 @@ export function NavigationEditor({ request }: { request: AdminRequest }) {
     setError('');
     try {
       const title = locale === 'fa' ? 'منوی اصلی' : 'Main navigation';
-      const document: ContentDocument = { title, description: '', sections: [brand], navigation: items };
+      const document: ContentDocument = { title, description: '', sections: [...(record?.draft.sections ?? []).filter(({ id }) => id !== brand.id && id !== company.id), brand, company], navigation: items };
       let updated = record;
       if (!updated) {
         const created = await send('content', 'POST', { kind: 'menu', path: '/navigation', locale, document });
@@ -137,7 +140,7 @@ export function NavigationEditor({ request }: { request: AdminRequest }) {
 
   return (
     <section className="admin-panel space-y-5" aria-labelledby="menu-heading">
-      <h2 id="menu-heading" className="admin-heading">مدیریت منو</h2>
+      <h2 id="menu-heading" className="admin-heading">مدیریت منو و اطلاعات شرکت</h2>
       <label className="block max-w-xs">زبان منو
         <select className={input} disabled={busy} value={locale} onChange={(event) => {
           setReady(false);
@@ -169,10 +172,34 @@ export function NavigationEditor({ request }: { request: AdminRequest }) {
                 onChange={(logo) => setBrand((current) => ({ ...current, images: { ...current.images, logo } }))} />
             </section>
             <MenuItems items={items} change={setItems} />
+            <section className="admin-editor-card space-y-3" aria-labelledby="company-heading">
+              <h3 id="company-heading" className="font-semibold">اطلاعات رسمی شرکت</h3>
+              <p className="admin-muted text-sm">نسخهٔ منتشرشده در درباره ما، تماس و فوتر همین زبان نمایش داده می‌شود.</p>
+              {Object.entries(COMPANY_FIELDS).map(([field, label]) => (
+                <label key={field} className="block">{label}
+                  <input className={input} dir={field === 'email' || field === 'phone' ? 'ltr' : 'auto'}
+                    type={field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'}
+                    maxLength={field === 'address' || field === 'officeRelationship' ? 1000 : 254}
+                    value={String(company.fields[field] ?? '')}
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      setCompany(current => ({ ...current, visible: false, fields: { ...current.fields, [field]: value } }));
+                    }} />
+                </label>
+              ))}
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={company.visible}
+                  onChange={(event) => {
+                    const visible = event.target.checked;
+                    setCompany(current => ({ ...current, visible }));
+                  }} />
+                اطلاعات این زبان برای انتشار تأیید شده است
+              </label>
+            </section>
           </fieldset>
           <div className="flex flex-wrap gap-2">
             <button className={button} type="submit" value="save" disabled={busy}>ذخیرهٔ پیش‌نویس</button>
-            <button className={button + " admin-primary"} type="submit" value="publish" disabled={busy}>انتشار منو</button>
+            <button className={button + " admin-primary"} type="submit" value="publish" disabled={busy}>انتشار منو و اطلاعات شرکت</button>
             {record?.publishedRevisionId && <button className={button + " admin-danger"} type="button" disabled={busy} onClick={() => void unpublish()}>لغو انتشار</button>}
           </div>
         </form>
@@ -180,6 +207,7 @@ export function NavigationEditor({ request }: { request: AdminRequest }) {
           request={request} disabled={busy} onRestore={(previous) => {
             setItems(previous.navigation ?? DEFAULT_NAVIGATION[locale]);
             setBrand(navigationBrand(locale, previous));
+            setCompany(companySection(previous));
           }} />}
         <ManagedNavigation locale={locale} items={items} brand={brand} preview />
       </>}

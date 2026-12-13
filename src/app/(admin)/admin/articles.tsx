@@ -3,6 +3,7 @@ import { RevisionHistory } from './revisions';
 import { MediaPicker } from './media-picker';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { articleDetails, AUTHOR_TEXT_FIELDS } from '../../../content/article-author';
 import { ContentArticle } from '../../../components/ContentArticle';
 import { BLOG_POSTS } from '../../../content/blog';
 import { legacyArticleFromDocument } from '../../../content/legacy-article';
@@ -36,7 +37,16 @@ export function Articles({ request, onUnauthorized }: { request: AdminFetch; onU
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const details = document && articleDetails(document);
   const legacy = locale === 'en' ? BLOG_POSTS.find((post) => selected?.entry.path === `/blog/${post.slug}`) : undefined;
+
+  function editAuthor(update: (section: ContentSection) => ContentSection) {
+    setDocument(current => {
+      if (!current) return current;
+      const details = update(articleDetails(current));
+      return { ...current, sections: [details, ...current.sections.filter(({ id }) => id !== details.id)] };
+    });
+  }
 
   function editSection(id: string, update: (section: ContentSection) => ContentSection) {
     setDocument((current) => current && ({
@@ -187,9 +197,40 @@ export function Articles({ request, onUnauthorized }: { request: AdminFetch; onU
                 onChange={(event) => setDocument({ ...document, title: event.target.value })} /></label>
               <label className="block">خلاصه<textarea dir="auto" className={editorInput} value={document.description}
                 onChange={(event) => setDocument({ ...document, description: event.target.value })} /></label>
+              {details && <section className="admin-editor-card space-y-3" aria-labelledby="author-heading">
+                <h3 id="author-heading" className="font-semibold">معرفی و مجوز انتشار نویسنده</h3>
+                {Object.entries(AUTHOR_TEXT_FIELDS).map(([field, label]) => (
+                  <label key={field} className="block">{label}
+                    <textarea dir={field === 'authorProfileUrl' ? 'ltr' : 'auto'} className={editorInput}
+                      maxLength={field === 'authorProfileUrl' ? 2048 : field === 'authorBio' ? 500 : 160}
+                      value={String(details.fields[field] ?? '')}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        const approval = field === 'authorProfileUrl' ? 'authorProfileApproved' : 'authorVerified';
+                        editAuthor(item => ({ ...item, fields: { ...item.fields, [field]: value, [approval]: false } }));
+                      }} />
+                  </label>
+                ))}
+                <MediaPicker key={selected.id + '-author'} label="تصویر نویسنده" image={details.images.authorPhoto}
+                  request={request} onUpload={setBusy} disabled={busy}
+                  onChange={authorPhoto => editAuthor(item => ({
+                    ...item, fields: { ...item.fields, authorPhotoApproved: false }, images: { ...item.images, authorPhoto },
+                  }))} />
+                {[
+                  ['authorVerified', 'نام، سمت و معرفی نویسنده تأیید شده است'],
+                  ['authorPhotoApproved', 'اجازهٔ نمایش تصویر نویسنده ثبت شده است'],
+                  ['authorProfileApproved', 'اجازهٔ نمایش لینک پروفایل ثبت شده است'],
+                ].map(([field, label]) => <label key={field} className="flex items-center gap-2">
+                  <input type="checkbox" checked={details.fields[field] === true}
+                    onChange={event => {
+                      const checked = event.target.checked;
+                      editAuthor(item => ({ ...item, fields: { ...item.fields, [field]: checked } }));
+                    }} />{label}
+                </label>)}
+              </section>}
               {document.sections.map((section, index) => (
                 <div key={section.id} className="admin-editor-card space-y-3">
-                  {Object.entries(section.fields).map(([field, value]) => typeof value === 'boolean' ? (
+                  {Object.entries(section.fields).filter(([field]) => section.id !== 'article-details' || !field.startsWith('author')).map(([field, value]) => typeof value === 'boolean' ? (
                     <label key={field} className="flex items-center gap-2">
                       <input type="checkbox" checked={value} onChange={(event) => editSection(section.id, (item) => ({
                         ...item, fields: { ...item.fields, [field]: event.target.checked },
@@ -207,11 +248,11 @@ export function Articles({ request, onUnauthorized }: { request: AdminFetch; onU
                     <MediaPicker key={selected.id} label="تصویر بخش" image={section.images.image}
                       request={request} onUpload={setBusy} disabled={busy}
                       onChange={(image) => editSection(section.id, (item) => ({ ...item, images: { ...item.images, image } }))} />}
-                  <div className="flex flex-wrap gap-2">
+                  {section.id !== 'article-details' && <div className="flex flex-wrap gap-2">
                     <button className={action} type="button" disabled={index === 0} onClick={() => moveSection(index, index - 1)}>بالا</button>
                     <button className={action} type="button" disabled={index === document.sections.length - 1} onClick={() => moveSection(index, index + 1)}>پایین</button>
                     <button className={action + " admin-danger"} type="button" onClick={() => setDocument({ ...document, sections: document.sections.filter((item) => item.id !== section.id) })}>حذف بخش</button>
-                  </div>
+                  </div>}
                 </div>
               ))}
               <button className={action} onClick={() => setDocument({ ...document, sections: [...document.sections,
@@ -222,7 +263,7 @@ export function Articles({ request, onUnauthorized }: { request: AdminFetch; onU
             <h3 className="mb-2 font-semibold" lang="fa" dir="rtl">پیش‌نمایش مقاله</h3>
             <div className="admin-preview max-h-[70vh] overflow-auto">
               {legacy
-                ? <BlogArticleView slug={legacy.slug} article={legacyArticleFromDocument(legacy, document)} />
+                ? <BlogArticleView slug={legacy.slug} article={legacyArticleFromDocument(legacy, document, locale)} locale={locale} />
                 : <ContentArticle document={document} locale={locale} />}
             </div>
           </section>

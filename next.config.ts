@@ -6,14 +6,21 @@ const nextConfig: NextConfig = {
     reactStrictMode: true,
     poweredByHeader: false,
     async redirects() {
-        return ['/platform', '/product'].flatMap((source) => [
-            { source, destination: '/products', permanent: true },
-            ...PRODUCT_SLUGS.map((slug) => ({
+        return [
+          { source: '/fa', destination: '/', permanent: true },
+          { source: '/fa/:path*', destination: '/:path*', permanent: true },
+          ...['', '/en'].flatMap((prefix) => ['/platform', '/product'].flatMap((legacy) => {
+            const source = `${prefix}${legacy}`;
+            return [
+              { source, destination: `${prefix}/products`, permanent: true },
+              ...PRODUCT_SLUGS.map((slug) => ({
                 source: `${source}/${slug}`,
-                destination: `/products/${slug}`,
+                destination: `${prefix}/products/${slug}`,
                 permanent: true,
-            })),
-        ]);
+              })),
+            ];
+          })),
+        ];
     },
 };
 

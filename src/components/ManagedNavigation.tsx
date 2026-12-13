@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import RouterLink from './RouterLink';
+import { localizePath } from '../lib/locales';
 import type { ContentLocale, ContentSection, MenuItem } from '../content/site-contract';
 import { navigationBrand } from '../content/navigation';
 import { PersianLanguageLink } from './PersianLanguageLink';
 
 function NavigationLink({ item, preview, className }: { item: MenuItem; preview: boolean; className: string }) {
   return preview ? <span className={className}>{item.label}</span>
-    : <Link href={item.href} prefetch={false} className={className}>{item.label}</Link>;
+    : <RouterLink to={item.href} prefetch={false} className={className}>{item.label}</RouterLink>;
 }
 
 function NavigationItems({ items, preview, nested = false }: { items: MenuItem[]; preview: boolean; nested?: boolean }) {
@@ -50,7 +52,7 @@ export function ManagedNavigation({ items, locale, brand = navigationBrand(local
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         {brand.visible && (preview
           ? <span className="flex items-center gap-2 text-xl font-bold">{logoContent}{text}</span>
-          : <Link href={isEnglish ? '/' : '/fa'} prefetch={false} className="flex items-center gap-2 text-xl font-bold">
+          : <Link href={localizePath('/', locale)} prefetch={false} className="flex items-center gap-2 text-xl font-bold">
             {logoContent}{text}
           </Link>)}
         <nav aria-label={isEnglish ? 'Main navigation' : 'منوی اصلی'} className="text-sm font-semibold">

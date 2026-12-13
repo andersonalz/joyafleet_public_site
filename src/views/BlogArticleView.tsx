@@ -1,4 +1,5 @@
-import { AuthorInitials } from '../components/AuthorInitials';
+import { ArticleAuthorProfile } from '../components/ArticleAuthorProfile';
+import { publicArticleAuthor } from '../content/article-author';
 /*
  * Copyright 2026 Joya Fleet
  * SPDX-License-Identifier: Apache-2.0
@@ -8,7 +9,7 @@ import Link from '../components/RouterLink';
 import NextLink from 'next/link';
 import { HeroBackground } from '../components/HeroBackground';
 import { BlogArticleActions } from '../components/BlogArticleActions';
-import { BookOpen, Clock, Calendar, Sparkles, CheckCircle2, ShieldCheck, BarChart3, ArrowRight, ArrowLeft } from 'lucide-react';
+import { BookOpen, Clock, Calendar, Sparkles, CheckCircle2, BarChart3, ArrowRight, ArrowLeft } from 'lucide-react';
 import { BLOG_POSTS, type BlogPost } from '../content/blog';
 
 export function BlogArticleView({ slug, article: edited, alternate, related = BLOG_POSTS, locale = 'en' }: { slug: string; article?: BlogPost; alternate?: string; related?: BlogPost[]; locale?: 'en' | 'fa' }) {
@@ -66,7 +67,7 @@ export function BlogArticleView({ slug, article: edited, alternate, related = BL
 
                 <div className="relative z-10 max-w-3xl">
                   <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-gray-200 mb-6">
-                    <span className="bg-[#EE1C25] text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider text-[11px] shadow-sm shadow-[#EE1C25]/30">
+                    <span className="bg-[#C71326] text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider text-[11px] shadow-sm shadow-[#EE1C25]/30">
                       {article.category}
                     </span>
                     <span className="flex items-center gap-1.5 text-blue-100/90 font-mono text-xs">
@@ -85,19 +86,7 @@ export function BlogArticleView({ slug, article: edited, alternate, related = BL
 
                   {/* AUTHOR BAR */}
                   <div className="mt-8 pt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-6">
-                    <div className="flex items-center gap-4">
-                      <AuthorInitials name={article.author.name} className="w-12 h-12 border-2 border-[#1267E5] shadow-md" />
-                      <div>
-                        <div className="text-sm font-bold text-white flex items-center gap-1.5">
-                          {article.author.name}
-                          <ShieldCheck size={16} className="text-[#8CBD00]" />
-                        </div>
-                        <div className="text-xs text-blue-200/80 font-medium">
-                          {article.author.role}
-                        </div>
-                      </div>
-                    </div>
-
+                    <ArticleAuthorProfile author={edited?.author ?? publicArticleAuthor(locale)} locale={locale} />
                     <BlogArticleActions />
                   </div>
                 </div>
@@ -171,7 +160,7 @@ export function BlogArticleView({ slug, article: edited, alternate, related = BL
                 {/* TAKEAWAYS */}
                 <div className="mt-12 p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#071B33] to-[#002D70] text-white border border-[#1267E5]/30 shadow-xl">
                   <h3 className="text-xl font-bold text-white uppercase tracking-wider mb-6 flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-[#EE1C25] text-white flex items-center justify-center shadow-xs">
+                    <div className="w-8 h-8 rounded-lg bg-[#C71326] text-white flex items-center justify-center shadow-xs">
                       <BarChart3 size={18} />
                     </div>
                     <span>{fa ? 'نکته‌های کلیدی' : 'Key Executive Takeaways'}</span>
@@ -179,7 +168,7 @@ export function BlogArticleView({ slug, article: edited, alternate, related = BL
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {article.content.takeaways.map((takeaway, tIdx) => (
                       <div key={tIdx} className="flex items-start gap-3 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
-                        <div className="w-6 h-6 rounded-full bg-[#EE1C25] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                        <div className="w-6 h-6 rounded-full bg-[#C71326] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                           {tIdx + 1}
                         </div>
                         <p className="text-xs sm:text-sm text-gray-100 font-medium leading-relaxed">
@@ -202,7 +191,7 @@ export function BlogArticleView({ slug, article: edited, alternate, related = BL
                   </div>
                   <Link
                     to="/contact?intent=demo"
-                    className="px-8 py-4 rounded-xl bg-[#EE1C25] hover:bg-[#D4151D] text-white font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-[#EE1C25]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25]"
+                    className="px-8 py-4 rounded-xl bg-[#C71326] hover:bg-[#A40F20] text-white font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-[#EE1C25]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE1C25]"
                   >
                     {fa ? 'درخواست دمو' : 'Request a Demo'}
                   </Link>

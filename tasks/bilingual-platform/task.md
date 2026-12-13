@@ -38,6 +38,8 @@
 
 - The visual page editor resolves selectable content by a section ID and a CMS field key. Authenticated Chrome checks covered independent edits to identical text in both locales, workflow tabs and image selection, and a PostgreSQL draft save for two image slots sharing a URL.
 
+- Implemented the MKT-24 pre-deployment changes locally. Persian uses the root URLs and English uses /en. Existing CMS content retains locale-independent paths. The published navigation document stores the official company profile for About, Contact and the footer. Blog bylines, portraits and profile links are shown only with the corresponding approvals. Production delivery and cross-network checks remain pending.
+
 ## Milestones
 
 1. Shared route/content inventory and API contract.
