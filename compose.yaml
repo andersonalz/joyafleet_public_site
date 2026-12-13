@@ -3,6 +3,7 @@ services:
     build:
       context: .
       args:
+        NODE_IMAGE: ${JOYAFLEET_FRONTEND_BASE_IMAGE:-node:22-alpine}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://joyafleet.com}
     image: joyafleet-frontend:${JOYAFLEET_FRONTEND_TAG:-latest}
     restart: unless-stopped

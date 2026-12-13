@@ -16,6 +16,8 @@ JOYAFLEET_ADMIN_PASSWORD_HASH=
 
 برای `POSTGRES_PASSWORD` یک مقدار تصادفی URL-safe مثل خروجی `openssl rand -hex 32` بگذارید. هش مدیر را با `node scripts/admin-password-hash.mjs` در مخزن بک‌اند از روی رمز مدیر تولید کنید. فایل تنظیمات را بیرون از مخزن نگه دارید.
 
+در صورت نیاز به رجیستری جایگزین، سه متغیر `JOYAFLEET_FRONTEND_BASE_IMAGE`، `JOYAFLEET_BACKEND_BASE_IMAGE` و `JOYAFLEET_POSTGRES_IMAGE` را در فایل تنظیمات سرور روی ایمیج‌های مورداعتماد تنظیم کنید. می‌توان برای تعیین نسخهٔ دقیق از digest ایمیج استفاده کرد.
+
 اسکریپت به‌طور پیش‌فرض فرانت را از شاخهٔ `develop` و بک‌اند را از شاخهٔ `main` می‌گیرد. مسیر checkoutهای مخصوص دیپلوی `/srv/joyafleet/.compose-deploy` است. نام ثابت پروژهٔ Compose برابر `joyafleet` است تا نسخه‌های بعدی از همان volumeهای PostgreSQL و تصاویر استفاده کنند. PostgreSQL روی شبکهٔ داخلی است و فرانت و API روی loopback سرور منتشر می‌شوند.
 
 اگر قرار است داده‌های یک PostgreSQL یا استوریج موجود حفظ شوند، پیش از انتقال، بکاپ PostgreSQL و فایل‌های رسانه را به سرویس و volumeهای مقصد منتقل و صحت آن‌ها را بررسی کنید. مقدار `POSTGRES_PASSWORD` روی دیتابیس تازه تعریف می‌شود. برای تغییر رمز یک دیتابیس موجود، رمز کاربر PostgreSQL و فایل تنظیمات را هماهنگ کنید.
