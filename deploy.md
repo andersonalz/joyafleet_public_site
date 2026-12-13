@@ -1,69 +1,53 @@
-# دیپلوی سایت عمومی Joya Fleet
+# دیپلوی Joya Fleet با Docker Compose
 
-## اجرای معمول
+روی سرور Linux به Docker Engine، افزونهٔ Docker Compose نسخهٔ ۲٫۲۰ یا جدیدتر، Git، Bash، flock و curl نیاز است. کاربر اجراکننده باید به Docker و در اولین انتقال به سرویس systemd دسترسی داشته باشد.
 
-تغییرات را به شاخهٔ `develop` در GitHub بفرستید. سپس روی سرور، با همان کاربر `root` که سرویس فعلی را مدیریت می‌کند، اجرا کنید:
+## تنظیم یک‌باره
 
-```bash
-bash /srv/joyafleet/joyafleet_public_site/deploy.sh
+یک فایل `/etc/joyafleet/compose.env` با دسترسی خواندن محدود بسازید و این متغیرها را تنظیم کنید:
+
+```dotenv
+NEXT_PUBLIC_SITE_URL=https://joyafleet.com
+FRONTEND_PORT=3000
+BACKEND_PORT=4000
+POSTGRES_PASSWORD=
+JOYAFLEET_ADMIN_PASSWORD_HASH=
 ```
 
-اسکریپت آخرین commit شاخهٔ انتشار را می‌گیرد و با `npm ci --include=dev` و `npm run build` در مسیری جداگانه می‌سازد. تا پایان موفق build، سرویس فعال به کارش ادامه می‌دهد. سپس اسکریپت خروجی standalone را فعال می‌کند، فقط سرویس فرانت را ری‌استارت می‌کند و منتظر پاسخ HTTP 200 از آدرس محلی و دامنهٔ عمومی می‌ماند. هنگام ری‌استارت ممکن است وقفهٔ کوتاهی رخ دهد.
+برای `POSTGRES_PASSWORD` یک مقدار تصادفی URL-safe مثل خروجی `openssl rand -hex 32` بگذارید. هش مدیر را با `node scripts/admin-password-hash.mjs` در مخزن بک‌اند از روی رمز مدیر تولید کنید. فایل تنظیمات را بیرون از مخزن نگه دارید.
 
-## تنظیمات تأییدشدهٔ سرور
+اسکریپت به‌طور پیش‌فرض فرانت را از شاخهٔ `develop` و بک‌اند را از شاخهٔ `main` می‌گیرد. مسیر checkoutهای مخصوص دیپلوی `/srv/joyafleet/.compose-deploy` است. نام ثابت پروژهٔ Compose برابر `joyafleet` است تا نسخه‌های بعدی از همان volumeهای PostgreSQL و تصاویر استفاده کنند. PostgreSQL روی شبکهٔ داخلی است و فرانت و API روی loopback سرور منتشر می‌شوند.
 
-| مورد | مقدار |
-| --- | --- |
-| پوشهٔ اصلی | `/srv/joyafleet/joyafleet_public_site` |
-| سرویس systemd | `joyafleet-frontend.service` |
-| فایل سرویس | `/etc/systemd/system/joyafleet-frontend.service` |
-| مسیر کاری سرویس | `/srv/joyafleet/joyafleet_public_site/.next/standalone` |
-| فرمان اجرا | `/usr/bin/node server.js` |
-| نسخهٔ Node در زمان بررسی | `v22.23.2` |
-| نشانی محلی | `http://127.0.0.1:3000/` |
-| نشانی عمومی | `https://joyafleet.com/` |
-| پراکسی | `/etc/nginx/sites-enabled/joyafleet`، با مقصد `127.0.0.1:3000` |
+اگر قرار است داده‌های یک PostgreSQL یا استوریج موجود حفظ شوند، پیش از انتقال، بکاپ PostgreSQL و فایل‌های رسانه را به سرویس و volumeهای مقصد منتقل و صحت آن‌ها را بررسی کنید. مقدار `POSTGRES_PASSWORD` روی دیتابیس تازه تعریف می‌شود. برای تغییر رمز یک دیتابیس موجود، رمز کاربر PostgreSQL و فایل تنظیمات را هماهنگ کنید.
 
-دیپلوی معمول با systemd انجام می‌شود و به Docker Compose نیاز ندارد. تنظیمات Nginx، TLS و فایل واحد systemd در طول انتشار دست‌نخورده می‌مانند.
+## اولین اجرا و نسخه‌های بعد
 
-## نصب یک‌باره و پیش‌نیازها
-
-1. نسخهٔ جدید `deploy.sh` و همین راهنما را در پوشهٔ اصلی سرور قرار دهید. اسکریپت را با `bash` اجرا کنید تا به تغییر مجوز فایل نیاز نباشد.
-2. روی سرور، `/usr/bin/node --version` و `npm --version` را بررسی کنید. اسکریپت Node.js 22 را می‌خواهد و `node` در `PATH` باید همان باینری سرویس باشد. ابزارهای `bash`، `git`، `tar`، `curl`، `flock`، `systemctl` و ابزارهای استاندارد لینوکس لازم‌اند.
-3. کاربر اجراکننده باید بتواند مخزن GitHub را بخواند، به رجیستری npm و منابع build دسترسی داشته باشد، در مسیرهای پروژه و انتشار بنویسد و سرویس را ری‌استارت کند. برای مخزن خصوصی احراز هویت Git را روی سرور تنظیم کنید. از قرار دادن توکن در URL یا مخزن خودداری کنید.
-4. اسکریپت فایل‌های `.env`، `.env.local`، `.env.production` و `.env.production.local` را از ریشهٔ مخزن فرانت می‌خواند. مقادیر `NEXT_PUBLIC_*` در build اعمال می‌شوند. `NEXT_PUBLIC_SITE_URL` باید به `https://joyafleet.com` اشاره کند.
-
-## فعال‌سازی، بررسی و بازگشت
-
-در اولین انتشار، دایرکتوری standalone فعلی در همان پوشهٔ `.next` با نام `.standalone-before-deploy` نگه داشته می‌شود. از آن به بعد مسیر کاری سرویس یک پیوند نمادین به نسخهٔ فعال است. نسخه‌های ساخته‌شده زیر `/srv/joyafleet/.deploy/releases` باقی می‌مانند و فایل `/srv/joyafleet/.deploy/previous` مسیر نسخهٔ قبلی را ثبت می‌کند. اجرای هم‌زمان دو دیپلوی با قفل متوقف می‌شود.
-
-اگر build شکست خورد، اسکریپت قبل از فعال‌سازی متوقف می‌شود. اگر ری‌استارت یا بررسی HTTP شکست خورد، اسکریپت لاگ سرویس را نمایش می‌دهد، تلاش می‌کند نسخهٔ قبلی را برگرداند و به‌هرحال با کد خطا خارج می‌شود. برای بازگشت دستی به نسخهٔ قبلی اجرا کنید:
+نسخهٔ جدید `deploy.sh` را از ریشهٔ مخزن فرانت روی سرور قرار دهید. اگر سرویس فعلی `joyafleet-frontend.service` روی پورت ۳۰۰۰ فعال است، انتقال اول را این‌طور اجرا کنید:
 
 ```bash
-bash /srv/joyafleet/joyafleet_public_site/deploy.sh rollback
+DEPLOY_REPLACE_SYSTEMD=1 bash ./deploy.sh
 ```
 
-وضعیت و لاگ‌ها را با این دستورها بررسی کنید:
+اسکریپت پس از ساخت ایمیج‌ها و اتمام migration، سرویس قبلی را متوقف می‌کند تا فرانت کانتینری همان مقصد Nginx یعنی `127.0.0.1:3000` را بگیرد. در صورت شکست بررسی سلامت در این انتقال، تلاش می‌کند سرویس قبلی را برگرداند. پس از تأیید موفقیت، سرویس قبلی را برای راه‌اندازی مجدد سرور غیرفعال کنید:
 
 ```bash
-systemctl status joyafleet-frontend.service --no-pager
-journalctl -u joyafleet-frontend.service -n 100 --no-pager
-readlink -f /srv/joyafleet/joyafleet_public_site/.next/standalone
-curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' https://joyafleet.com/
+systemctl disable joyafleet-frontend.service
 ```
 
-مسیر فعال و مسیر ثبت‌شدهٔ نسخهٔ قبلی را نگه دارید. نسخه‌های قدیمی‌تر و فایل‌های build به‌صورت خودکار پاک نمی‌شوند. `npm run build` را در پوشهٔ اصلی سرویس اجرا نکنید، چون Next.js می‌تواند مسیر `.next` و پیوند نسخهٔ فعال را بازنویسی کند.
+برای نصب تازه یا دیپلوی‌های بعدی:
 
-## متغیرهای اختیاری
+```bash
+bash ./deploy.sh
+```
 
-| متغیر | پیش‌فرض |
-| --- | --- |
-| `DEPLOY_BRANCH` | `develop` |
-| `DEPLOY_REPOSITORY` | `https://github.com/andersonalz/joyafleet_public_site.git` |
-| `DEPLOY_SITE_DIR` | `/srv/joyafleet/joyafleet_public_site` |
-| `DEPLOY_STATE_DIR` | `/srv/joyafleet/.deploy` |
-| `DEPLOY_SERVICE` | `joyafleet-frontend.service` |
-| `DEPLOY_LOCAL_URL` | `http://127.0.0.1:3000/` |
-| `DEPLOY_CHECK_URL` | `https://joyafleet.com/`. مقدار خالی فقط بررسی عمومی را غیرفعال می‌کند. |
+اسکریپت سورس هر دو را با fast-forward به‌روز می‌کند، با شناسهٔ کامیت ایمیج می‌سازد، migration و ورود اولیهٔ مقالات را اجرا می‌کند، بعد منتظر سلامت API و فرانت و پاسخ دامنه می‌ماند. برای اجرای بدون cURL عمومی، `DEPLOY_CHECK_URL=` را بگذارید. در صورت نیاز می‌توان مسیر فایل را با `DEPLOY_ENV_FILE`، نام پروژه را با `DEPLOY_COMPOSE_PROJECT` و شاخه‌ها را با `DEPLOY_FRONTEND_BRANCH` و `DEPLOY_BACKEND_BRANCH` تنظیم کرد. برای استفاده از داده‌های موجود، نام پروژه را بین اجراها ثابت نگه دارید.
 
-با هر تغییر در مسیرها، سرویس، پراکسی، پیش‌نیازها، build، بررسی سلامت یا بازگشت، این راهنما و در صورت نیاز `deploy.sh` را در همان تغییر به‌روز کنید. اگر اسکریپت تغییر کرد، نسخهٔ نصب‌شدهٔ آن را نیز روی سرور جایگزین کنید.
+برای مشاهدهٔ وضعیت روی سرور:
+
+```bash
+docker compose -p joyafleet --env-file /etc/joyafleet/compose.env \
+  -f /srv/joyafleet/.compose-deploy/frontend/compose.yaml \
+  -f /srv/joyafleet/.compose-deploy/frontend/compose.cms.yaml ps
+```
+
+بازگردانی خودکار مخصوص انتقال اول از systemd است. در به‌روزرسانی‌های بعدی، خطای سلامت با لاگ و کد خروج گزارش می‌شود. برای بازگشت، سازگاری migration را با نسخهٔ قبلی بررسی کنید و تغییر را با یک کامیت revert در شاخهٔ انتشار برگردانید. از volumeهای PostgreSQL و رسانه نسخهٔ پشتیبان نگه دارید.

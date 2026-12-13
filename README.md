@@ -57,10 +57,13 @@ The production container runs the Next.js standalone server as an unprivileged u
 With the backend checked out at `../backend`, set `POSTGRES_PASSWORD` and `JOYAFLEET_ADMIN_PASSWORD_HASH` as described in its README.
 
 ```bash
-docker compose -f compose.yaml -f compose.cms.yaml up --build -d
+docker compose -f compose.yaml -f compose.cms.yaml build web api
+docker compose -f compose.yaml -f compose.cms.yaml up -d --wait
 ```
 
 The initialization service applies migrations and imports the sample bilingual articles before the API starts. The web service is the entry point on the configured host port. PostgreSQL and the API use the Compose network. The `joya-postgres` and `joya-media` named volumes hold the database and uploaded files. Back up both volumes as part of the same deployment.
+
+For server updates and the one-time migration from systemd, see [deploy.md](deploy.md).
 
 To stop the stack, use `docker compose -f compose.yaml -f compose.cms.yaml down`. The named volumes retain content between runs.
 
