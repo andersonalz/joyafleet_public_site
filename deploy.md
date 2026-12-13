@@ -18,7 +18,7 @@ JOYAFLEET_ADMIN_PASSWORD_HASH=
 
 در صورت نیاز به رجیستری جایگزین، سه متغیر `JOYAFLEET_FRONTEND_BASE_IMAGE`، `JOYAFLEET_BACKEND_BASE_IMAGE` و `JOYAFLEET_POSTGRES_IMAGE` را در فایل تنظیمات سرور روی ایمیج‌های مورداعتماد تنظیم کنید. می‌توان برای تعیین نسخهٔ دقیق از digest ایمیج استفاده کرد.
 
-اسکریپت به‌طور پیش‌فرض فرانت را از شاخهٔ `develop` و بک‌اند را از شاخهٔ `main` می‌گیرد. مسیر checkoutهای مخصوص دیپلوی `/srv/joyafleet/.compose-deploy` است. نام ثابت پروژهٔ Compose برابر `joyafleet` است تا نسخه‌های بعدی از همان volumeهای PostgreSQL و تصاویر استفاده کنند. PostgreSQL روی شبکهٔ داخلی است و فرانت و API روی loopback سرور منتشر می‌شوند.
+اسکریپت به‌طور پیش‌فرض فرانت را از شاخهٔ `develop` و بک‌اند را از شاخهٔ `main` می‌گیرد. سورس فرانت در `/srv/joyafleet/frontend` و سورس بک‌اند در `/srv/joyafleet/backend` قرار می‌گیرد. قفل دیپلوی در `/srv/joyafleet/.compose-deploy/deploy.lock` می‌ماند. برای تغییر مسیر پایه از `DEPLOY_ROOT_DIR` و برای تغییر مسیر پوشهٔ قفل از `DEPLOY_STATE_DIR` استفاده کنید. نام ثابت پروژهٔ Compose برابر `joyafleet` است تا نسخه‌های بعدی از همان volumeهای PostgreSQL و تصاویر استفاده کنند. PostgreSQL روی شبکهٔ داخلی است و فرانت و API روی loopback سرور منتشر می‌شوند.
 
 اگر قرار است داده‌های یک PostgreSQL یا استوریج موجود حفظ شوند، پیش از انتقال، بکاپ PostgreSQL و فایل‌های رسانه را به سرویس و volumeهای مقصد منتقل و صحت آن‌ها را بررسی کنید. مقدار `POSTGRES_PASSWORD` روی دیتابیس تازه تعریف می‌شود. برای تغییر رمز یک دیتابیس موجود، رمز کاربر PostgreSQL و فایل تنظیمات را هماهنگ کنید.
 
@@ -36,10 +36,10 @@ DEPLOY_REPLACE_SYSTEMD=1 bash ./deploy.sh
 systemctl disable joyafleet-frontend.service
 ```
 
-برای نصب تازه یا دیپلوی‌های بعدی:
+برای دیپلوی‌های بعدی روی سرور:
 
 ```bash
-bash ./deploy.sh
+bash /srv/joyafleet/frontend/deploy.sh
 ```
 
 اسکریپت سورس هر دو را با fast-forward به‌روز می‌کند، با شناسهٔ کامیت ایمیج می‌سازد، migration و ورود اولیهٔ مقالات را اجرا می‌کند، بعد منتظر سلامت API و فرانت و پاسخ دامنه می‌ماند. برای اجرای بدون cURL عمومی، `DEPLOY_CHECK_URL=` را بگذارید. در صورت نیاز می‌توان مسیر فایل را با `DEPLOY_ENV_FILE`، نام پروژه را با `DEPLOY_COMPOSE_PROJECT` و شاخه‌ها را با `DEPLOY_FRONTEND_BRANCH` و `DEPLOY_BACKEND_BRANCH` تنظیم کرد. برای استفاده از داده‌های موجود، نام پروژه را بین اجراها ثابت نگه دارید.
@@ -48,8 +48,8 @@ bash ./deploy.sh
 
 ```bash
 docker compose -p joyafleet --env-file /etc/joyafleet/compose.env \
-  -f /srv/joyafleet/.compose-deploy/frontend/compose.yaml \
-  -f /srv/joyafleet/.compose-deploy/frontend/compose.cms.yaml ps
+  -f /srv/joyafleet/frontend/compose.yaml \
+  -f /srv/joyafleet/frontend/compose.cms.yaml ps
 ```
 
 بازگردانی خودکار مخصوص انتقال اول از systemd است. در به‌روزرسانی‌های بعدی، خطای سلامت با لاگ و کد خروج گزارش می‌شود. برای بازگشت، سازگاری migration را با نسخهٔ قبلی بررسی کنید و تغییر را با یک کامیت revert در شاخهٔ انتشار برگردانید. از volumeهای PostgreSQL و رسانه نسخهٔ پشتیبان نگه دارید.

@@ -9,7 +9,8 @@ if [[ $# == 1 && ( $1 == --help || $1 == -h ) ]]; then
 fi
 [[ $# == 0 ]] || fail 'Usage: deploy.sh'
 
-state_dir=${DEPLOY_STATE_DIR:-/srv/joyafleet/.compose-deploy}
+root_dir=${DEPLOY_ROOT_DIR:-/srv/joyafleet}
+state_dir=${DEPLOY_STATE_DIR:-$root_dir/.compose-deploy}
 env_file=${DEPLOY_ENV_FILE:-/etc/joyafleet/compose.env}
 frontend_repository=${DEPLOY_FRONTEND_REPOSITORY:-https://github.com/andersonalz/joyafleet_public_site.git}
 backend_repository=${DEPLOY_BACKEND_REPOSITORY:-https://github.com/andersonalz/joyafleet-backend.git}
@@ -57,8 +58,9 @@ update_checkout() {
     fail "Checkout differs from origin: $directory"
 }
 
-frontend="$state_dir/frontend"
-backend="$state_dir/backend"
+frontend="$root_dir/frontend"
+backend="$root_dir/backend"
+printf 'Frontend checkout %s\nBackend checkout  %s\n' "$frontend" "$backend"
 update_checkout "$frontend" "$frontend_repository" "$frontend_branch"
 update_checkout "$backend" "$backend_repository" "$backend_branch"
 frontend_revision=$(git -C "$frontend" rev-parse HEAD)
