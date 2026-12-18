@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next';
-import { BLOG_POSTS } from '../content/blog';
-import { RELEASE_UPDATES } from '../content/updates';
-import { RELEASE_PAGE_PATHS } from '../content/release-pages';
-import { isCustomPagePath } from '../content/custom-page';
-import { SITE_PAGE_PATHS } from '../content/site-contract';
-import { PERSIAN_PAGES } from '../content/persian';
-import { getPublicationIndex } from '../content/published';
-import { localizePath } from '../lib/locales';
-import { siteMetadataBase } from './metadata';
+import { BLOG_POSTS } from '../../content/blog';
+import { RELEASE_UPDATES } from '../../content/updates';
+import { RELEASE_PAGE_PATHS } from '../../content/release-pages';
+import { isCustomPagePath } from '../../content/custom-page';
+import { SITE_PAGE_PATHS } from '../../content/site-contract';
+import { PERSIAN_PAGES } from '../../content/persian';
+import { getPublicationIndex } from '../../content/published';
+import { localizePath } from '../../lib/locales';
+import { siteMetadataBase } from '../metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,7 +15,7 @@ function toUrl(path: string): string {
   return new URL(path, siteMetadataBase).toString();
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const legacy = BLOG_POSTS.map(({ slug }) => `/blog/${slug}`);
   const persianPaths = Object.keys(PERSIAN_PAGES);
   const [en, fa] = await Promise.all([
@@ -67,4 +67,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.set(persian, { ...entries.get(persian), url: persian, alternates });
   }
   return [...entries.values()];
+}
+
+function escapeXml(value: string) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+}
+
+export async function GET() {
+  const entries = await sitemap();
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ];
+  for (const { url, lastModified, changeFrequency, priority, alternates } of entries) {
+    lines.push('  <url>', '    <loc>' + escapeXml(url) + '</loc>');
+    if (lastModified) {
+      const date = lastModified instanceof Date ? lastModified.toISOString() : lastModified;
+      lines.push('    <lastmod>' + escapeXml(date) + '</lastmod>');
+    }
+    if (changeFrequency) lines.push('    <changefreq>' + changeFrequency + '</changefreq>');
+    if (priority !== undefined) lines.push('    <priority>' + priority + '</priority>');
+
+    // The sitemap schema places extension elements after the standard fields.
+    for (const [locale, href] of Object.entries(alternates?.languages ?? {})) {
+      if (!href) continue;
+      lines.push('    <xhtml:link rel="alternate" hreflang="' + escapeXml(locale) +
+        '" href="' + escapeXml(href.toString()) + '" />');
+    }
+    lines.push('  </url>');
+  }
+  lines.push('</urlset>', '');
+  return new Response(lines.join('\n'), {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+    },
+  });
 }
