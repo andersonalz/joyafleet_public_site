@@ -1,0 +1,34 @@
+@namespace sm url("http://www.sitemaps.org/schemas/sitemap/0.9");
+@namespace html url("http://www.w3.org/1999/xhtml");
+
+sm|urlset {
+  display: block;
+  padding: 1.25rem;
+  font: 0.875rem/1.65 monospace;
+  color: #17283e;
+  background: #f3f6fa;
+  overflow-wrap: anywhere;
+}
+
+sm|urlset::before {
+  content: '<?xml version="1.0" encoding="UTF-8"?>\A<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
+  white-space: pre-wrap;
+  display: block;
+}
+
+sm|urlset::after { content: '</urlset>'; }
+sm|url { display: block; margin-inline-start: 2ch; }
+sm|url::before { content: '<url>'; display: block; }
+sm|url::after { content: '</url>'; display: block; }
+sm|url > * { display: block; margin-inline-start: 2ch; }
+sm|loc::before { content: '<loc>'; }
+sm|loc::after { content: '</loc>'; }
+sm|lastmod::before { content: '<lastmod>'; }
+sm|lastmod::after { content: '</lastmod>'; }
+sm|changefreq::before { content: '<changefreq>'; }
+sm|changefreq::after { content: '</changefreq>'; }
+sm|priority::before { content: '<priority>'; }
+sm|priority::after { content: '</priority>'; }
+sm|url > html|link::before {
+  content: '<xhtml:link rel="' attr(rel) '" hreflang="' attr(hreflang) '" href="' attr(href) '" />';
+}
