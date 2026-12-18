@@ -1,3 +1,4 @@
+import { GoogleTagManager } from '../../components/GoogleTagManager';
 import type { Metadata } from 'next';
 import '../../index.css';
 import { SiteShell } from '../../components/SiteShell';
@@ -24,6 +25,7 @@ export default async function RootLayout({
   const navigation = (await getPublishedContent('/navigation', 'en'))?.document;
   return (
     <html lang="en" dir="ltr">
+      <head><GoogleTagManager /></head>
       <body>
         <SiteShell navigation={navigation}>{children}</SiteShell>
       </body>
